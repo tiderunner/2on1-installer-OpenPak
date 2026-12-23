@@ -1,12 +1,14 @@
-# 2on1 Installer OpenPak 0.3.3-openpak2
+# 2on1 Installer OpenPak 1.0.0
 
-Inoffizieller Fork von [natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer) 0.3.3
-mit OpenPak eShop und OpenPak Community im 2on1-HOME-Menü. Kostenlos, MIT-Lizenz.
+Erste Version mit eigener Versionsnummer. Inoffizieller Fork von
+[natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer) 0.3.3. Kostenlos, MIT-Lizenz.
 
 ## Neu gegenüber dem Original
 
-- OpenPak-Icons für eShop und Community, gelesen aus deiner OpenPak-Installation
-- OpenPak-Farben (Türkis, Weiß, Dunkelblau) für beide Buttons
+- OpenPak eShop und OpenPak Community im 2on1-HOME-Menü, mit den Icons aus deiner OpenPak-Installation
+- Die Button-Farben werden aus der OpenPak-Branding-Datei gelesen
+- Neuere Versionen der Branding-Datei werden akzeptiert, solange neue Felder nur angehängt werden
+- Danke an [tobagin](https://github.com/tobagin) für den Pull Request
 
 ## Installation
 
@@ -14,7 +16,7 @@ mit OpenPak eShop und OpenPak Community im 2on1-HOME-Menü. Kostenlos, MIT-Lizen
 2. `2on1-installer.nro` nach `sdmc:/switch/2on1/` kopieren und im Homebrew-Menü starten.
 3. 2on1 UI mit **HOME-Menü** installieren und neu starten.
 
-Ein Update von einem früheren Build: NRO ersetzen und 2on1 neu installieren.
+Update von einem früheren Build: NRO ersetzen und 2on1 neu installieren.
 
 ## Gut zu wissen
 

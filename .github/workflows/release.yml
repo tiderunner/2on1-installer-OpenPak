@@ -1,0 +1,36 @@
+name: Release vorbereiten
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datenpakete aus dem offiziellen Release holen
+        run: |
+          curl -fsSL -o /tmp/official.nro https://github.com/natsumecy/2on1-installer/releases/download/v0.3.3/2on1-installer.nro
+          python3 -I tools/extract_packs.py /tmp/official.nro romfs
+      - name: Bauen
+        run: make -j"$(nproc)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nro
+          path: 2on1-installer.nro
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nro
+      - name: Release-Entwurf anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/^APP_VERSION[[:space:]]*:=[[:space:]]*//p' Makefile)
+          gh release create "v$V" 2on1-installer.nro --draft --target "$GITHUB_SHA" \
+            --title "2on1 Installer OpenPak $V" --notes-file RELEASE_NOTES.md

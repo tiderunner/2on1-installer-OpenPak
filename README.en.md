@@ -1,0 +1,73 @@
+<p align="center">
+  <img src="docs/cover-openpak.png" alt="2on1 UI mit OpenPak">
+</p>
+
+<p align="center">
+  <img src="icon.jpg" width="72" alt="2on1">
+  &nbsp;&nbsp;<b>+</b>&nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/openpak/.github/main/profile/brand/openpak-icon-512.png" width="72" alt="OpenPak">
+</p>
+
+<p align="center">
+  <a href="https://github.com/tiderunner/2on1-installer-OpenPak/releases"><b>Download</b></a> ·
+  <a href="RELEASE_NOTES.en.md">Release notes</a> ·
+  <a href="README.md">Deutsch</a>
+</p>
+
+# 2on1 Installer OpenPak
+
+Homebrew app that builds and installs [2on1 UI](https://github.com/natsumecy/2on1-ui) directly on the
+Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu.
+
+> **Unofficial fork** of [natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer).
+> Free and open source. Not affiliated with natsumecy, OpenPak or Nintendo. Use at your own risk.
+
+## Before / after
+
+**Before:** OpenPak icons in the 2on1 colours (photo)
+
+<img src="docs/vorher.png" width="600" alt="Before: red Community button and reddish eShop">
+
+**After:** OpenPak colours (preview rendered on a PC, not a photo)
+
+<img src="docs/nachher-vorschau.png" width="320" alt="After: teal eShop, Community on a dark blue circle">
+
+## Requirements
+
+- Switch with Atmosphère, firmware **22.5.0, 23.0.1, 23.5.0 or 23.6.0**
+- [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**
+
+## Installation
+
+1. Select **OpenPak** in the OpenPak Switch Patcher.
+2. Copy `2on1-installer.nro` from the [releases](https://github.com/tiderunner/2on1-installer-OpenPak/releases)
+   to `sdmc:/switch/2on1/`.
+3. Start it from the homebrew menu, choose to install 2on1 UI and keep **HOME menu** checked.
+4. Reboot.
+
+To remove it, choose to remove 2on1 in the app and reboot.
+
+## How it works
+
+- The app builds 2on1 UI from your console's system files. The system files stay unchanged,
+  everything goes to `atmosphere/contents` on the SD card.
+- Before each installation it backs up the replaced files to `sdmc:/switch/2on1/`.
+- The OpenPak icons and colours are read from `atmosphere/config/openpak/qlaunch_brand.bin`, i.e. from
+  your own OpenPak installation. The repo contains no OpenPak code or artwork files.
+
+## Good to know
+
+- Make a NAND backup first, ideally use emuMMC.
+- Do not mix with NXThemes Installer or other themes.
+- The OpenPak notification (overlay) is not adapted.
+- Switching back to Nintendo? Install 2on1 again, otherwise the OpenPak icons stay.
+- **Console does not boot?** Delete `atmosphere/contents/0100000000001000` on the SD card.
+
+## Credits and license
+
+- **2on1 UI and installer:** [natsumecy](https://github.com/natsumecy), MIT license (see [LICENSE](LICENSE))
+- **OpenPak:** [OpenPak project](https://github.com/openpak). Name and logo belong to the project.
+- The original thanks 761699368 (tekqart) and haydn213 for testing.
+- Libraries: FreeType (Portions of this software are copyright © 2026 The FreeType Project,
+  [license](source/third_party/freetype/FTL.TXT)), texture2ddecoder (MIT),
+  stb_truetype (public domain), Pillow resampling (HPND)
