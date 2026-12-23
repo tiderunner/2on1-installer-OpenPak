@@ -17,7 +17,7 @@
 # 2on1 Installer OpenPak
 
 Homebrew app that builds and installs [2on1 UI](https://github.com/natsumecy/2on1-ui) directly on the
-Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu.
+Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu, plus the **OpenPak Rewards** star (Switch Patcher 0.6.0 or newer).
 
 > **Unofficial fork** of [natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer).
 > Free and open source. Not affiliated with natsumecy, OpenPak or Nintendo. Use at your own risk.
