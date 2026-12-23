@@ -40,8 +40,8 @@ include $(DEVKITPRO)/libnx/switch_rules
 TARGET		:=	2on1-installer
 ICON		:=	icon.jpg
 APP_TITLE	:=	2on1 UI Installer OpenPak
-APP_AUTHOR	:=	natsumecy
-APP_VERSION	:=	1.0.0
+APP_AUTHOR	:=	natsumecy, TideRuNNeR
+APP_VERSION	:=	1.0.2
 BUILD		:=	build
 SOURCES		:=	source source/core source/third_party/zstd/lib/common source/third_party/zstd/lib/decompress source/third_party/astc source/third_party/ftbuild
 DATA		:=	data
