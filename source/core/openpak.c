@@ -1,8 +1,10 @@
 // OpenPak icons on the 2on1 HOME menu (see openpak.h).
 //
-// qlaunch_brand.bin, version 3: "OPQB", u32 version, u32 flags, u32 CRC-32 of the rest; then the
-// eShop icon (left half of a mirrored 40x40 picture, 20x40 BC4) and the Community icon (40x40 BC1,
-// on a dark navy ground). Both block-linear with a block height of one GOB.
+// qlaunch_brand.bin (OPQB v3+): "OPQB", u32 version (>= 3), u32 flags, u32 CRC-32 of [16..end);
+// then the eShop icon (left half of a mirrored 40x40 picture, 20x40 BC4), Community icon (40x40
+// BC1 on the hub background colour), two 64-byte labels, and optional RGBA colours (lhub_bg_rgba,
+// lhub_fx_rgba). Later versions append new fields at the end. Both icons are block-linear with a
+// block height of one GOB.
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
@@ -11,14 +13,16 @@
 #include "tex.h"
 #include "yaz0.h"
 
-enum { BRAND_SIZE = 49372, SHOP_OFF = 16, SHOP_SIZE = 1024, HUB_OFF = SHOP_OFF + SHOP_SIZE, HUB_SIZE = 2048,
-       HAS_SHOP = 1, HAS_HUB = 2, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
+enum { SHOP_OFF = 16, SHOP_SIZE = 1024, HUB_OFF = SHOP_OFF + SHOP_SIZE, HUB_SIZE = 2048,
+       MIN_BRAND_SIZE = HUB_OFF + HUB_SIZE, MAX_BRAND_SIZE = 256 * 1024,
+       BG_OFF = HUB_OFF + HUB_SIZE + 64 + 64, FX_OFF = BG_OFF + 4, COLORS_END = FX_OFF + 4,
+       HAS_SHOP = 1, HAS_HUB = 2, HAS_COLORS = 1 << 4, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
 
 // a: the shape (mask), rgb: its colours (Community only).
 typedef struct { uint8_t a[40 * 40], rgb[3][40 * 40]; } Icon;
 
-// OpenPak's colours: teal mark on a navy circle.
-static const uint8_t TEAL[3] = {0x53, 0xd3, 0xc4}, NAVY[3] = {0x10, 0x28, 0x3a}, WHITE[3] = {0xff, 0xff, 0xff},
+// Fallback colours when HAS_COLORS is absent from the blob.
+static const uint8_t DEF_FX[3] = {0x53, 0xd3, 0xc4}, DEF_BG[3] = {0x10, 0x28, 0x3a}, WHITE[3] = {0xff, 0xff, 0xff},
                      BLACK[3] = {0, 0, 0};
 
 static void read_shop(const uint8_t *src, Icon *ic) {
@@ -29,14 +33,14 @@ static void read_shop(const uint8_t *src, Icon *ic) {
         for (int x = 0; x < 20; x++) ic->a[y * 40 + x] = ic->a[y * 40 + 39 - x] = half[y * 20 + x];
 }
 
-// The emblem as a one-colour mask: how far a pixel is from the navy ground.
-static void read_hub(const uint8_t *src, Icon *ic) {
+// The emblem as a one-colour mask: how far a pixel is from the background colour.
+static void read_hub(const uint8_t *src, const uint8_t bg[3], Icon *ic) {
     uint8_t lin[10 * 10 * 8], rgb[16][3];
     deswizzle(src, HUB_SIZE, lin, 10, 10, 8, 1);
     for (int b = 0; b < 100; b++) {
         bc1_decode_block(lin + 8 * b, rgb);
         for (int p = 0; p < 16; p++) {
-            int dr = abs(rgb[p][0] - 0x10), dg = abs(rgb[p][1] - 0x28), db = abs(rgb[p][2] - 0x3a);
+            int dr = abs(rgb[p][0] - bg[0]), dg = abs(rgb[p][1] - bg[1]), db = abs(rgb[p][2] - bg[2]);
             int d = dr > dg ? dr : dg;
             if (db > d) d = db;
             d = d < 12 ? 0 : d * 255 / 160;
@@ -182,13 +186,14 @@ static uint8_t *member(const Sarc *s, uint8_t *raw, const char *name, size_t *n)
 // only fits a pane small enough to stay inside the circle (small_pane).
 // Returns HUB_COLOUR, HUB_MASK (a one-colour texture that cannot take the colours) or 0.
 enum { HUB_MASK = 1, HUB_COLOUR = 2 };
-static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, bool small_pane) {
+static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t bg[3], const uint8_t fx[3],
+                    bool small_pane) {
     Tex t;
     if (!tex_find(bntx, n, "RdtIcoLR_00^s", &t) || t.w < 16 || t.h < 16 || t.w > 256 || t.h > 256) return 0;
     if ((t.fmt >> 8) == FMT_BC4) {
         if (t.w != 40 || t.h != 40 || t.size < HUB_SIZE || !small_pane) {
             Icon mono;
-            read_hub(src, &mono);
+            read_hub(src, bg, &mono);
             uint8_t *m = calloc(t.w, t.h);
             if (!m) return 0;
             place(&mono, mono.a, m, t.w, t.w, t.h, t.w * 0.75f, t.h * 0.75f);
@@ -204,7 +209,7 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, bool small_pane
     }
     if ((t.fmt >> 8) != FMT_BC3) return 0;
     Icon ic;
-    read_hub(src, &ic);
+    read_hub(src, bg, &ic);
     uint8_t *a = calloc(4, (size_t)t.w * t.h);             // mask, red, green, blue
     if (!a) return 0;
     size_t px = (size_t)t.w * t.h;
@@ -220,8 +225,20 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, bool small_pane
             for (int p = 0; p < 16; p++) {
                 uint32_t ix = x * 4 + p % 4, iy = y * 4 + p / 4;
                 bool in = ix < t.w && iy < t.h && a[iy * t.w + ix];
-                // edge pixels are already blended with the navy ground: take their mark colour
-                const uint8_t *mark = in && a[px + iy * t.w + ix] > 0x90 ? WHITE : TEAL;
+                // edge pixels are blended with bg: compare against alpha-blended WHITE vs fx
+                const uint8_t *mark = fx;
+                if (in) {
+                    size_t idx = (size_t)iy * t.w + ix;
+                    int af = a[idx], ib = 255 - af, dw = 0, df = 0;
+                    for (int c = 0; c < 3; c++) {
+                        int v = a[(c + 1) * px + idx];
+                        int ew = (af * 255 + ib * bg[c]) / 255 - v;
+                        int ef = (af * fx[c] + ib * bg[c]) / 255 - v;
+                        dw += ew * ew;
+                        df += ef * ef;
+                    }
+                    if (dw < df) mark = WHITE;
+                }
                 memcpy(rgb[p], mark, 3);
             }
             bc1_encode((const uint8_t (*)[3])rgb, bntx + t.data + gob_addr(x * 16, y, (wb * 16 + 63) / 64, bh) + 8);
@@ -232,9 +249,12 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, bool small_pane
 }
 
 bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, size_t *szs_n) {
-    if (!brand || brand_n != BRAND_SIZE || memcmp(brand, "OPQB", 4) || rd32le(brand + 4) != 3 ||
-        crc32(0, brand + 16, BRAND_SIZE - 16) != rd32le(brand + 12)) return false;
+    if (!brand || brand_n < MIN_BRAND_SIZE || brand_n > MAX_BRAND_SIZE ||
+        memcmp(brand, "OPQB", 4) || rd32le(brand + 4) < 3 ||
+        crc32(0, brand + 16, brand_n - 16) != rd32le(brand + 12)) return false;
     uint32_t flags = rd32le(brand + 8);
+    const uint8_t *bg = (flags & HAS_COLORS) && brand_n >= COLORS_END ? brand + BG_OFF : DEF_BG;
+    const uint8_t *fx = (flags & HAS_COLORS) && brand_n >= COLORS_END ? brand + FX_OFF : DEF_FX;
     if (*szs_n < 16 || memcmp(*szs, "Yaz0", 4)) return false;
     Buf raw = {0}, out = {0};
     Sarc s = {0};
@@ -254,7 +274,7 @@ bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, siz
                 any = true;
                 static const char *panes[] = {"P_Pict", "P_ShopFill1", "P_ShopFill2", "P_ShopFill3",
                                               "P_ShopFill4", "P_ShopFill5", "P_Effect"};
-                for (int i = 0; shop && i < 7; i++) paint(shop, sn, panes[i], TEAL, WHITE, WHITE);
+                for (int i = 0; shop && i < 7; i++) paint(shop, sn, panes[i], fx, WHITE, WHITE);
             }
         }
         if (flags & HAS_HUB) {
@@ -262,14 +282,14 @@ bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, siz
             uint8_t *p = hub ? find_pic(hub, hn, "P_LR_00", &size) : NULL;
             float w = 0, h = 0;
             if (p) { memcpy(&w, p + 8 + 68, 4); memcpy(&h, p + 8 + 72, 4); }
-            int drawn = draw_hub(bntx, n, brand + HUB_OFF, p && w <= 48 && h <= 48);
+            int drawn = draw_hub(bntx, n, brand + HUB_OFF, bg, fx, p && w <= 48 && h <= 48);
             if (drawn) {
                 any = true;
                 if (hub) {
                     if (drawn == HUB_COLOUR) paint(hub, hn, "P_LR_00", WHITE, BLACK, WHITE);   // texture colours
-                    else paint(hub, hn, "P_LR_00", TEAL, WHITE, WHITE);
-                    paint(hub, hn, "P_PictBase", WHITE, NAVY, NAVY);
-                    paint(hub, hn, "P_Effect", TEAL, WHITE, WHITE);
+                    else paint(hub, hn, "P_LR_00", fx, WHITE, WHITE);
+                    paint(hub, hn, "P_PictBase", WHITE, bg, bg);
+                    paint(hub, hn, "P_Effect", fx, WHITE, WHITE);
                 }
             }
         }
