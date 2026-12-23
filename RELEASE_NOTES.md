@@ -1,4 +1,8 @@
-# 2on1 Installer OpenPak 1.0.1
+# 2on1 Installer OpenPak 1.0.2
+
+- Mit `--install` erscheint direkt die Installieren-Abfrage
+
+## 1.0.1
 
 - Mit dem Startparameter `--remove` erscheint direkt die Entfernen-Abfrage (für den Switch Patcher)
 

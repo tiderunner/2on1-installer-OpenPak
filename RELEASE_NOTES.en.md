@@ -1,4 +1,8 @@
-# 2on1 Installer OpenPak 1.0.1
+# 2on1 Installer OpenPak 1.0.2
+
+- The `--install` start argument opens the install question directly
+
+## 1.0.1
 
 - The `--remove` start argument opens the removal question directly (for the Switch Patcher)
 

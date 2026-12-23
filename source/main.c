@@ -602,6 +602,8 @@ int main(int argc, char *argv[]) {
         start_main();
         // "--remove" (from the Switch Patcher): open the removal question straight away.
         if (argc > 1 && !strcmp(argv[1], "--remove")) show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
+        // "--install": the same for installing, with the last or default choice of parts.
+        if (argc > 1 && !strcmp(argv[1], "--install")) { open_parts(); confirm_install(); }
     }
     bool touching = false;
     int tx = 0, ty = 0;
