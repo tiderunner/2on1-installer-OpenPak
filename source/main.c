@@ -121,7 +121,7 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
-static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja"};
+static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
 static void apply_lang(void) {
     Lang l = g_v.lang_choice ? (Lang)(g_v.lang_choice - 1) : (Lang)g_v.lang_system;
     i18n_set(l);
@@ -205,6 +205,7 @@ static void save_lang(int choice) {
 static void refresh_state(void) {
     Env e = {"sdmc:"};
     g_v.state = install_state(&e, &g_pack);
+    g_v.reinstall = g_v.state == STATE_BASIC && openpak_changed(&e);
     g_v.nbackups = list_backups(&e, g_backups, 16);
     for (int i = 0; i < g_v.nbackups; i++) backup_system(&e, g_backups[i], g_backup_fw[i], sizeof g_backup_fw[i]);
     if (g_v.backup_sel >= g_v.nbackups) g_v.backup_sel = g_v.nbackups ? g_v.nbackups - 1 : 0;

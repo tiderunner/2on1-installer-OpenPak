@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.2.0
+# 2on1 Installer OpenPak 1.3.0
+
+- **Deutsch:** Der Installer ist komplett übersetzt. Er folgt der Sprache der Konsole, mit **−** kannst du sie selbst wählen
+- **Neu installieren:** Die App meldet, wenn sich OpenPak seit der letzten Installation geändert hat (gilt für Installationen ab 1.3.0)
+
+## 1.2.0
 
 - Neu im Hauptmenü: **Check for update** lädt die neueste Version direkt auf der Switch und startet neu
 - Kein Kopieren am PC mehr nötig (ab dieser Version)

@@ -127,8 +127,8 @@ static void status_rows(const View *v, int y) {
     char fw[64], nb[16];
     snprintf(fw, sizeof fw, "%s%s", v->fw ? v->fw : "?", v->fw_ok ? "" : tr(T_ST_UNTESTED));
     snprintf(nb, sizeof nb, "%d", v->nbackups);
-    const char *vals[3] = {fw, STATE[v->state], nb};
-    Color cols[3] = {v->fw_ok ? SUB : WARN, v->state ? ACCENT : SUB, SUB};
+    const char *vals[3] = {fw, v->reinstall ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
+    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall ? WARN : v->state ? ACCENT : SUB, SUB};
     ui_rect(PANE_X, y, PANE_R - PANE_X, 3 * 58, 14, PLATE);
     for (int i = 0; i < 3; i++) {
         int ry = y + i * 58;
@@ -271,7 +271,7 @@ static void main_screen(const View *v, bool focus) {
     for (int i = 0; i < MAIN_COUNT; i++) row(v, i, v->sel == i, focus, tr(MAIN_ITEMS[i]), FG);
     ui_vline(RULE_X, HEAD_Y + 18, FOOT_Y - HEAD_Y - 36, 1, LINE);
     ui_text(PANE_X, 152, 30, FG, tr(MAIN_ITEMS[item]));
-    pane_text(PANE_X, 200, SUB, tr(MAIN_HELP[item]), PANE_TEXT_W);
+    pane_text(PANE_X, 200, SUB, tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]), PANE_TEXT_W);
     status_rows(v, FOOT_Y - 24 - 3 * 58);
     char left[64];
     snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));

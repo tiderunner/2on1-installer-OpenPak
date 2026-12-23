@@ -31,6 +31,7 @@ typedef struct {
     const char *fw;                  // "23.5.0"
     bool fw_ok;
     int state;                       // STATE_SHOWN_*
+    bool reinstall;                  // OpenPak changed since HOME was installed
     const char *message;             // dialog / error text ('\n' separated)
     bool fatal;                      // error dialog closes the app
     const char *ptitle, *pwhat;      // progress
@@ -58,4 +59,4 @@ int screens_parts_count(const View *v);
 int screens_parts_item(const View *v, int row);   // PART_* or ITEM_*
 // Screen a dialog sits on.
 Screen screens_under(Screen s);
-#define LANG_ROWS 4                      // language picker: same as the console, English, 简体中文, 日本語
+#define LANG_ROWS 5                      // language picker: same as the console, English, 简体中文, 日本語, Deutsch

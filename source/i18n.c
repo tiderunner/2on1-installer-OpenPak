@@ -1,4 +1,4 @@
-// See i18n.h. Terms follow each console language's own system wording (HOME Menu / HOME 菜单 /
+// See i18n.h. Terms follow each console language's own system wording (HOME Menu / HOME 菜单 / HOME-Menü /
 // HOMEメニュー, console / 主机 / 本体, ...). Text wraps by itself: '\n' only between paragraphs and
 // before lines that start with a button glyph.
 #include <string.h>
@@ -23,6 +23,7 @@ static const char *const EN[T_COUNT] = {
     [T_UP_DOWNLOADING] = "Downloading the update",
     [T_UP_LATEST] = "You already have the newest version.",
     [T_UP_FAILED] = "The update did not work: %s",
+    [T_HELP_REINSTALL] = "OpenPak has changed since the last install.\n\nInstall 2on1 again so HOME picks up the new icons and colours.",
     [T_HELP_REMOVE] = "Removes every 2on1 file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
@@ -33,6 +34,7 @@ static const char *const EN[T_COUNT] = {
     [T_HINT_RESTORE] = "Restore", [T_HINT_LANGUAGE] = "Language", [T_HINT_SELECT] = "Select",
     [T_ST_SYSTEM] = "System version", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "Backups",
     [T_ST_NOT_INSTALLED] = "Not installed", [T_ST_INSTALLED] = "Installed", [T_ST_OTHER] = "Another version",
+    [T_ST_REINSTALL] = "Reinstall needed",
     [T_ST_UNTESTED] = "  (untested)",
     [T_PN_BASE] = "System palette", [T_PN_HOME] = "HOME Menu", [T_PN_LOCK] = "Lock screen",
     [T_PN_SETTINGS] = "System Settings", [T_PN_USER] = "User page", [T_PN_QUICK] = "Quick settings",
@@ -131,6 +133,7 @@ static const char *const ZH[T_COUNT] = {
     [T_UP_DOWNLOADING] = "正在下载更新",
     [T_UP_LATEST] = "已经是最新版本。",
     [T_UP_FAILED] = "更新失败：%s",
+    [T_HELP_REINSTALL] = "OpenPak 在上次安装后有变化。\n\n请重新安装 2on1，让 HOME 菜单使用新的图标和颜色。",
     [T_HELP_REMOVE] = "删除全部 2on1 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
@@ -141,6 +144,7 @@ static const char *const ZH[T_COUNT] = {
     [T_HINT_RESTORE] = "恢复", [T_HINT_LANGUAGE] = "语言", [T_HINT_SELECT] = "确定",
     [T_ST_SYSTEM] = "系统版本", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "备份",
     [T_ST_NOT_INSTALLED] = "未安装", [T_ST_INSTALLED] = "已安装", [T_ST_OTHER] = "其他版本",
+    [T_ST_REINSTALL] = "需要重新安装",
     [T_ST_UNTESTED] = "（未测试）",
     [T_PN_BASE] = "系统配色", [T_PN_HOME] = "HOME 菜单", [T_PN_LOCK] = "锁屏画面",
     [T_PN_SETTINGS] = "系统设置", [T_PN_USER] = "用户页面", [T_PN_QUICK] = "快捷设置",
@@ -239,6 +243,7 @@ static const char *const JA[T_COUNT] = {
     [T_UP_DOWNLOADING] = "アップデートをダウンロード中",
     [T_UP_LATEST] = "最新バージョンです。",
     [T_UP_FAILED] = "アップデートできませんでした：%s",
+    [T_HELP_REINSTALL] = "前回のインストール後に OpenPak が変更されました。\n\n新しいアイコンと色を反映するには、2on1 をもう一度インストールしてください。",
     [T_HELP_REMOVE] = "2on1 のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"
@@ -249,6 +254,7 @@ static const char *const JA[T_COUNT] = {
     [T_HINT_RESTORE] = "復元", [T_HINT_LANGUAGE] = "言語", [T_HINT_SELECT] = "決定",
     [T_ST_SYSTEM] = "システムバージョン", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "バックアップ",
     [T_ST_NOT_INSTALLED] = "未インストール", [T_ST_INSTALLED] = "インストール済み", [T_ST_OTHER] = "別のバージョン",
+    [T_ST_REINSTALL] = "再インストールが必要",
     [T_ST_UNTESTED] = "（未検証）",
     [T_PN_BASE] = "システムの配色", [T_PN_HOME] = "HOMEメニュー", [T_PN_LOCK] = "ロック画面",
     [T_PN_SETTINGS] = "設定", [T_PN_USER] = "ユーザーページ", [T_PN_QUICK] = "クイック設定",
@@ -331,7 +337,117 @@ static const char *const JA[T_COUNT] = {
     [T_MOVED_PART] = "2on1 のフォルダーを sdmc:/switch/2on1 に移動しました。\n\n古いフォルダー sdmc:/2on1 の一部の項目は、新しいフォルダーに同じ名前のものがあったため、そのまま残しています。上書きはしていません。確認してから古いフォルダーを削除してください。",
 };
 
-static const char *const *const TABLE[LANG_COUNT] = {EN, ZH, JA};
+static const char *const DE[T_COUNT] = {
+    [T_APP] = "2on1 UI Installer",
+    [T_TITLE_PARTS] = "Was soll installiert werden?",
+    [T_TITLE_BACKUPS] = "Backup wiederherstellen",
+    [T_MAIN_INSTALL] = "2on1 UI installieren",
+    [T_MAIN_RESTORE] = "Backup laden",
+    [T_MAIN_REMOVE] = "2on1 entfernen",
+    [T_HELP_INSTALL] = "Baut 2on1 UI aus den Systemdateien dieser Konsole und installiert es. Du wählst die Bildschirme, der Rest bleibt original.\n\n"
+                       "Keine Systemdatei wird geändert: Atmosph\xc3\xa8re lädt die neuen Dateien beim Start von der SD-Karte. Vorher wird ein Backup angelegt.",
+    [T_HELP_RESTORE] = "Stellt die Dateien wieder her, die vor einer Installation oder Entfernung gesichert wurden.\n\nDie Backups liegen in sdmc:/switch/2on1/backups. Alte kannst du dort mit " BTN_X " löschen.",
+    [T_MAIN_UPDATE] = "Nach Update suchen",
+    [T_HELP_UPDATE] = "Sucht auf GitHub nach einer neueren Version des Installers, lädt sie herunter und startet neu.\n\nBraucht eine Internetverbindung.",
+    [T_UP_CHECKING] = "Suche nach Updates",
+    [T_UP_DOWNLOADING] = "Update wird geladen",
+    [T_UP_LATEST] = "Du hast schon die neueste Version.",
+    [T_UP_FAILED] = "Das Update hat nicht geklappt: %s",
+    [T_HELP_REINSTALL] = "OpenPak hat sich seit der letzten Installation geändert.\n\nInstalliere 2on1 neu, damit HOME die neuen Icons und Farben übernimmt.",
+    [T_HELP_REMOVE] = "Entfernt alle 2on1-Dateien, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt.",
+    [T_ABOUT] = "Der Look der Switch 2 auf deiner Switch: ein Fanprojekt, nur zum Spaß. Keine Verbindung zu Nintendo, Nutzung auf eigene Gefahr.\n\n"
+                "Alles liegt auf der SD-Karte, Atmosph\xc3\xa8re lädt es beim Start. Keine Systemdatei wird angefasst: nach dem Entfernen ist alles wie vorher.\n\n"
+                "Bitte nicht mit NXThemes Installer oder anderen Theme-Tools mischen, sie ändern dieselben Dateien.\n\n"
+                "Funktioniert mit hellem und dunklem Design.\nMIT-Lizenz \xc2\xb7 github.com/natsumecy/2on1-ui",
+    [T_HINT_ABOUT] = "Info", [T_HINT_OPEN] = "Öffnen", [T_HINT_EXIT] = "Beenden", [T_HINT_BACK] = "Zurück",
+    [T_HINT_INSTALL] = "Installieren", [T_HINT_CHOOSE] = "Auswählen", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Löschen",
+    [T_HINT_RESTORE] = "Laden", [T_HINT_LANGUAGE] = "Sprache", [T_HINT_SELECT] = "Wählen",
+    [T_ST_SYSTEM] = "Systemversion", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "Backups",
+    [T_ST_NOT_INSTALLED] = "Nicht installiert", [T_ST_INSTALLED] = "Installiert", [T_ST_OTHER] = "Andere Version",
+    [T_ST_REINSTALL] = "Neu installieren",
+    [T_ST_UNTESTED] = "  (ungetestet)",
+    [T_PN_BASE] = "Systemfarben", [T_PN_HOME] = "HOME-Menü", [T_PN_LOCK] = "Sperrbildschirm",
+    [T_PN_SETTINGS] = "Systemeinstellungen", [T_PN_USER] = "Benutzerseite", [T_PN_QUICK] = "Schnelleinstellungen",
+    [T_PN_NOTIFY] = "Mitteilungen", [T_PN_POWER] = "Power-Menü und Overlays", [T_PN_CONTROLLER] = "Controller",
+    [T_PN_ALBUM] = "Album", [T_PN_KEYBOARD] = "Tastatur", [T_PN_USERSEL] = "Benutzerwahl und PIN",
+    [T_PN_OTHER] = "Weitere Systemseiten", [T_PN_SND_HOME] = "HOME-Sounds", [T_PN_SND_USER] = "Sounds der Benutzerseite",
+    [T_PN_SND_OVERLAY] = "Overlay-Sounds", [T_PN_ICONS] = "Icons und Animationen", [T_PN_HUD] = "Ziffern für Uhr und Akku",
+    [T_PH_BASE] = "",
+    [T_PH_HOME] = "Das HOME-Menü: Software, die Navigationstasten, Alle Software, Neuigkeiten, das Optionsmenü, virtuelle Softwarekarten und weitere kleine Seiten (Geschenke, Datentransfer, ...).",
+    [T_PH_LOCK] = "Der Sperrbildschirm: Uhr, Akku und Neuigkeiten.",
+    [T_PH_SETTINGS] = "Die Systemeinstellungen.",
+    [T_PH_USER] = "Deine Benutzerseite: Freunde, Profil und Benutzereinstellungen.",
+    [T_PH_QUICK] = "Die Schnelleinstellungen (HOME gedrückt halten).",
+    [T_PH_NOTIFY] = "Die Pop-up-Mitteilungen.",
+    [T_PH_POWER] = "Das Power-Menü (POWER gedrückt halten) und die anderen Overlay-Seiten.",
+    [T_PH_CONTROLLER] = "Die Controller-Seiten (Griff/Reihenfolge, Controller suchen, ...).",
+    [T_PH_ALBUM] = "Das Album und die Screenshot-Bearbeitung.",
+    [T_PH_KEYBOARD] = "Die Bildschirmtastaturen.",
+    [T_PH_USERSEL] = "Die Benutzerauswahl und die PIN-Eingabe der Altersbeschränkungen.",
+    [T_PH_OTHER] = "amiibo-Einstellungen, Datenverwaltung, Fehlermeldungen, Netzwerkverbindung, Ersteinrichtung und Mii-Maker.",
+    [T_PH_SND_HOME] = "Die Sounds von HOME und der WLAN-Einstellungen, erstellt aus deinen eigenen Switch-2-Dateien und an die Lautstärke der Konsole angepasst.",
+    [T_PH_SND_USER] = "Die Sounds der Benutzerseite, erstellt aus deinen eigenen Switch-2-Dateien.",
+    [T_PH_SND_OVERLAY] = "Sounds für Mitteilungen und Schnelleinstellungen, erstellt aus deinen eigenen Switch-2-Dateien.",
+    [T_PH_ICONS] = "Die Navigations-Icons der Switch 2 samt Animationen sowie Icons für Online-Dienst, Softwarekarte und Seitentitel, gezeichnet aus deinen eigenen Switch-2-Dateien.\n\nSie erscheinen auf den oben gewählten Bildschirmen.",
+    [T_PH_HUD] = "Die Ziffern für Uhr und Akku in HOME, Sperrbildschirm, Schnelleinstellungen und Controller-Seiten in der Schrift der Switch 2, gezeichnet aus deinen eigenen Switch-2-Dateien.\n\nSie erscheinen auf den oben gewählten Bildschirmen.",
+    [T_ROW_INSTALL] = "Installieren", [T_NS2_FILES] = "Switch-2-Dateien", [T_NS2_ATTENTION] = "Bitte prüfen",
+    [T_NS2_IN_FOLDER] = "Dateien in sdmc:/switch/2on1/ns2:",
+    [T_NS2_HUD_FONT] = "HUD-Schrift", [T_NS2_LAYOUT] = "HOME-Layout", [T_NS2_SYS_SND] = "Systemsounds",
+    [T_NS2_OVL_SND] = "Overlay-Sounds", [T_NS2_OK] = "OK", [T_NS2_TEX_MISSING] = "%d Texturen fehlen",
+    [T_NS2_SND_MISSING] = "%d Sounds fehlen",
+    [T_NS2_INTRO] = "Die Switch-2-Teile erscheinen, sobald alle vier Dateien deiner eigenen Switch 2 in sdmc:/switch/2on1/ns2 liegen und die Prüfung bestehen.\n",
+    [T_NS2_OUTRO] = "\n\nKorrigiere die markierten Dateien und starte die App neu.",
+    [T_NS2_LINE] = "\n%s: %s",
+    [T_PANE_INSTALL] = "Installieren", [T_PANE_EVERY] = "Alle Bildschirme", [T_PANE_SOME] = "%d von 12 Bildschirmen",
+    [T_PANE_SOUNDS_ONLY] = "Nur Sounds", [T_PANE_NOTHING] = "Noch nichts ausgewählt.",
+    [T_PANE_TEXT] = "%s%s.\n\nNicht gewählte Bildschirme bleiben (oder werden wieder) original. Vorher wird ein Backup angelegt.",
+    [T_PANE_WITH_LOOK_SOUNDS] = ", Switch-2-Look und Sounds", [T_PANE_WITH_LOOK] = " mit Switch-2-Look",
+    [T_PANE_AND_SOUNDS] = " und Sounds",
+    [T_BK_NONE] = "Keine Backups", [T_BK_NONE_HELP] = "Beim Installieren oder Entfernen wird eins angelegt.",
+    [T_BK_HELP] = "Die 2on1-Dateien, die kurz vor diesem Zeitpunkt auf der SD-Karte lagen.\n\n" BTN_A "  Laden: wiederherstellen (die Konsole startet neu).\n" BTN_X "  Löschen: Backup von der SD-Karte entfernen.",
+    [T_BK_MADE_ON] = "Erstellt mit Systemversion", [T_BK_NOT_RECORDED] = "Unbekannt",
+    [T_BK_NOW_RUNS] = "Diese Konsole läuft jetzt mit %s.", [T_BK_OLDER_APP] = "Von einer älteren Installer-Version.",
+    [T_BTN_CANCEL] = "Abbrechen", [T_BTN_INSTALL] = "Installieren", [T_BTN_REMOVE] = "Entfernen", [T_BTN_RESTORE] = "Laden",
+    [T_BTN_DELETE] = "Löschen", [T_BTN_RESTART] = "Neu starten", [T_BTN_CLOSE] = "Schließen", [T_BTN_OK] = "OK",
+    [T_CHOOSE_SCREEN] = "Wähle mindestens einen Bildschirm.",
+    [T_CHOOSE_SCREEN_PRO] = "Die Switch-2-Icons und -Ziffern erscheinen auf den gewählten Bildschirmen: Wähle mindestens einen.",
+    [T_CF_BUILD] = "Aus den Systemdateien dieser Konsole wird gebaut und installiert: %s%s.",
+    [T_CF_ALL] = "2on1 UI", [T_CF_SOME] = "%d der 12 Bildschirme von 2on1 UI", [T_CF_SOUNDS] = "die Switch-2-Sounds",
+    [T_CF_WITH_LOOK_SOUNDS] = " mit Switch-2-Look und Sounds", [T_CF_WITH_LOOK] = " mit Switch-2-Look",
+    [T_CF_AND_SOUNDS] = " samt Sounds",
+    [T_CF_NONE] = "Keine Theme-Dateien sind im Weg.",
+    [T_CF_BASIC] = "Die installierten 2on1-Dateien werden vorher gesichert.",
+    [T_CF_OTHER] = "An den Pfaden von 2on1 liegen Dateien eines anderen Tools (oder einer anderen 2on1-Version). Sie werden ersetzt und im Backup aufbewahrt. Andere Dateien bleiben unberührt.",
+    [T_CF_RESTARTS] = "Danach startet die Konsole neu.",
+    [T_CF_REMOVE] = "Alle 2on1-Dateien in atmosphere/contents werden entfernt, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt. Danach startet die Konsole neu.",
+    [T_CF_RESTORE] = "Die installierten 2on1-Dateien werden durch das Backup vom %s ersetzt.%s\n\nDanach startet die Konsole neu.",
+    [T_CF_RESTORE_UNKNOWN] = "\n\nBei diesem Backup ist die Systemversion unbekannt. Lade es nur, wenn es von %s stammt.",
+    [T_CF_RESTORE_OTHER] = "\n\nDieses Backup stammt von System %s, die Konsole läuft jetzt mit %s. Dateien einer anderen Version können den Start von HOME verhindern.",
+    [T_CF_DELETE] = "Das Backup vom %s wird von der SD-Karte gelöscht. Die installierten Dateien bleiben unverändert.",
+    [T_DELETE_FAILED] = "Backup konnte nicht gelöscht werden:\n%s",
+    [T_PR_INSTALLING] = "Installiere", [T_PR_REMOVING] = "Entferne 2on1", [T_PR_RESTORING] = "Stelle wieder her",
+    [T_PR_PREPARING] = "Vorbereitung", [T_PR_ICONS] = "Switch-2-Icons werden gezeichnet", [T_PR_KEYS] = "Systemschlüssel werden gelesen...",
+    [T_PR_NS2] = "Prüfe sdmc:/switch/2on1/ns2...", [T_PR_WAIT] = "Bitte warten. Konsole nicht ausschalten.",
+    [T_DONE_INSTALL] = "2on1 UI ist installiert.", [T_DONE_REMOVE] = "2on1 wurde entfernt.",
+    [T_DONE_RESTORE] = "Das Backup wurde wiederhergestellt.",
+    [T_DONE_RESTART] = "Starte die Konsole neu, damit HOME die neuen Dateien lädt.",
+    [T_DONE_BACKUP] = "\n\nBackup der vorherigen Dateien:\nsdmc:/switch/2on1/backups/%s",
+    [T_ERR_SOUNDS] = "Die Switch-2-Sounddateien sind nicht lesbar.", [T_ERR_LAYOUT] = "Die Switch-2-Layoutdatei ist nicht lesbar.",
+    [T_ERR_FONT] = "Die Switch-2-Schriftdatei ist nicht lesbar.", [T_ERR_NO_PACK] = "In dieser App fehlt das Datenpaket.",
+    [T_ERR_BAD_PACK] = "Das Datenpaket ist beschädigt.", [T_ERR_STORAGE] = "Der Systemspeicher lässt sich nicht öffnen.",
+    [T_ERR_KEYS] = "Die Schlüssel dieser Konsole sind nicht lesbar. Starte einmal Lockpick_RCM und öffne die App dann erneut.",
+    [T_ERR_STOCK] = "Die Systemdateien dieser Konsole (Version %s) weichen in %d Datei(en) vom Datenpaket ab:\n%s\n\nDiese Systemversion wird noch nicht unterstützt. Nichts wurde geändert.",
+    [T_LANG_TITLE] = "Sprache", [T_LANG_AUTO] = "Wie die Konsole (%s)",
+    [T_DISCLAIMER] = "Willkommen bei 2on1 UI!\n\n"
+                     "Das ist ein Fanprojekt, nur zum Spaß. Es stammt nicht von Nintendo und wird nicht von Nintendo unterstützt.\n\n"
+                     "Alles landet auf der SD-Karte, keine Systemdatei wird angefasst. Vor jeder Installation wird ein Backup angelegt. Die Nutzung erfolgt trotzdem auf eigene Gefahr.\n\n"
+                     "Nintendo-Dateien sind nicht enthalten: Die Switch-2-Teile entstehen aus Dateien deiner eigenen Konsolen.",
+    [T_BTN_AGREE] = "Verstanden, los", [T_BTN_QUIT] = "Beenden",
+    [T_MOVED] = "Der 2on1-Ordner wurde verschoben.\n\nEr lag unter sdmc:/2on1 und liegt jetzt samt Backups und Einstellungen unter sdmc:/switch/2on1. Sonst hat sich nichts geändert.",
+    [T_MOVED_PART] = "Der 2on1-Ordner wurde nach sdmc:/switch/2on1 verschoben.\n\nEinige Einträge im alten Ordner sdmc:/2on1 gab es im neuen schon, sie blieben liegen. Nichts wurde überschrieben. Prüfe sie und lösche dann den alten Ordner.",
+};
+
+static const char *const *const TABLE[LANG_COUNT] = {EN, ZH, JA, DE};
 static Lang g_lang = LANG_EN;
 
 void i18n_set(Lang l) { g_lang = l < LANG_COUNT ? l : LANG_EN; }
@@ -344,7 +460,7 @@ const char *tr(TextId id) {
 }
 
 const char *i18n_name(Lang l) {
-    static const char *const N[LANG_COUNT] = {"English", "简体中文", "日本語"};
+    static const char *const N[LANG_COUNT] = {"English", "简体中文", "日本語", "Deutsch"};
     return l < LANG_COUNT ? N[l] : "";
 }
 
@@ -352,41 +468,42 @@ Lang i18n_from_system(int set_language) {
     switch (set_language) {
     case 0: return LANG_JA;                                  // SetLanguage_JA
     case 6: case 11: case 15: case 16: return LANG_ZH;       // ZHCN, ZHTW, ZHHANS, ZHHANT
+    case 3: return LANG_DE;                                  // SetLanguage_DE
     default: return LANG_EN;
     }
 }
 
-// core messages: English, Chinese, Japanese
+// core messages: English, Chinese, Japanese, German
 static const char *const MSG[][LANG_COUNT] = {
-    {"system title not found", "找不到系统程序", "システムタイトルが見つかりません"},
-    {"system file not found", "找不到系统文件", "システムファイルが見つかりません"},
-    {"the Switch 2 sound files are missing", "缺少 Switch 2 音效文件", "Switch 2 のサウンドファイルがありません"},
-    {"the Switch 2 icons are missing", "缺少 Switch 2 图标", "Switch 2 のアイコンがありません"},
-    {"the Switch 2 HUD font is missing", "缺少 Switch 2 HUD 字体", "Switch 2 の HUD フォントがありません"},
-    {"out of memory", "内存不足", "メモリーが足りません"},
-    {"nothing is chosen", "没有选择任何内容", "何も選ばれていません"},
-    {"cannot write to the SD card", "无法写入 SD 卡", "SDカードに書き込めません"},
-    {"backup failed: nothing was changed", "备份失败：没有做任何改动", "バックアップに失敗しました。何も変更していません"},
-    {"cannot remove old files (restore the backup)", "无法删除旧文件（请恢复备份）", "古いファイルを削除できません（バックアップを復元してください）"},
-    {"cannot move new files in (restore the backup)", "无法放入新文件（请恢复备份）", "新しいファイルを置けません（バックアップを復元してください）"},
-    {"cannot write fsmitm.flag", "无法写入 fsmitm.flag", "fsmitm.flag を書き込めません"},
-    {"cannot remove files", "无法删除文件", "ファイルを削除できません"},
-    {"backup not found", "找不到备份", "バックアップが見つかりません"},
-    {"copy failed", "复制失败", "コピーに失敗しました"},
-    {"bad backup name", "备份名称无效", "バックアップ名が正しくありません"},
-    {"cannot delete the backup", "无法删除备份", "バックアップを削除できません"},
-    {"backing up current files", "正在备份当前文件", "今のファイルをバックアップ中"},
-    {"installing", "正在安装", "インストール中"},
-    {"done", "完成", "完了"},
-    {"removing", "正在删除", "削除中"},
-    {"removing current files", "正在删除当前文件", "今のファイルを削除中"},
-    {"restoring", "正在恢复", "復元中"},
-    {"Not found", "找不到", "見つかりません"},
-    {"Not a .zs file", "不是 .zs 文件", ".zs ファイルではありません"},
-    {"No HUD font inside", "里面没有 HUD 字体", "HUD フォントが入っていません"},
-    {"Not a TrueType font", "不是 TrueType 字体", "TrueType フォントではありません"},
-    {"No textures inside", "里面没有贴图", "テクスチャが入っていません"},
-    {"Not a sound archive", "不是音效档案", "サウンドアーカイブではありません"},
+    {"system title not found", "找不到系统程序", "システムタイトルが見つかりません", "Systemtitel nicht gefunden"},
+    {"system file not found", "找不到系统文件", "システムファイルが見つかりません", "Systemdatei nicht gefunden"},
+    {"the Switch 2 sound files are missing", "缺少 Switch 2 音效文件", "Switch 2 のサウンドファイルがありません", "die Switch-2-Sounddateien fehlen"},
+    {"the Switch 2 icons are missing", "缺少 Switch 2 图标", "Switch 2 のアイコンがありません", "die Switch-2-Icons fehlen"},
+    {"the Switch 2 HUD font is missing", "缺少 Switch 2 HUD 字体", "Switch 2 の HUD フォントがありません", "die Switch-2-HUD-Schrift fehlt"},
+    {"out of memory", "内存不足", "メモリーが足りません", "zu wenig Arbeitsspeicher"},
+    {"nothing is chosen", "没有选择任何内容", "何も選ばれていません", "nichts ausgewählt"},
+    {"cannot write to the SD card", "无法写入 SD 卡", "SDカードに書き込めません", "auf die SD-Karte kann nicht geschrieben werden"},
+    {"backup failed: nothing was changed", "备份失败：没有做任何改动", "バックアップに失敗しました。何も変更していません", "Backup fehlgeschlagen: nichts wurde geändert"},
+    {"cannot remove old files (restore the backup)", "无法删除旧文件（请恢复备份）", "古いファイルを削除できません（バックアップを復元してください）", "alte Dateien nicht löschbar (Backup laden)"},
+    {"cannot move new files in (restore the backup)", "无法放入新文件（请恢复备份）", "新しいファイルを置けません（バックアップを復元してください）", "neue Dateien nicht verschiebbar (Backup laden)"},
+    {"cannot write fsmitm.flag", "无法写入 fsmitm.flag", "fsmitm.flag を書き込めません", "fsmitm.flag nicht schreibbar"},
+    {"cannot remove files", "无法删除文件", "ファイルを削除できません", "Dateien nicht löschbar"},
+    {"backup not found", "找不到备份", "バックアップが見つかりません", "Backup nicht gefunden"},
+    {"copy failed", "复制失败", "コピーに失敗しました", "Kopieren fehlgeschlagen"},
+    {"bad backup name", "备份名称无效", "バックアップ名が正しくありません", "ungültiger Backup-Name"},
+    {"cannot delete the backup", "无法删除备份", "バックアップを削除できません", "Backup nicht löschbar"},
+    {"backing up current files", "正在备份当前文件", "今のファイルをバックアップ中", "aktuelle Dateien werden gesichert"},
+    {"installing", "正在安装", "インストール中", "wird installiert"},
+    {"done", "完成", "完了", "fertig"},
+    {"removing", "正在删除", "削除中", "wird entfernt"},
+    {"removing current files", "正在删除当前文件", "今のファイルを削除中", "aktuelle Dateien werden entfernt"},
+    {"restoring", "正在恢复", "復元中", "wird wiederhergestellt"},
+    {"Not found", "找不到", "見つかりません", "Nicht gefunden"},
+    {"Not a .zs file", "不是 .zs 文件", ".zs ファイルではありません", "Keine .zs-Datei"},
+    {"No HUD font inside", "里面没有 HUD 字体", "HUD フォントが入っていません", "Keine HUD-Schrift enthalten"},
+    {"Not a TrueType font", "不是 TrueType 字体", "TrueType フォントではありません", "Keine TrueType-Schrift"},
+    {"No textures inside", "里面没有贴图", "テクスチャが入っていません", "Keine Texturen enthalten"},
+    {"Not a sound archive", "不是音效档案", "サウンドアーカイブではありません", "Kein Soundarchiv"},
 };
 
 const char *tr_msg(const char *english) {

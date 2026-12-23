@@ -47,6 +47,12 @@ installiert, mit **OpenPak eShop** und **OpenPak Community** im HOME-Menü, dazu
 
 Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 
+## Updates und Sprache
+
+- **Nach Update suchen** im Hauptmenü lädt die neueste Version direkt auf der Switch.
+- Die App gibt es auf Deutsch, Englisch, Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.
+- Zeigt sie **Neu installieren**, hat sich OpenPak seit der letzten Installation geändert.
+
 ## So funktioniert es
 
 - Die App baut 2on1 UI aus den Systemdateien deiner Konsole. Die Systemdateien selbst bleiben

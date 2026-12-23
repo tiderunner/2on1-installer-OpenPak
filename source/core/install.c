@@ -5,6 +5,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <zlib.h>
 #include "install.h"
 #include "texops.h"
 #include "prosnd.h"
@@ -273,6 +274,44 @@ static void brand_home(const Env *e, uint8_t **d, size_t *n) {
     free(brand);
 }
 
+// Which OpenPak branding file HOME was built with (its CRC-32, 0 = none): <DATA_DIR>/openpak.txt.
+#define BRAND_RECORD DATA_DIR "/openpak.txt"
+
+static uint32_t brand_crc(const Env *e) {
+    char path[PATHMAX];
+    uint8_t *brand; size_t bn;
+    snprintf(path, sizeof path, "%s/" OPENPAK_BRAND, e->root);
+    if (!read_all(path, &brand, &bn)) return 0;
+    uint32_t c = (uint32_t)crc32(0, brand, bn);
+    free(brand);
+    return c;
+}
+
+static void forget_brand(const Env *e) {
+    char path[PATHMAX];
+    snprintf(path, sizeof path, "%s/" BRAND_RECORD, e->root);
+    remove(path);
+}
+
+static void record_brand(const Env *e, uint32_t parts) {
+    char path[PATHMAX], text[16];
+    forget_brand(e);
+    if (!(parts & PART_BIT(PART_HOME))) return;
+    snprintf(path, sizeof path, "%s/" BRAND_RECORD, e->root);
+    int n = snprintf(text, sizeof text, "%08x\n", (unsigned)brand_crc(e));
+    write_all(path, (const uint8_t *)text, (size_t)n);
+}
+
+bool openpak_changed(const Env *e) {
+    char path[PATHMAX], text[16] = {0};
+    uint8_t *d; size_t n;
+    snprintf(path, sizeof path, "%s/" BRAND_RECORD, e->root);
+    if (!read_all(path, &d, &n)) return false;
+    memcpy(text, d, n < sizeof text - 1 ? n : sizeof text - 1);
+    free(d);
+    return (uint32_t)strtoul(text, NULL, 16) != brand_crc(e);
+}
+
 static bool build_job(const Env *e, const Job *j, const ProInputs *snd, uint8_t **d, size_t *n, const char **why) {
     uint8_t *stock; size_t sn;
     if (!e->read(e->read_ctx, j->t ? j->t : &j->src, &stock, &sn, why)) return false;
@@ -359,6 +398,7 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
     char info[96];
     int l = snprintf(info, sizeof info, "basic\nparts %x\nbackup %s\n", (unsigned)parts, e->stamp);
     write_all(path, info, l);
+    record_brand(e, parts);
     progress(e, total, total, "done");
     return true;
 }
@@ -389,6 +429,7 @@ bool uninstall_all(const Env *e, const Pack *p, const char **why) {
     prune_dirs(e, p);
     marker(e, path);
     remove(path);
+    forget_brand(e);
     prune_own(e);
     progress(e, 3, 3, "done");
     return true;
@@ -414,6 +455,7 @@ bool restore_backup(const Env *e, const Pack *p, const char *name, const char **
     prune_dirs(e, p);
     marker(e, path);
     remove(path);
+    forget_brand(e);
     progress(e, 2, 2, "done");
     return true;
 }

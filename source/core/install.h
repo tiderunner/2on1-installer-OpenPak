@@ -49,6 +49,9 @@ typedef struct { const uint8_t *sys, *ovl; size_t sys_n, ovl_n; const struct Ns2
 // <root>/switch/2on1/backups/<stamp>/, remove them all (parts not chosen go back to stock), move the new
 // files in. pro may be NULL when no Pro part is chosen. PART_ICONS / PART_HUD change the chosen screens only.
 bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs *pro, const char **why);
+// True when the last install of this app built HOME and OpenPak's branding file has changed since
+// (installs made before 1.3.0 recorded nothing: false).
+bool openpak_changed(const Env *e);
 // Every layout part.
 bool install_basic(const Env *e, const Pack *p, const char **why);
 // Parts recorded by the last install of this app (PARTS_LAYOUT for older installs), 0 if none.
