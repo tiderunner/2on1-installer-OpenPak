@@ -1,6 +1,7 @@
 # 2on1 Installer OpenPak 1.0.2
 
 - The `--install` start argument opens the install question directly
+- The homebrew menu now lists natsumecy and TideRuNNeR as authors
 
 ## 1.0.1
 

@@ -1,6 +1,7 @@
 # 2on1 Installer OpenPak 1.0.2
 
 - Mit `--install` erscheint direkt die Installieren-Abfrage
+- Im Homebrew-Menü stehen jetzt natsumecy und TideRuNNeR als Autoren
 
 ## 1.0.1
 
