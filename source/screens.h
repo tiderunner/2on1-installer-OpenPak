@@ -16,7 +16,7 @@ typedef enum {
 } Screen;
 
 // Every row opens the next step (a screen or a confirmation); About is Y, Exit is +.
-enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_COUNT };
+enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_UPDATE, MAIN_COUNT };
 // rows of the parts screen besides the parts themselves
 enum { ITEM_NS2 = 100, ITEM_INSTALL = 101 };
 enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };

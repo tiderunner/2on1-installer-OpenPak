@@ -43,8 +43,8 @@ static const Pal *P = &DARK;
 #define DLG_W 720
 #define DLG_BTN_H 78
 
-static const TextId MAIN_ITEMS[MAIN_COUNT] = {T_MAIN_INSTALL, T_MAIN_RESTORE, T_MAIN_REMOVE};
-static const TextId MAIN_HELP[MAIN_COUNT] = {T_HELP_INSTALL, T_HELP_RESTORE, T_HELP_REMOVE};
+static const TextId MAIN_ITEMS[MAIN_COUNT] = {T_MAIN_INSTALL, T_MAIN_RESTORE, T_MAIN_REMOVE, T_MAIN_UPDATE};
+static const TextId MAIN_HELP[MAIN_COUNT] = {T_HELP_INSTALL, T_HELP_RESTORE, T_HELP_REMOVE, T_HELP_UPDATE};
 
 static float phase(const View *v) { return (v->frame % LOOP) * 360.0f / LOOP; }
 

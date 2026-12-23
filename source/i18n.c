@@ -17,6 +17,12 @@ static const char *const EN[T_COUNT] = {
     [T_HELP_INSTALL] = "Builds 2on1 UI from this console's own system files and installs it. Choose the screens you want; the rest stay stock.\n\n"
                        "No system file is changed: Atmosph\xc3\xa8re loads the new files from the SD card at boot. The files installed now are backed up first.",
     [T_HELP_RESTORE] = "Puts back the files saved before an install or a removal.\n\nBackups live in sdmc:/switch/2on1/backups. You can delete old ones there with " BTN_X ".",
+    [T_MAIN_UPDATE] = "Check for update",
+    [T_HELP_UPDATE] = "Looks for a newer version of this installer on GitHub, downloads it and restarts.\n\nNeeds an internet connection.",
+    [T_UP_CHECKING] = "Checking for updates",
+    [T_UP_DOWNLOADING] = "Downloading the update",
+    [T_UP_LATEST] = "You already have the newest version.",
+    [T_UP_FAILED] = "The update did not work: %s",
     [T_HELP_REMOVE] = "Removes every 2on1 file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
@@ -119,6 +125,12 @@ static const char *const ZH[T_COUNT] = {
     [T_HELP_INSTALL] = "用这台主机自己的系统文件生成 2on1 UI 并安装。可以选择要替换的界面，其余界面保持原样。\n\n"
                        "不会修改任何系统文件：新文件放在 SD 卡上，由 Atmosph\xc3\xa8re 在启动时加载。当前安装的文件会先备份。",
     [T_HELP_RESTORE] = "放回安装或删除前保存的文件。\n\n备份保存在 sdmc:/switch/2on1/backups，可以在那里按 " BTN_X " 删除旧的备份。",
+    [T_MAIN_UPDATE] = "检查更新",
+    [T_HELP_UPDATE] = "在 GitHub 上查找本安装器的新版本，下载后重新启动。\n\n需要网络连接。",
+    [T_UP_CHECKING] = "正在检查更新",
+    [T_UP_DOWNLOADING] = "正在下载更新",
+    [T_UP_LATEST] = "已经是最新版本。",
+    [T_UP_FAILED] = "更新失败：%s",
     [T_HELP_REMOVE] = "删除全部 2on1 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
@@ -221,6 +233,12 @@ static const char *const JA[T_COUNT] = {
     [T_HELP_INSTALL] = "この本体のシステムファイルから 2on1 UI を作ってインストールします。選ばなかった画面は元のままです。\n\n"
                        "システムファイルは変更しません。ファイルは SDカードに置かれ、起動時に Atmosph\xc3\xa8re が読み込みます。今のファイルは先にバックアップされます。",
     [T_HELP_RESTORE] = "インストールや削除の前に保存したファイルを元に戻します。\n\nバックアップは sdmc:/switch/2on1/backups にあります。古いものはそこで " BTN_X " で削除できます。",
+    [T_MAIN_UPDATE] = "アップデートを確認",
+    [T_HELP_UPDATE] = "このインストーラーの新しいバージョンを GitHub で探し、ダウンロードして再起動します。\n\nインターネット接続が必要です。",
+    [T_UP_CHECKING] = "アップデートを確認中",
+    [T_UP_DOWNLOADING] = "アップデートをダウンロード中",
+    [T_UP_LATEST] = "最新バージョンです。",
+    [T_UP_FAILED] = "アップデートできませんでした：%s",
     [T_HELP_REMOVE] = "2on1 のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"

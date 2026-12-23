@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.1.0
+# 2on1 Installer OpenPak 1.2.0
+
+- New in the main menu: **Check for update** downloads the newest version on the Switch and restarts
+- No more copying from a PC (from this version on)
+
+## 1.1.0
 
 - **OpenPak Rewards:** the GameShare button now shows OpenPak's gold star
 - Star and colour come from your own OpenPak installation (Switch Patcher 0.6.0 or newer, then install 2on1 again)
