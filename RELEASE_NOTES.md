@@ -1,4 +1,8 @@
-# 2on1 Installer OpenPak 1.0.0
+# 2on1 Installer OpenPak 1.0.1
+
+- Mit dem Startparameter `--remove` erscheint direkt die Entfernen-Abfrage (für den Switch Patcher)
+
+## 1.0.0
 
 Erste Version mit eigener Versionsnummer. Inoffizieller Fork von
 [natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer) 0.3.3. Kostenlos, MIT-Lizenz.
