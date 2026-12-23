@@ -52,7 +52,7 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
   unverändert, alles landet auf der SD-Karte in `atmosphere/contents`.
 - Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an.
 - Die OpenPak-Symbole liest sie aus `atmosphere/config/openpak/qlaunch_brand.bin`, also aus deiner
-  eigenen OpenPak-Installation. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
+  eigenen OpenPak-Installation, samt der Farben. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
 
 ## Gut zu wissen
 

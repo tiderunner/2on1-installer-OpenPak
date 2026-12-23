@@ -1,7 +1,13 @@
-# 2on1 Installer OpenPak 0.3.3-openpak2
+# 2on1 Installer OpenPak 0.3.3-openpak3
 
 Inoffizieller Fork von [natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer) 0.3.3
 mit OpenPak eShop und OpenPak Community im 2on1-HOME-Menü. Kostenlos, MIT-Lizenz.
+
+## Neu in openpak3
+
+- Die Button-Farben werden jetzt aus deiner OpenPak-Branding-Datei gelesen, statt fest im Code zu stehen
+- Akzeptiert auch neuere Versionen der Branding-Datei, solange neue Felder nur angehängt werden
+- Danke an [tobagin](https://github.com/tobagin) für den Pull Request
 
 ## Neu gegenüber dem Original
 
