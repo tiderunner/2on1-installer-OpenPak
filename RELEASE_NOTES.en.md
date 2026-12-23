@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.0.2
+# 2on1 Installer OpenPak 1.1.0
+
+- **OpenPak Rewards:** the GameShare button now shows OpenPak's gold star
+- Star and colour come from your own OpenPak installation (Switch Patcher 0.6.0 or newer, then install 2on1 again)
+
+## 1.0.2
 
 - The `--install` start argument opens the install question directly
 - The homebrew menu now lists natsumecy and TideRuNNeR as authors

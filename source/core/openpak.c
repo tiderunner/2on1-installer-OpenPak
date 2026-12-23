@@ -5,6 +5,8 @@
 // BC1 on the hub background colour), two 64-byte labels, and optional RGBA colours (lhub_bg_rgba,
 // lhub_fx_rgba). Later versions append new fields at the end. Both icons are block-linear with a
 // block height of one GOB.
+// v4 also carries the Rewards star for the GameShare button: after the v3 data (49372 bytes) a
+// mirrored 40x32 picture (20x32 BC4), a 64-byte label and an RGBA colour (flag bit 7).
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
@@ -16,7 +18,8 @@
 enum { SHOP_OFF = 16, SHOP_SIZE = 1024, HUB_OFF = SHOP_OFF + SHOP_SIZE, HUB_SIZE = 2048,
        MIN_BRAND_SIZE = HUB_OFF + HUB_SIZE, MAX_BRAND_SIZE = 256 * 1024,
        BG_OFF = HUB_OFF + HUB_SIZE + 64 + 64, FX_OFF = BG_OFF + 4, COLORS_END = FX_OFF + 4,
-       HAS_SHOP = 1, HAS_HUB = 2, HAS_COLORS = 1 << 4, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
+       STAR_OFF = 49372, STAR_SIZE = 512, STAR_FG_OFF = STAR_OFF + STAR_SIZE + 64, STAR_END = STAR_FG_OFF + 4,
+       HAS_SHOP = 1, HAS_HUB = 2, HAS_COLORS = 1 << 4, HAS_STAR = 1 << 7, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
 
 // a: the shape (mask), rgb: its colours (Community only).
 typedef struct { uint8_t a[40 * 40], rgb[3][40 * 40]; } Icon;
@@ -121,6 +124,33 @@ static bool draw_shop(uint8_t *bntx, size_t n, const Icon *ic) {
     return ok;
 }
 
+// ---- Rewards star ----
+
+static void read_star(const uint8_t *src, Icon *ic) {
+    uint8_t lin[5 * 8 * 8], half[20 * 32];
+    deswizzle(src, STAR_SIZE, lin, 5, 8, 8, 1);
+    bc4_decode_image(lin, 20, 32, half);
+    memset(ic, 0, sizeof *ic);
+    for (int y = 0; y < 32; y++)
+        for (int x = 0; x < 20; x++) ic->a[y * 40 + x] = ic->a[y * 40 + 39 - x] = half[y * 20 + x];
+}
+
+static bool draw_star(uint8_t *bntx, size_t n, const Icon *ic) {
+    Tex t;
+    if (!tex_find(bntx, n, "RdtIcoHomeSplayFrame^s", &t) || t.w > 256 || t.h > 512) return false;
+    uint8_t *a = calloc(t.w, t.h);
+    if (!a) return false;
+    bool ok = true;
+    if (t.w == 256 && t.h == 512)                          // 2on1: 23 animation frames of 64x64
+        for (int i = 0; i < 23; i++) place(ic, ic->a, a + i / 4 * 64 * 256 + i % 4 * 64, 256, 64, 64, 44, 44);
+    else if (t.w == 20 && t.h == 32)                       // stock: the left half, mirrored by the layout
+        for (int y = 0; y < 32; y++) memcpy(a + y * 20, ic->a + y * 40, 20);
+    else ok = false;
+    ok = ok && write_alpha(bntx, &t, a);
+    free(a);
+    return ok;
+}
+
 // ---- layouts ----
 // 2on1 tints the buttons through the system palette (usd1 C_W ...) and vertex colours. For the two
 // OpenPak buttons the palette is unbound and the colour set directly.
@@ -177,6 +207,15 @@ static uint8_t *member(const Sarc *s, uint8_t *raw, const char *name, size_t *n)
     if (k < 0) return NULL;
     *n = s->e[k].end - s->e[k].start;
     return raw + s->e[k].start;
+}
+
+// Switch a picture pane off; size 0 too, in case an animation turns it on again.
+static void hide(uint8_t *d, size_t n, const char *name) {
+    uint32_t size;
+    uint8_t *p = find_pic(d, n, name, &size);
+    if (!p) return;
+    p[8] &= (uint8_t)~1u;
+    memset(p + 8 + 68, 0, 8);
 }
 
 // ---- Community ----
@@ -290,6 +329,23 @@ bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, siz
                     else paint(hub, hn, "P_LR_00", fx, WHITE, WHITE);
                     paint(hub, hn, "P_PictBase", WHITE, bg, bg);
                     paint(hub, hn, "P_Effect", fx, WHITE, WHITE);
+                }
+            }
+        }
+        if ((flags & HAS_STAR) && rd32le(brand + 4) >= 4 && brand_n >= STAR_END) {
+            size_t pn = 0;
+            uint8_t *splay = member(&s, raw.p, "blyt/RdtBtnSplay.bflyt", &pn);
+            Icon ic;
+            read_star(brand + STAR_OFF, &ic);
+            if (draw_star(bntx, n, &ic)) {
+                any = true;
+                const uint8_t *gold = brand + STAR_FG_OFF;
+                if (splay) {
+                    paint(splay, pn, "P_Pict_00", gold, WHITE, WHITE);
+                    paint(splay, pn, "P_Effect", gold, WHITE, WHITE);
+                    hide(splay, pn, "P_Pict_01");          // the GameShare waves
+                    hide(splay, pn, "P_Pict_02");
+                    hide(splay, pn, "P_Pict_03");
                 }
             }
         }

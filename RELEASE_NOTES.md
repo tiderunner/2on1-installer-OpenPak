@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.0.2
+# 2on1 Installer OpenPak 1.1.0
+
+- **OpenPak Rewards:** Der GameShare-Button zeigt jetzt den goldenen Stern von OpenPak
+- Stern und Farbe kommen aus deiner OpenPak-Installation (Switch Patcher ab 0.6.0, danach 2on1 neu installieren)
+
+## 1.0.2
 
 - Mit `--install` erscheint direkt die Installieren-Abfrage
 - Im Homebrew-Menü stehen jetzt natsumecy und TideRuNNeR als Autoren
