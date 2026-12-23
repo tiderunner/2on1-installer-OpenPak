@@ -10,7 +10,8 @@
 
 <p align="center">
   <a href="https://github.com/tiderunner/2on1-installer-OpenPak/releases"><b>Download</b></a> ·
-  <a href="RELEASE_NOTES.md">Release Notes</a>
+  <a href="RELEASE_NOTES.md">Patchnotes</a> ·
+  <a href="README.en.md">English</a>
 </p>
 
 # 2on1 Installer OpenPak
@@ -61,12 +62,6 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 - Die OpenPak-Benachrichtigung (Overlay) ist nicht angepasst.
 - Zurück auf Nintendo? 2on1 neu installieren, sonst bleiben die OpenPak-Symbole.
 - **Konsole startet nicht?** Auf der SD-Karte den Ordner `atmosphere/contents/0100000000001000` löschen.
-
-## Bauen
-
-GitHub Actions baut die NRO bei jedem Push: [Actions](https://github.com/tiderunner/2on1-installer-OpenPak/actions)
-→ letzten Lauf öffnen → Artefakt `2on1-installer-openpak`. Die Datenpakete holt der Build aus dem
-offiziellen Release v0.3.3 des Originals.
 
 ## Credits und Lizenz
 

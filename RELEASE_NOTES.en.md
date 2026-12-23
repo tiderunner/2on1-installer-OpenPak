@@ -1,0 +1,27 @@
+# 2on1 Installer OpenPak 1.0.0
+
+First release with its own version number. Unofficial fork of
+[natsumecy/2on1-installer](https://github.com/natsumecy/2on1-installer) 0.3.3. Free, MIT license.
+
+## New compared to the original
+
+- OpenPak eShop and OpenPak Community in the 2on1 HOME menu, using the icons from your OpenPak installation
+- Button colours are read from the OpenPak branding file
+- Newer branding file versions are accepted as long as new fields are only appended
+- Thanks to [tobagin](https://github.com/tobagin) for the pull request
+
+## Installation
+
+1. Select **OpenPak** in the OpenPak Switch Patcher.
+2. Copy `2on1-installer.nro` to `sdmc:/switch/2on1/` and start it from the homebrew menu.
+3. Install 2on1 UI with **HOME menu** and reboot.
+
+Updating from an earlier build: replace the NRO and install 2on1 again.
+
+## Good to know
+
+- Make a NAND backup first, ideally use emuMMC.
+- Firmware: 22.5.0, 23.0.1, 23.5.0, 23.6.0
+- The OpenPak notification (overlay) is not adapted.
+- Switching back to Nintendo? Install 2on1 again, otherwise the OpenPak icons stay.
+- Console does not boot: delete `atmosphere/contents/0100000000001000` on the SD card.
