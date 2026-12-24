@@ -153,8 +153,10 @@ static void pretty_stamp(const char *s, char *out, size_t n) {   // 20261205-020
 
 #define PRO_ROWS 5
 static const int PRO_ITEMS[PRO_ROWS] = {PART_ICONS, PART_HUD, PART_SND_HOME, PART_SND_USER, PART_SND_OVERLAY};
-int screens_parts_count(const View *v) { return 12 + (v->pro ? (v->pro_ok ? PRO_ROWS : 1) : 0) + 1; }
+int screens_parts_count(const View *v) { return 12 + v->openpak + (v->pro ? (v->pro_ok ? PRO_ROWS : 1) : 0) + 1; }
 int screens_parts_item(const View *v, int row) {
+    if (v->openpak && row == 1) return ITEM_OPENPAK;       // right below HOME
+    if (v->openpak && row > 1) row--;
     if (row < 12) return PART_HOME + row;
     row -= 12;
     if (v->pro) {
@@ -225,8 +227,13 @@ static void parts_screen(const View *v, bool focus) {
             ui_text_right(LIST_X + PL_W - 30, y + 41, 22, WARN, tr(T_NS2_ATTENTION));
             continue;
         }
-        ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, PART_NAME(item));
         int tx = LIST_X + PL_W - 30 - 52;
+        if (item == ITEM_OPENPAK) {
+            ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, tr(T_OP_NAME));
+            toggle(tx, y + 17, v->openpak_icons);
+            continue;
+        }
+        ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, PART_NAME(item));
         if (item >= PART_SND_HOME) {                       // Pro tag
             int w = ui_text_width(16, "Pro") + 20;
             ui_rect(tx - 16 - w, y + 18, w, 28, 14, LINE);
@@ -257,6 +264,9 @@ static void parts_screen(const View *v, bool focus) {
         ui_text(PPANE_X, 152, 30, FG, tr(T_NS2_FILES));
         pane_text(PPANE_X, 200, SUB, tr(T_NS2_IN_FOLDER), PPANE_TEXT_W);
         ns2_table(v, PPANE_X, 250, PANE_R);
+    } else if (item == ITEM_OPENPAK) {
+        ui_text(PPANE_X, 152, 30, FG, tr(T_OP_NAME));
+        pane_text(PPANE_X, 200, SUB, tr(T_OP_HELP), PPANE_TEXT_W);
     } else {
         ui_text(PPANE_X, 152, 30, FG, PART_NAME(item));
         pane_text(PPANE_X, 200, SUB, PART_HELP(item), PPANE_TEXT_W);
@@ -269,9 +279,16 @@ static void main_screen(const View *v, bool focus) {
     header(tr(T_APP));
     int item = v->sel;
     for (int i = 0; i < MAIN_COUNT; i++) row(v, i, v->sel == i, focus, tr(MAIN_ITEMS[i]), FG);
+    if (v->update) ui_circle(LIST_X + LIST_W - 30, row_y(MAIN_UPDATE) + ROW_H / 2, 7, ACCENT);
     ui_vline(RULE_X, HEAD_Y + 18, FOOT_Y - HEAD_Y - 36, 1, LINE);
     ui_text(PANE_X, 152, 30, FG, tr(MAIN_ITEMS[item]));
-    pane_text(PANE_X, 200, SUB, tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]), PANE_TEXT_W);
+    const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]);
+    char found[160];
+    if (item == MAIN_UPDATE && v->update) {
+        snprintf(found, sizeof found, tr(T_UP_AVAILABLE), v->update);
+        help = found;
+    }
+    pane_text(PANE_X, 200, SUB, help, PANE_TEXT_W);
     status_rows(v, FOOT_Y - 24 - 3 * 58);
     char left[64];
     snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));

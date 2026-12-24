@@ -21,6 +21,7 @@
 #include "audio.h"
 #include "update.h"
 #include "core/install.h"
+#include "core/openpak.h"
 #include "core/ns2.h"
 #include "core/ns2art.h"
 #include "core/ns2hud.h"
@@ -136,12 +137,14 @@ static void load_lang(void) {
     }
     g_v.lang_system = i18n_from_system((int)sl);
     g_v.lang_choice = 0;
+    g_v.openpak_icons = true;
     FILE *f = fopen(SETTINGS, "r");
     if (f) {
         char line[64];
         while (fgets(line, sizeof line, f)) {
             for (int l = 0; l < LANG_COUNT; l++)
                 if (!strncmp(line, "lang ", 5) && !strncmp(line + 5, LANG_CODE[l], 2)) g_v.lang_choice = l + 1;
+            if (!strncmp(line, "icons stock", 11)) g_v.openpak_icons = false;
             if (!strncmp(line, "agreed ", 7)) g_agreed = atoi(line + 7);
         }
         fclose(f);
@@ -186,12 +189,13 @@ static void migrate_old_folder(void) {
 
 // Only what differs from the defaults is written; nothing to write, no file (and no empty folder).
 static void save_settings(void) {
-    if (!g_v.lang_choice && !g_agreed) { remove(SETTINGS); rmdir(DATA); return; }
+    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons) { remove(SETTINGS); rmdir(DATA); return; }
     mkdir("sdmc:/switch", 0777);
     mkdir(DATA, 0777);
     FILE *f = fopen(SETTINGS, "w");
     if (!f) return;
     if (g_v.lang_choice) fprintf(f, "lang %s\n", LANG_CODE[g_v.lang_choice - 1]);
+    if (!g_v.openpak_icons) fprintf(f, "icons stock\n");
     if (g_agreed) fprintf(f, "agreed %d\n", g_agreed);
     fclose(f);
 }
@@ -204,6 +208,8 @@ static void save_lang(int choice) {
 
 static void refresh_state(void) {
     Env e = {"sdmc:"};
+    struct stat st;
+    g_v.openpak = !stat("sdmc:/" OPENPAK_BRAND, &st);
     g_v.state = install_state(&e, &g_pack);
     g_v.reinstall = g_v.state == STATE_BASIC && openpak_changed(&e);
     g_v.nbackups = list_backups(&e, g_backups, 16);
@@ -360,7 +366,7 @@ static void run(Screen what) {
     int k = what == S_CONFIRM_INSTALL ? 0 : what == S_CONFIRM_REMOVE ? 1 : 2;
     char st[32];
     stamp(st);
-    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock};
+    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons};
     const char *why = "";
     char name[32];
     snprintf(name, sizeof name, "%s", g_backups[g_v.backup_sel]);
@@ -464,12 +470,38 @@ static void load_sounds(void) {
     free(d);
 }
 
+// ---- the start-up check for a newer release, beside the menu so nothing waits for it ----
+static Thread g_checker;
+static bool g_checking;
+static volatile int g_found;                     // set by the thread: 1 = g_found_tag is newer
+static char g_found_tag[32];
+
+static void check_thread(void *arg) {
+    (void)arg;
+    char err[128];
+    g_found = update_check(APP_VERSION, g_found_tag, sizeof g_found_tag, err, sizeof err);
+}
+
+static void check_start(void) {
+    if (R_FAILED(threadCreate(&g_checker, check_thread, NULL, NULL, 0x80000, 0x2C, -2))) return;
+    g_checking = R_SUCCEEDED(threadStart(&g_checker));
+    if (!g_checking) threadClose(&g_checker);
+}
+
+static void check_join(void) {                   // before the network is used again, and on exit
+    if (!g_checking) return;
+    threadWaitForExit(&g_checker);
+    threadClose(&g_checker);
+    g_checking = false;
+}
+
 // After the splash (and the disclaimer the first time): the main menu, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
     g_v.screen = S_MAIN;
     load_sounds();
     audio_play(SND_STARTUP);
+    check_start();
     if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the main menu
 }
 
@@ -481,6 +513,7 @@ static void update_progress(int percent) { progress((void *)tr(T_UP_DOWNLOADING)
 static bool update_self(void) {                  // true: leave the app, the new version starts
     char tag[32], err[128] = "", part[520];
     progress((void *)tr(T_UP_CHECKING), 0, 0, "");
+    check_join();
     int r = update_check(APP_VERSION, tag, sizeof tag, err, sizeof err);
     if (r == 0) { show(S_ABOUT, "%s\n\nv" APP_VERSION, tr(T_UP_LATEST)); return false; }
     if (r > 0) {
@@ -524,6 +557,7 @@ static bool activate(void) {                     // false = leave the app
     case S_PARTS: {
         int item = screens_parts_item(&g_v, g_v.psel);
         if (item == ITEM_INSTALL) confirm_install();
+        else if (item == ITEM_OPENPAK) { g_v.openpak_icons = !g_v.openpak_icons; save_settings(); }
         else if (item < PART_COUNT) g_v.parts ^= PART_BIT(item);
         else if (item == ITEM_NS2) { char t[1024]; screens_ns2_text(&g_v, t, sizeof t); show(S_INFO, "%s", t); }
         break;
@@ -710,7 +744,8 @@ int main(int argc, char *argv[]) {
         if (k & HidNpadButton_A) {
             Screen before = g_v.screen;
             bool quiet = false;
-            bool sw = before == S_PARTS && screens_parts_item(&g_v, g_v.psel) < PART_COUNT;
+            int it = before == S_PARTS ? screens_parts_item(&g_v, g_v.psel) : ITEM_INSTALL;
+            bool sw = it < PART_COUNT || it == ITEM_OPENPAK;
             if (!quiet) audio_play(sw ? SND_FOCUS : SND_DECIDE);
             if (!activate()) break;
             bool opened = g_v.screen != before && ((g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_DELETE) ||
@@ -718,8 +753,10 @@ int main(int argc, char *argv[]) {
             if (opened) audio_play(SND_DIALOG);
         }
         g_v.frame++;
+        if (g_found == 1) g_v.update = g_found_tag;
         draw();                                      // every frame: the cursor turns
     }
+    check_join();
     audio_exit();
     if (g_rom_tid) romfs_close(&g_rom);
     if (g_keys.spl) splCryptoExit();

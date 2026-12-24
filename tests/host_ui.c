@@ -95,6 +95,8 @@ int main(int argc, char **argv) {
         {"F1-folder-moved", base},
         {"F2-folder-moved-part", base},
         {"R1-main-reinstall", base},
+        {"10-parts-openpak", base},
+        {"11-main-update", base},
     };
     for (int i = 12; i < 18; i++) {
         shots[i].v.screen = S_PARTS; shots[i].v.parts = PARTS_LAYOUT & ~PART_BIT(PART_ALBUM) & ~PART_BIT(PART_KEYBOARD);
@@ -147,6 +149,9 @@ int main(int argc, char **argv) {
     shots[26].v.screen = S_ABOUT; shots[26].v.message = tr(T_MOVED);
     shots[27].v.screen = S_ABOUT; shots[27].v.message = tr(T_MOVED_PART);
     shots[28].v.state = STATE_SHOWN_BASIC; shots[28].v.reinstall = true;
+    shots[29].v.screen = S_PARTS; shots[29].v.parts = PARTS_LAYOUT; shots[29].v.psel = 1;
+    shots[29].v.openpak = shots[29].v.openpak_icons = true;
+    shots[30].v.sel = MAIN_UPDATE; shots[30].v.update = "v1.5.0";
     char path[512];
     snprintf(path, sizeof path, "mkdir -p '%s%s'", argv[2], DIR[lang]);
     if (system(path)) return 1;

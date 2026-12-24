@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.3.0
+# 2on1 Installer OpenPak 1.4.0
+
+- **Icon-Auswahl:** Unter „Installieren“ gibt es den Schalter **OpenPak-Icons**. Aus = die Original-Icons von eShop, Online und GameShare, das HOME-Menü bleibt 2on1
+- **Update-Hinweis:** Die App prüft beim Start im Hintergrund auf eine neue Version und markiert dann **Nach Update suchen** mit einem Punkt
+
+## 1.3.0
 
 - **Deutsch:** Der Installer ist komplett übersetzt. Er folgt der Sprache der Konsole, mit **−** kannst du sie selbst wählen
 - **Neu installieren:** Die App meldet, wenn sich OpenPak seit der letzten Installation geändert hat (gilt für Installationen ab 1.3.0)

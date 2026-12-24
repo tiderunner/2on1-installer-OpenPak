@@ -16,6 +16,7 @@ typedef struct {
     const char *system;      // system version, e.g. "23.5.0": written into each new backup (info.txt)
     char (*stock)[160];      // every stock file of the whole_title() titles, "<tid>/romfs/..." (NULL: titles are not written whole)
     uint32_t nstock;
+    bool stock_icons;        // keep the stock button icons: no OpenPak icons on HOME
 } Env;
 
 // Titles that install_parts writes whole: when such a title gets a file, its other stock files go to the
