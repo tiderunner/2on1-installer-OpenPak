@@ -1,8 +1,10 @@
 # 2on1 Installer OpenPak 1.5.0
 
-- **Ultrahand menu:** if Ultrahand is installed, installing creates the **2on1 UI** package
-- In it: stock or OpenPak icons, 2on1 off or on. **Hold A** to swap the files and restart to hekate
-- Install once again with 1.5.0 to get it
+- **Ultrahand menu (optional):** turn on **Ultrahand menu** on the **Install** screen (off by default, needs Ultrahand)
+- **2on1 Settings:** turn 2on1 off and on
+- **2on1 Icons:** stock or OpenPak icons
+- **2on1 Update:** check for an update and download the installer
+- **Hold A** swaps the files and restarts to hekate
 
 ## 1.4.0
 

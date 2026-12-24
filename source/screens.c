@@ -153,10 +153,13 @@ static void pretty_stamp(const char *s, char *out, size_t n) {   // 20261205-020
 
 #define PRO_ROWS 5
 static const int PRO_ITEMS[PRO_ROWS] = {PART_ICONS, PART_HUD, PART_SND_HOME, PART_SND_USER, PART_SND_OVERLAY};
-int screens_parts_count(const View *v) { return 12 + v->openpak + (v->pro ? (v->pro_ok ? PRO_ROWS : 1) : 0) + 1; }
+int screens_parts_count(const View *v) { return 12 + v->openpak + v->uh + (v->pro ? (v->pro_ok ? PRO_ROWS : 1) : 0) + 1; }
 int screens_parts_item(const View *v, int row) {
-    if (v->openpak && row == 1) return ITEM_OPENPAK;       // right below HOME
-    if (v->openpak && row > 1) row--;
+    if (row > 0) {                                         // the switches right below HOME
+        if (v->openpak && row == 1) return ITEM_OPENPAK;
+        if (v->uh && row == 1 + v->openpak) return ITEM_ULTRAHAND;
+        row -= v->openpak + v->uh;
+    }
     if (row < 12) return PART_HOME + row;
     row -= 12;
     if (v->pro) {
@@ -228,9 +231,10 @@ static void parts_screen(const View *v, bool focus) {
             continue;
         }
         int tx = LIST_X + PL_W - 30 - 52;
-        if (item == ITEM_OPENPAK) {
-            ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, tr(T_OP_NAME));
-            toggle(tx, y + 17, v->openpak_icons);
+        if (item == ITEM_OPENPAK || item == ITEM_ULTRAHAND) {
+            bool op = item == ITEM_OPENPAK;
+            ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, tr(op ? T_OP_NAME : T_UH_NAME));
+            toggle(tx, y + 17, op ? v->openpak_icons : v->uh_menu);
             continue;
         }
         ui_text(LIST_X + 30, y + 41, 24, sel ? ACCENT : FG, PART_NAME(item));
@@ -264,9 +268,10 @@ static void parts_screen(const View *v, bool focus) {
         ui_text(PPANE_X, 152, 30, FG, tr(T_NS2_FILES));
         pane_text(PPANE_X, 200, SUB, tr(T_NS2_IN_FOLDER), PPANE_TEXT_W);
         ns2_table(v, PPANE_X, 250, PANE_R);
-    } else if (item == ITEM_OPENPAK) {
-        ui_text(PPANE_X, 152, 30, FG, tr(T_OP_NAME));
-        pane_text(PPANE_X, 200, SUB, tr(T_OP_HELP), PPANE_TEXT_W);
+    } else if (item == ITEM_OPENPAK || item == ITEM_ULTRAHAND) {
+        bool op = item == ITEM_OPENPAK;
+        ui_text(PPANE_X, 152, 30, FG, tr(op ? T_OP_NAME : T_UH_NAME));
+        pane_text(PPANE_X, 200, SUB, tr(op ? T_OP_HELP : T_UH_HELP), PPANE_TEXT_W);
     } else {
         ui_text(PPANE_X, 152, 30, FG, PART_NAME(item));
         pane_text(PPANE_X, 200, SUB, PART_HELP(item), PPANE_TEXT_W);

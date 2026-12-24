@@ -268,12 +268,6 @@ static bool add_stock_jobs(const Env *e, Job *jobs, int *nj) {
 #define UH_PACKAGE "switch/.packages/2on1"
 #define VARIANTS DATA_DIR "/variants"            // HOME with stock and OpenPak icons, while installing
 
-static bool has_ultrahand(const Env *e) {
-    char path[PATHMAX];
-    snprintf(path, sizeof path, "%s/config/ultrahand", e->root);
-    return exists(path);
-}
-
 static void remove_tree_at(const Env *e, const char *rel) {
     char path[PATHMAX];
     snprintf(path, sizeof path, "%s/%s", e->root, rel);
@@ -293,7 +287,7 @@ static void brand_home(const Env *e, uint8_t **d, size_t *n) {
     if (c) {
         memcpy(c, *d, cn);
         if (openpak_brand_home(brand, bn, &c, &cn)) {
-            if (has_ultrahand(e)) {
+            if (e->ultrahand) {
                 snprintf(path, sizeof path, "%s/" VARIANTS "/stock.szs", e->root);
                 write_all(path, *d, *n);
                 snprintf(path, sizeof path, "%s/" VARIANTS "/openpak.szs", e->root);
@@ -317,7 +311,7 @@ static bool package_text(const Env *e, const char *name, const char *text) {
 static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
     char src[PATHMAX], dst[PATHMAX], text[8192];
     remove_tree_at(e, UH_PACKAGE);
-    if (!has_ultrahand(e)) return;
+    if (!e->ultrahand) return;
     bool ok = true;
     for (int i = 0; ok && i < nj; i++) {
         contents(e, job_path(&jobs[i]), src);
@@ -330,12 +324,20 @@ static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
         snprintf(dst, sizeof dst, "%s/" UH_PACKAGE "/icons/%s", e->root, k ? "openpak.szs" : "stock.szs");
         if (exists(src)) { ok = copy_file(src, dst); icons++; }
     }
-    int l = snprintf(text, sizeof text, UH_HEAD, e->app_version ? e->app_version : "1");
-    snprintf(text + l, sizeof text - l, "%s%s", icons == 2 ? UH_ICONS : "", UH_POWER);
+    const char *v = e->app_version ? e->app_version : "1";
+    const char *nro = e->installer ? e->installer : "/switch/2on1/2on1-installer.nro";
+    int l = snprintf(text, sizeof text, UH_HEAD, v);
+    l += snprintf(text + l, sizeof text - l, "%s%s", UH_SETTINGS, icons == 2 ? UH_ICONS : "");
+    snprintf(text + l, sizeof text - l, UH_UPDATE, v, nro);
     ok = ok && package_text(e, "package.ini", text);
     for (size_t i = 0; ok && i < sizeof UH_LANG / sizeof *UH_LANG; i++) {
+        char json[4096];
+        int n = snprintf(json, sizeof json, "{\n");
+        for (size_t k = 0; k < UH_NKEYS; k++)
+            n += snprintf(json + n, sizeof json - n, "  \"%s\": \"%s\"%s\n", UH_KEYS[k], UH_LANG[i].text[k], k + 1 < UH_NKEYS ? "," : "");
+        snprintf(json + n, sizeof json - n, "}\n");
         snprintf(dst, sizeof dst, "lang/%s.json", UH_LANG[i].file);
-        ok = package_text(e, dst, UH_LANG[i].json);
+        ok = package_text(e, dst, json);
     }
     if (!ok) remove_tree_at(e, UH_PACKAGE);
 }

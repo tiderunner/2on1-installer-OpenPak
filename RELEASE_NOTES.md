@@ -1,8 +1,10 @@
 # 2on1 Installer OpenPak 1.5.0
 
-- **Ultrahand-Menü:** Ist Ultrahand installiert, legt die App beim Installieren das Paket **2on1 UI** an
-- Darin: Original- oder OpenPak-Icons, 2on1 aus oder an. **A halten** tauscht die Dateien und startet nach Hekate neu
-- Dafür einmal mit 1.5.0 neu installieren
+- **Ultrahand-Menü (optional):** Unter „Installieren“ den Schalter **Ultrahand-Menü** einschalten (standardmäßig aus, nur mit installiertem Ultrahand)
+- **2on1 Einstellungen:** 2on1 aus- und einschalten
+- **2on1 Icons:** Original- oder OpenPak-Icons
+- **2on1 Update:** nach Update suchen und den Installer herunterladen
+- **A halten** tauscht die Dateien und startet nach Hekate neu
 
 ## 1.4.0
 
