@@ -51,7 +51,8 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 
 - **Nach Update suchen** im Hauptmenü lädt die neueste Version direkt auf der Switch. Beim Start fragt die App GitHub nach einer neuen Version und zeigt dann einen Punkt an.
 - Der Schalter **OpenPak-Icons** unter „Installieren“ wählt zwischen OpenPak- und Original-Icons.
-- Optional mit Ultrahand (Schalter **Ultrahand-Menü**, standardmäßig aus): Paket **2on1 UI** mit 2on1 aus/an, Icons und Update.
+- Nach einem Firmware-Update warnt die App, wenn 2on1 neu installiert werden muss. Startet das HOME-Menü gar nicht mehr, hilft nur, den Ordner auf der SD-Karte zu löschen (siehe unten).
+- **Ultrahand ist optional** (Schalter **Ultrahand-Menü**, standardmäßig aus): Paket **2on1 UI** mit 2on1 aus/an, Icons und Update.
 - Die App gibt es auf Deutsch, Englisch, Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.
 - Zeigt sie **Neu installieren**, hat sich OpenPak seit der letzten Installation geändert.
 

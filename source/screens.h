@@ -50,6 +50,7 @@ typedef struct {
     bool openpak_icons;              // and they go on HOME
     bool uh;                         // Ultrahand is installed: its menu can be chosen
     bool uh_menu;                    // and gets written on install
+    const char *built_for;           // system the install was built on, when it differs from fw; else NULL
     const char *update;              // tag of a newer release found at start-up, or NULL
     bool splash;                     // start-up: the progress screen is the splash (logo, name, version)
 } View;
