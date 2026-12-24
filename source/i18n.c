@@ -6,13 +6,14 @@
 
 #define BTN_A "\xee\x83\xa0"
 #define BTN_X "\xee\x83\xa2"
+#define BTN_Y "\xee\x83\xa3"
 
 static const char *const EN[T_COUNT] = {
     [T_APP] = "2on1 UI Installer",
     [T_TITLE_PARTS] = "Choose What to Install",
-    [T_TITLE_BACKUPS] = "Restore a Backup",
+    [T_TITLE_BACKUPS] = "Backups",
     [T_MAIN_INSTALL] = "Install 2on1 UI",
-    [T_MAIN_RESTORE] = "Restore a backup",
+    [T_MAIN_RESTORE] = "Manage backups",
     [T_MAIN_REMOVE] = "Remove 2on1",
     [T_HELP_INSTALL] = "Builds 2on1 UI from this console's own system files and installs it. Choose the screens you want; the rest stay stock.\n\n"
                        "No system file is changed: Atmosph\xc3\xa8re loads the new files from the SD card at boot. The files installed now are backed up first.",
@@ -31,14 +32,14 @@ static const char *const EN[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak has changed since the last install.\n\nInstall 2on1 again so HOME picks up the new icons and colours.",
     [T_HELP_FIRMWARE] = "The system was updated since the last install (%s, now %s).\n\nInstall 2on1 again. If this version is not supported yet, remove 2on1.",
     [T_WARN_FIRMWARE] = "Attention: 2on1 was built for system %s, this console now runs %s.\n\nThe old files can stop HOME from starting. Install 2on1 again, or remove it if this version is not supported yet.",
-    [T_NEWS] = "New in 1.6.0\n\nA warning when the system was updated after installing 2on1 (install once again so the app knows your version).\n\nThis note after every update.\n\nThe Ultrahand menu is marked as optional.",
+    [T_NEWS] = "New in 1.7.0\n\nManage backups: delete single ones, or all of them at once.",
     [T_HELP_REMOVE] = "Removes every 2on1 file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
                 "Please don\'t mix it with NXThemes Installer or other theme tools, as they change the same files. Remove one before using another.\n\n"
                 "Works with both light and dark themes.\nMIT licence \xc2\xb7 github.com/natsumecy/2on1-ui",
     [T_HINT_ABOUT] = "About", [T_HINT_OPEN] = "Open", [T_HINT_EXIT] = "Exit", [T_HINT_BACK] = "Back",
-    [T_HINT_INSTALL] = "Install", [T_HINT_CHOOSE] = "Choose", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Delete",
+    [T_HINT_INSTALL] = "Install", [T_HINT_CHOOSE] = "Choose", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Delete", [T_HINT_DELETE_ALL] = "Delete all",
     [T_HINT_RESTORE] = "Restore", [T_HINT_LANGUAGE] = "Language", [T_HINT_SELECT] = "Select",
     [T_ST_SYSTEM] = "System version", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "Backups",
     [T_ST_NOT_INSTALLED] = "Not installed", [T_ST_INSTALLED] = "Installed", [T_ST_OTHER] = "Another version",
@@ -82,7 +83,7 @@ static const char *const EN[T_COUNT] = {
     [T_PANE_WITH_LOOK_SOUNDS] = ", the Switch 2 look and the sounds", [T_PANE_WITH_LOOK] = " with the Switch 2 look",
     [T_PANE_AND_SOUNDS] = " and the sounds",
     [T_BK_NONE] = "No backups", [T_BK_NONE_HELP] = "An install or a removal makes one.",
-    [T_BK_HELP] = "The 2on1 files that were on the SD card just before this time.\n\n" BTN_A "  Restore: put them back (the console restarts).\n" BTN_X "  Delete: remove this backup from the SD card.",
+    [T_BK_HELP] = "The 2on1 files that were on the SD card just before this time.\n\n" BTN_A "  Restore: put them back (the console restarts).\n" BTN_X "  Delete: remove this backup from the SD card.\n" BTN_Y "  Delete all: remove every backup.",
     [T_BK_MADE_ON] = "Made on system version", [T_BK_NOT_RECORDED] = "Not recorded",
     [T_BK_NOW_RUNS] = "This console now runs %s.", [T_BK_OLDER_APP] = "Made by an older installer version.",
     [T_BTN_CANCEL] = "Cancel", [T_BTN_INSTALL] = "Install", [T_BTN_REMOVE] = "Remove", [T_BTN_RESTORE] = "Restore",
@@ -102,6 +103,7 @@ static const char *const EN[T_COUNT] = {
     [T_CF_RESTORE_UNKNOWN] = "\n\nThis backup does not say which system version it was made on. Restore it only if it is from %s.",
     [T_CF_RESTORE_OTHER] = "\n\nThis backup was made on system %s, this console now runs %s. Files made for another version can stop HOME from starting.",
     [T_CF_DELETE] = "The backup from %s is deleted from the SD card. The files installed now are not changed.",
+    [T_CF_DELETE_ALL] = "All backups are deleted from the SD card. The files installed now are not changed.",
     [T_DELETE_FAILED] = "Could not delete the backup:\n%s",
     [T_PR_INSTALLING] = "Installing", [T_PR_REMOVING] = "Removing 2on1", [T_PR_RESTORING] = "Restoring",
     [T_PR_PREPARING] = "Preparing", [T_PR_ICONS] = "drawing the Switch 2 icons", [T_PR_KEYS] = "Reading the system keys...",
@@ -128,9 +130,9 @@ static const char *const EN[T_COUNT] = {
 static const char *const ZH[T_COUNT] = {
     [T_APP] = "2on1 UI 安装器",
     [T_TITLE_PARTS] = "选择要安装的内容",
-    [T_TITLE_BACKUPS] = "恢复备份",
+    [T_TITLE_BACKUPS] = "备份",
     [T_MAIN_INSTALL] = "安装 2on1 UI",
-    [T_MAIN_RESTORE] = "恢复备份",
+    [T_MAIN_RESTORE] = "管理备份",
     [T_MAIN_REMOVE] = "删除 2on1",
     [T_HELP_INSTALL] = "用这台主机自己的系统文件生成 2on1 UI 并安装。可以选择要替换的界面，其余界面保持原样。\n\n"
                        "不会修改任何系统文件：新文件放在 SD 卡上，由 Atmosph\xc3\xa8re 在启动时加载。当前安装的文件会先备份。",
@@ -149,14 +151,14 @@ static const char *const ZH[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak 在上次安装后有变化。\n\n请重新安装 2on1，让 HOME 菜单使用新的图标和颜色。",
     [T_HELP_FIRMWARE] = "上次安装后系统已更新（安装时 %s，现在 %s）。\n\n请重新安装 2on1。如果尚不支持此版本，请删除 2on1。",
     [T_WARN_FIRMWARE] = "注意：2on1 是为系统 %s 生成的，本机现在是 %s。\n\n旧文件可能导致 HOME 菜单无法启动。请重新安装 2on1；如果尚不支持此版本，请删除。",
-    [T_NEWS] = "1.6.0 新内容\n\n安装 2on1 后系统有更新时会发出警告（请重新安装一次，让应用记录系统版本）。\n\n每次更新后显示此说明。\n\nUltrahand 菜单标记为可选。",
+    [T_NEWS] = "1.7.0 新内容\n\n管理备份：可单个删除，也可一次全部删除。",
     [T_HELP_REMOVE] = "删除全部 2on1 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
                 "请不要和 NXThemes Installer 等主题工具混用，它们改的是同一批文件。换用别的工具前，先把当前的删掉。\n\n"
                 "浅色、深色主题都完整支持。\nMIT 许可证 \xc2\xb7 github.com/natsumecy/2on1-ui",
     [T_HINT_ABOUT] = "关于", [T_HINT_OPEN] = "打开", [T_HINT_EXIT] = "退出", [T_HINT_BACK] = "返回",
-    [T_HINT_INSTALL] = "安装", [T_HINT_CHOOSE] = "选择", [T_HINT_DETAILS] = "详情", [T_HINT_DELETE] = "删除",
+    [T_HINT_INSTALL] = "安装", [T_HINT_CHOOSE] = "选择", [T_HINT_DETAILS] = "详情", [T_HINT_DELETE] = "删除", [T_HINT_DELETE_ALL] = "全部删除",
     [T_HINT_RESTORE] = "恢复", [T_HINT_LANGUAGE] = "语言", [T_HINT_SELECT] = "确定",
     [T_ST_SYSTEM] = "系统版本", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "备份",
     [T_ST_NOT_INSTALLED] = "未安装", [T_ST_INSTALLED] = "已安装", [T_ST_OTHER] = "其他版本",
@@ -200,7 +202,7 @@ static const char *const ZH[T_COUNT] = {
     [T_PANE_WITH_LOOK_SOUNDS] = "，以及 Switch 2 外观和音效", [T_PANE_WITH_LOOK] = "，含 Switch 2 外观",
     [T_PANE_AND_SOUNDS] = "以及音效",
     [T_BK_NONE] = "没有备份", [T_BK_NONE_HELP] = "安装或删除时会自动生成备份。",
-    [T_BK_HELP] = "这个时间之前 SD 卡上的 2on1 文件。\n\n" BTN_A "  恢复：放回这些文件（主机会重新启动）。\n" BTN_X "  删除：从 SD 卡上删除这个备份。",
+    [T_BK_HELP] = "这个时间之前 SD 卡上的 2on1 文件。\n\n" BTN_A "  恢复：放回这些文件（主机会重新启动）。\n" BTN_X "  删除：从 SD 卡上删除这个备份。\n" BTN_Y "  全部删除：删除所有备份。",
     [T_BK_MADE_ON] = "制作时的系统版本", [T_BK_NOT_RECORDED] = "未记录",
     [T_BK_NOW_RUNS] = "这台主机现在是 %s。", [T_BK_OLDER_APP] = "由旧版安装器制作。",
     [T_BTN_CANCEL] = "取消", [T_BTN_INSTALL] = "安装", [T_BTN_REMOVE] = "删除", [T_BTN_RESTORE] = "恢复",
@@ -220,6 +222,7 @@ static const char *const ZH[T_COUNT] = {
     [T_CF_RESTORE_UNKNOWN] = "\n\n这个备份没有记录制作时的系统版本。只有确定它是在 %s 下制作的才恢复。",
     [T_CF_RESTORE_OTHER] = "\n\n这个备份制作于系统 %s，这台主机现在是 %s。为其他版本制作的文件可能导致 HOME 菜单无法启动。",
     [T_CF_DELETE] = "将从 SD 卡上删除 %s 的备份。当前安装的文件不受影响。",
+    [T_CF_DELETE_ALL] = "将从 SD 卡上删除所有备份。当前安装的文件不受影响。",
     [T_DELETE_FAILED] = "无法删除备份：\n%s",
     [T_PR_INSTALLING] = "正在安装", [T_PR_REMOVING] = "正在删除 2on1", [T_PR_RESTORING] = "正在恢复",
     [T_PR_PREPARING] = "正在准备", [T_PR_ICONS] = "正在绘制 Switch 2 图标", [T_PR_KEYS] = "正在读取系统密钥……",
@@ -246,9 +249,9 @@ static const char *const ZH[T_COUNT] = {
 static const char *const JA[T_COUNT] = {
     [T_APP] = "2on1 UI インストーラー",
     [T_TITLE_PARTS] = "インストールする内容を選ぶ",
-    [T_TITLE_BACKUPS] = "バックアップを復元",
+    [T_TITLE_BACKUPS] = "バックアップ",
     [T_MAIN_INSTALL] = "2on1 UI をインストール",
-    [T_MAIN_RESTORE] = "バックアップを復元",
+    [T_MAIN_RESTORE] = "バックアップを管理",
     [T_MAIN_REMOVE] = "2on1 を削除",
     [T_HELP_INSTALL] = "この本体のシステムファイルから 2on1 UI を作ってインストールします。選ばなかった画面は元のままです。\n\n"
                        "システムファイルは変更しません。ファイルは SDカードに置かれ、起動時に Atmosph\xc3\xa8re が読み込みます。今のファイルは先にバックアップされます。",
@@ -267,14 +270,14 @@ static const char *const JA[T_COUNT] = {
     [T_HELP_REINSTALL] = "前回のインストール後に OpenPak が変更されました。\n\n新しいアイコンと色を反映するには、2on1 をもう一度インストールしてください。",
     [T_HELP_FIRMWARE] = "前回のインストール後にシステムが更新されました（%s → %s）。\n\n2on1 をもう一度インストールしてください。このバージョンに未対応の場合は、2on1 を削除してください。",
     [T_WARN_FIRMWARE] = "注意：2on1 はシステム %s 用に作られていますが、この本体は現在 %s です。\n\n古いファイルのままだと HOMEメニューが起動しないことがあります。再インストールするか、未対応の場合は削除してください。",
-    [T_NEWS] = "1.6.0 の新機能\n\n2on1 のインストール後にシステムが更新されると警告します（バージョンを記録するため、一度再インストールしてください）。\n\nアップデート後にこのお知らせを表示します。\n\nUltrahand メニューは任意と表示されます。",
+    [T_NEWS] = "1.7.0 の新機能\n\nバックアップの管理：1つずつ、またはまとめて削除できます。",
     [T_HELP_REMOVE] = "2on1 のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"
                 "NXThemes Installer などのテーマツールとは同じファイルを変更するため、併用しないでください。別のツールを使う前に、今のテーマを削除してください。\n\n"
                 "ライトテーマにもダークテーマにも対応しています。\nMIT ライセンス \xc2\xb7 github.com/natsumecy/2on1-ui",
     [T_HINT_ABOUT] = "情報", [T_HINT_OPEN] = "開く", [T_HINT_EXIT] = "終了", [T_HINT_BACK] = "戻る",
-    [T_HINT_INSTALL] = "インストール", [T_HINT_CHOOSE] = "選ぶ", [T_HINT_DETAILS] = "詳細", [T_HINT_DELETE] = "削除",
+    [T_HINT_INSTALL] = "インストール", [T_HINT_CHOOSE] = "選ぶ", [T_HINT_DETAILS] = "詳細", [T_HINT_DELETE] = "削除", [T_HINT_DELETE_ALL] = "すべて削除",
     [T_HINT_RESTORE] = "復元", [T_HINT_LANGUAGE] = "言語", [T_HINT_SELECT] = "決定",
     [T_ST_SYSTEM] = "システムバージョン", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "バックアップ",
     [T_ST_NOT_INSTALLED] = "未インストール", [T_ST_INSTALLED] = "インストール済み", [T_ST_OTHER] = "別のバージョン",
@@ -318,7 +321,7 @@ static const char *const JA[T_COUNT] = {
     [T_PANE_WITH_LOOK_SOUNDS] = "と Switch 2 の見た目・サウンド", [T_PANE_WITH_LOOK] = "（Switch 2 の見た目付き）",
     [T_PANE_AND_SOUNDS] = "とサウンド",
     [T_BK_NONE] = "バックアップはありません", [T_BK_NONE_HELP] = "インストールや削除のときに作られます。",
-    [T_BK_HELP] = "この時刻の直前に SDカードにあった 2on1 のファイルです。\n\n" BTN_A "  復元：元に戻します（本体が再起動します）。\n" BTN_X "  削除：このバックアップを SDカードから削除します。",
+    [T_BK_HELP] = "この時刻の直前に SDカードにあった 2on1 のファイルです。\n\n" BTN_A "  復元：元に戻します（本体が再起動します）。\n" BTN_X "  削除：このバックアップを SDカードから削除します。\n" BTN_Y "  すべて削除：全部のバックアップを削除します。",
     [T_BK_MADE_ON] = "作成時のシステムバージョン", [T_BK_NOT_RECORDED] = "記録なし",
     [T_BK_NOW_RUNS] = "この本体は現在 %s です。", [T_BK_OLDER_APP] = "古いバージョンのインストーラーで作成。",
     [T_BTN_CANCEL] = "キャンセル", [T_BTN_INSTALL] = "インストール", [T_BTN_REMOVE] = "削除", [T_BTN_RESTORE] = "復元",
@@ -338,6 +341,7 @@ static const char *const JA[T_COUNT] = {
     [T_CF_RESTORE_UNKNOWN] = "\n\nこのバックアップには作成時のシステムバージョンが記録されていません。%s で作成したものだけを復元してください。",
     [T_CF_RESTORE_OTHER] = "\n\nこのバックアップはシステム %s で作成されました。この本体は現在 %s です。別のバージョン用のファイルは、HOMEメニューが起動しなくなる原因になります。",
     [T_CF_DELETE] = "%s のバックアップを SDカードから削除します。今インストールされているファイルは変わりません。",
+    [T_CF_DELETE_ALL] = "すべてのバックアップを SDカードから削除します。今インストールされているファイルは変わりません。",
     [T_DELETE_FAILED] = "バックアップを削除できませんでした：\n%s",
     [T_PR_INSTALLING] = "インストール中", [T_PR_REMOVING] = "2on1 を削除中", [T_PR_RESTORING] = "復元中",
     [T_PR_PREPARING] = "準備中", [T_PR_ICONS] = "Switch 2 のアイコンを描画中", [T_PR_KEYS] = "システムの鍵を読み込み中…",
@@ -364,9 +368,9 @@ static const char *const JA[T_COUNT] = {
 static const char *const DE[T_COUNT] = {
     [T_APP] = "2on1 UI Installer",
     [T_TITLE_PARTS] = "Was soll installiert werden?",
-    [T_TITLE_BACKUPS] = "Backup wiederherstellen",
+    [T_TITLE_BACKUPS] = "Backups",
     [T_MAIN_INSTALL] = "2on1 UI installieren",
-    [T_MAIN_RESTORE] = "Backup laden",
+    [T_MAIN_RESTORE] = "Backups verwalten",
     [T_MAIN_REMOVE] = "2on1 entfernen",
     [T_HELP_INSTALL] = "Baut 2on1 UI aus den Systemdateien dieser Konsole und installiert es. Du wählst die Bildschirme, der Rest bleibt original.\n\n"
                        "Keine Systemdatei wird geändert: Atmosph\xc3\xa8re lädt die neuen Dateien beim Start von der SD-Karte. Vorher wird ein Backup angelegt.",
@@ -385,14 +389,14 @@ static const char *const DE[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak hat sich seit der letzten Installation geändert.\n\nInstalliere 2on1 neu, damit HOME die neuen Icons und Farben übernimmt.",
     [T_HELP_FIRMWARE] = "Das System wurde seit der letzten Installation aktualisiert (%s, jetzt %s).\n\nInstalliere 2on1 neu. Wird diese Version noch nicht unterstützt, entferne 2on1.",
     [T_WARN_FIRMWARE] = "Achtung: 2on1 wurde für System %s gebaut, diese Konsole läuft jetzt mit %s.\n\nDie alten Dateien können den Start des HOME-Menüs verhindern. Installiere 2on1 neu, oder entferne es, falls diese Version noch nicht unterstützt wird.",
-    [T_NEWS] = "Neu in 1.6.0\n\nWarnung, wenn das System nach der 2on1-Installation aktualisiert wurde (einmal neu installieren, damit die App deine Version kennt).\n\nDieser Hinweis nach jedem Update.\n\nDas Ultrahand-Menü ist als optional gekennzeichnet.",
+    [T_NEWS] = "Neu in 1.7.0\n\nBackups verwalten: einzeln löschen oder alle auf einmal.",
     [T_HELP_REMOVE] = "Entfernt alle 2on1-Dateien, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt.",
     [T_ABOUT] = "Der Look der Switch 2 auf deiner Switch: ein Fanprojekt, nur zum Spaß. Keine Verbindung zu Nintendo, Nutzung auf eigene Gefahr.\n\n"
                 "Alles liegt auf der SD-Karte, Atmosph\xc3\xa8re lädt es beim Start. Keine Systemdatei wird angefasst: nach dem Entfernen ist alles wie vorher.\n\n"
                 "Bitte nicht mit NXThemes Installer oder anderen Theme-Tools mischen, sie ändern dieselben Dateien.\n\n"
                 "Funktioniert mit hellem und dunklem Design.\nMIT-Lizenz \xc2\xb7 github.com/natsumecy/2on1-ui",
     [T_HINT_ABOUT] = "Info", [T_HINT_OPEN] = "Öffnen", [T_HINT_EXIT] = "Beenden", [T_HINT_BACK] = "Zurück",
-    [T_HINT_INSTALL] = "Installieren", [T_HINT_CHOOSE] = "Auswählen", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Löschen",
+    [T_HINT_INSTALL] = "Installieren", [T_HINT_CHOOSE] = "Auswählen", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Löschen", [T_HINT_DELETE_ALL] = "Alle löschen",
     [T_HINT_RESTORE] = "Laden", [T_HINT_LANGUAGE] = "Sprache", [T_HINT_SELECT] = "Wählen",
     [T_ST_SYSTEM] = "Systemversion", [T_ST_2ON1] = "2on1 UI", [T_ST_BACKUPS] = "Backups",
     [T_ST_NOT_INSTALLED] = "Nicht installiert", [T_ST_INSTALLED] = "Installiert", [T_ST_OTHER] = "Andere Version",
@@ -436,7 +440,7 @@ static const char *const DE[T_COUNT] = {
     [T_PANE_WITH_LOOK_SOUNDS] = ", Switch-2-Look und Sounds", [T_PANE_WITH_LOOK] = " mit Switch-2-Look",
     [T_PANE_AND_SOUNDS] = " und Sounds",
     [T_BK_NONE] = "Keine Backups", [T_BK_NONE_HELP] = "Beim Installieren oder Entfernen wird eins angelegt.",
-    [T_BK_HELP] = "Die 2on1-Dateien, die kurz vor diesem Zeitpunkt auf der SD-Karte lagen.\n\n" BTN_A "  Laden: wiederherstellen (die Konsole startet neu).\n" BTN_X "  Löschen: Backup von der SD-Karte entfernen.",
+    [T_BK_HELP] = "Die 2on1-Dateien, die kurz vor diesem Zeitpunkt auf der SD-Karte lagen.\n\n" BTN_A "  Laden: wiederherstellen (die Konsole startet neu).\n" BTN_X "  Löschen: Backup von der SD-Karte entfernen.\n" BTN_Y "  Alle löschen: jedes Backup entfernen.",
     [T_BK_MADE_ON] = "Erstellt mit Systemversion", [T_BK_NOT_RECORDED] = "Unbekannt",
     [T_BK_NOW_RUNS] = "Diese Konsole läuft jetzt mit %s.", [T_BK_OLDER_APP] = "Von einer älteren Installer-Version.",
     [T_BTN_CANCEL] = "Abbrechen", [T_BTN_INSTALL] = "Installieren", [T_BTN_REMOVE] = "Entfernen", [T_BTN_RESTORE] = "Laden",
@@ -456,6 +460,7 @@ static const char *const DE[T_COUNT] = {
     [T_CF_RESTORE_UNKNOWN] = "\n\nBei diesem Backup ist die Systemversion unbekannt. Lade es nur, wenn es von %s stammt.",
     [T_CF_RESTORE_OTHER] = "\n\nDieses Backup stammt von System %s, die Konsole läuft jetzt mit %s. Dateien einer anderen Version können den Start von HOME verhindern.",
     [T_CF_DELETE] = "Das Backup vom %s wird von der SD-Karte gelöscht. Die installierten Dateien bleiben unverändert.",
+    [T_CF_DELETE_ALL] = "Alle Backups werden von der SD-Karte gelöscht. Die installierten Dateien bleiben unverändert.",
     [T_DELETE_FAILED] = "Backup konnte nicht gelöscht werden:\n%s",
     [T_PR_INSTALLING] = "Installiere", [T_PR_REMOVING] = "Entferne 2on1", [T_PR_RESTORING] = "Stelle wieder her",
     [T_PR_PREPARING] = "Vorbereitung", [T_PR_ICONS] = "Switch-2-Icons werden gezeichnet", [T_PR_KEYS] = "Systemschlüssel werden gelesen...",

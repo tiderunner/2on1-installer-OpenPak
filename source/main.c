@@ -403,10 +403,16 @@ static void run(Screen what) {
     else show(S_ERROR, "%s", tr_msg(why));
 }
 
+static bool g_delete_all;                        // the delete question is about every backup
+
 static void delete_selected(void) {
     Env e = {"sdmc:"};
     const char *why = NULL;
-    if (!delete_backup(&e, g_backups[g_v.backup_sel], &why)) { show(S_ERROR, tr(T_DELETE_FAILED), tr_msg(why)); return; }
+    bool ok = true;
+    if (g_delete_all) {                          // the list holds only the newest: ask again until empty
+        while (ok && list_backups(&e, g_backups, 16) > 0) ok = delete_backup(&e, g_backups[0], &why);
+    } else ok = delete_backup(&e, g_backups[g_v.backup_sel], &why);
+    if (!ok) { show(S_ERROR, tr(T_DELETE_FAILED), tr_msg(why)); return; }
     refresh_state();
     g_v.screen = S_BACKUPS;
 }
@@ -742,7 +748,14 @@ int main(int argc, char *argv[]) {
         if ((k & HidNpadButton_X) && g_v.screen == S_BACKUPS && g_v.nbackups) {
             char d[40];
             pretty(g_backups[g_v.backup_sel], d, sizeof d);
+            g_delete_all = false;
             show(S_CONFIRM_DELETE, tr(T_CF_DELETE), d);
+            audio_play(SND_DIALOG);
+            k &= ~(u64)HidNpadButton_A;
+        }
+        if ((k & HidNpadButton_Y) && g_v.screen == S_BACKUPS && g_v.nbackups) {
+            g_delete_all = true;
+            show(S_CONFIRM_DELETE, "%s", tr(T_CF_DELETE_ALL));
             audio_play(SND_DIALOG);
             k &= ~(u64)HidNpadButton_A;
         }

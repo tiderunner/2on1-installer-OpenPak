@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.6.0
+# 2on1 Installer OpenPak 1.7.0
+
+- **Manage backups** (was "Restore a backup"): **A** restores, **X** deletes one, **Y** deletes all
+- Project page with pictures of the installer
+
+## 1.6.0
 
 - **Firmware warning:** the app warns at start when 2on1 was built for an older system version (install once again with 1.6.0 for this)
 - **What's new:** after an update the app shows the changes once
