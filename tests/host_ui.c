@@ -150,7 +150,7 @@ int main(int argc, char **argv) {
     shots[27].v.screen = S_ABOUT; shots[27].v.message = tr(T_MOVED_PART);
     shots[28].v.state = STATE_SHOWN_BASIC; shots[28].v.reinstall = true;
     shots[29].v.screen = S_PARTS; shots[29].v.parts = PARTS_LAYOUT; shots[29].v.psel = 1;
-    shots[29].v.openpak = shots[29].v.openpak_icons = true;
+    shots[29].v.openpak = shots[29].v.openpak_icons = shots[29].v.uh = true; shots[29].v.psel = 2;
     shots[30].v.sel = MAIN_UPDATE; shots[30].v.update = "v1.5.0";
     char path[512];
     snprintf(path, sizeof path, "mkdir -p '%s%s'", argv[2], DIR[lang]);

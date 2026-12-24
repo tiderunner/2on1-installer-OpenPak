@@ -32,5 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(sed -n 's/^APP_VERSION[[:space:]]*:=[[:space:]]*//p' Makefile)
-          gh release create "v$V" 2on1-installer.nro --draft --target "$GITHUB_SHA" \
-            --title "2on1 Installer OpenPak $V" --notes-file RELEASE_NOTES.md
+          sed '/^## /,$d' RELEASE_NOTES.md > notes.md   # only this version
+          echo "$V" > version.txt                     # read by the Ultrahand package
+          gh release create "v$V" 2on1-installer.nro version.txt --draft --target "$GITHUB_SHA" \
+            --title "2on1 Installer OpenPak $V" --notes-file notes.md

@@ -1,4 +1,12 @@
-# 2on1 Installer OpenPak 1.4.0
+# 2on1 Installer OpenPak 1.5.0
+
+- **Ultrahand-Menü (optional):** Unter „Installieren“ den Schalter **Ultrahand-Menü** einschalten (standardmäßig aus, nur mit installiertem Ultrahand)
+- **2on1 Einstellungen:** 2on1 aus- und einschalten
+- **2on1 Icons:** Original- oder OpenPak-Icons
+- **2on1 Update:** nach Update suchen und den Installer herunterladen
+- **A halten** tauscht die Dateien und startet nach Hekate neu
+
+## 1.4.0
 
 - **Icon-Auswahl:** Unter „Installieren“ gibt es den Schalter **OpenPak-Icons**. Aus = die Original-Icons von eShop, Online und GameShare, das HOME-Menü bleibt 2on1
 - **Update-Hinweis:** Die App prüft beim Start im Hintergrund auf eine neue Version und markiert dann **Nach Update suchen** mit einem Punkt
@@ -17,15 +25,6 @@
 
 - **OpenPak Rewards:** Der GameShare-Button zeigt jetzt den goldenen Stern von OpenPak
 - Stern und Farbe kommen aus deiner OpenPak-Installation (Switch Patcher ab 0.6.0, danach 2on1 neu installieren)
-
-## 1.0.2
-
-- Mit `--install` erscheint direkt die Installieren-Abfrage
-- Im Homebrew-Menü stehen jetzt natsumecy und TideRuNNeR als Autoren
-
-## 1.0.1
-
-- Mit dem Startparameter `--remove` erscheint direkt die Entfernen-Abfrage (für den Switch Patcher)
 
 ## 1.0.0
 

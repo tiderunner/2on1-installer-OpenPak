@@ -121,6 +121,7 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SETTINGS DATA "/settings.txt"
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
+static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";   // this app on the SD card
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
 static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
 static void apply_lang(void) {
@@ -138,12 +139,14 @@ static void load_lang(void) {
     g_v.lang_system = i18n_from_system((int)sl);
     g_v.lang_choice = 0;
     g_v.openpak_icons = true;
+    g_v.uh_menu = false;
     FILE *f = fopen(SETTINGS, "r");
     if (f) {
         char line[64];
         while (fgets(line, sizeof line, f)) {
             for (int l = 0; l < LANG_COUNT; l++)
                 if (!strncmp(line, "lang ", 5) && !strncmp(line + 5, LANG_CODE[l], 2)) g_v.lang_choice = l + 1;
+            if (!strncmp(line, "ultrahand on", 12)) g_v.uh_menu = true;
             if (!strncmp(line, "icons stock", 11)) g_v.openpak_icons = false;
             if (!strncmp(line, "agreed ", 7)) g_agreed = atoi(line + 7);
         }
@@ -189,13 +192,14 @@ static void migrate_old_folder(void) {
 
 // Only what differs from the defaults is written; nothing to write, no file (and no empty folder).
 static void save_settings(void) {
-    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons) { remove(SETTINGS); rmdir(DATA); return; }
+    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons && !g_v.uh_menu) { remove(SETTINGS); rmdir(DATA); return; }
     mkdir("sdmc:/switch", 0777);
     mkdir(DATA, 0777);
     FILE *f = fopen(SETTINGS, "w");
     if (!f) return;
     if (g_v.lang_choice) fprintf(f, "lang %s\n", LANG_CODE[g_v.lang_choice - 1]);
     if (!g_v.openpak_icons) fprintf(f, "icons stock\n");
+    if (g_v.uh_menu) fprintf(f, "ultrahand on\n");
     if (g_agreed) fprintf(f, "agreed %d\n", g_agreed);
     fclose(f);
 }
@@ -210,6 +214,7 @@ static void refresh_state(void) {
     Env e = {"sdmc:"};
     struct stat st;
     g_v.openpak = !stat("sdmc:/" OPENPAK_BRAND, &st);
+    g_v.uh = !stat("sdmc:/config/ultrahand", &st);
     g_v.state = install_state(&e, &g_pack);
     g_v.reinstall = g_v.state == STATE_BASIC && openpak_changed(&e);
     g_v.nbackups = list_backups(&e, g_backups, 16);
@@ -366,7 +371,8 @@ static void run(Screen what) {
     int k = what == S_CONFIRM_INSTALL ? 0 : what == S_CONFIRM_REMOVE ? 1 : 2;
     char st[32];
     stamp(st);
-    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons};
+    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons, APP_VERSION,
+             g_v.uh && g_v.uh_menu, strncmp(g_self, "sdmc:", 5) ? g_self : g_self + 5};
     const char *why = "";
     char name[32];
     snprintf(name, sizeof name, "%s", g_backups[g_v.backup_sel]);
@@ -506,7 +512,6 @@ static void start_main(void) {
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
-static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";
 
 static void update_progress(int percent) { progress((void *)tr(T_UP_DOWNLOADING), percent, 100, ""); }
 
@@ -558,6 +563,7 @@ static bool activate(void) {                     // false = leave the app
         int item = screens_parts_item(&g_v, g_v.psel);
         if (item == ITEM_INSTALL) confirm_install();
         else if (item == ITEM_OPENPAK) { g_v.openpak_icons = !g_v.openpak_icons; save_settings(); }
+        else if (item == ITEM_ULTRAHAND) { g_v.uh_menu = !g_v.uh_menu; save_settings(); }
         else if (item < PART_COUNT) g_v.parts ^= PART_BIT(item);
         else if (item == ITEM_NS2) { char t[1024]; screens_ns2_text(&g_v, t, sizeof t); show(S_INFO, "%s", t); }
         break;
@@ -745,7 +751,7 @@ int main(int argc, char *argv[]) {
             Screen before = g_v.screen;
             bool quiet = false;
             int it = before == S_PARTS ? screens_parts_item(&g_v, g_v.psel) : ITEM_INSTALL;
-            bool sw = it < PART_COUNT || it == ITEM_OPENPAK;
+            bool sw = it < PART_COUNT || it == ITEM_OPENPAK || it == ITEM_ULTRAHAND;
             if (!quiet) audio_play(sw ? SND_FOCUS : SND_DECIDE);
             if (!activate()) break;
             bool opened = g_v.screen != before && ((g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_DELETE) ||

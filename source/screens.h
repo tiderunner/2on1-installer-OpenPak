@@ -18,7 +18,7 @@ typedef enum {
 // Every row opens the next step (a screen or a confirmation); About is Y, Exit is +.
 enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_UPDATE, MAIN_COUNT };
 // rows of the parts screen besides the parts themselves
-enum { ITEM_NS2 = 100, ITEM_INSTALL = 101, ITEM_OPENPAK = 102 };
+enum { ITEM_NS2 = 100, ITEM_INSTALL = 101, ITEM_OPENPAK = 102, ITEM_ULTRAHAND = 103 };
 enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };
 
 typedef struct {
@@ -48,6 +48,8 @@ typedef struct {
     int lsel;                        // language picker row (0 = same as the console)
     bool openpak;                    // OpenPak's branding file is there: its icons can be switched
     bool openpak_icons;              // and they go on HOME
+    bool uh;                         // Ultrahand is installed: its menu can be chosen
+    bool uh_menu;                    // and gets written on install
     const char *update;              // tag of a newer release found at start-up, or NULL
     bool splash;                     // start-up: the progress screen is the splash (logo, name, version)
 } View;

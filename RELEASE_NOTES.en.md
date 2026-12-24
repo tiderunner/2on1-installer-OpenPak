@@ -1,4 +1,12 @@
-# 2on1 Installer OpenPak 1.4.0
+# 2on1 Installer OpenPak 1.5.0
+
+- **Ultrahand menu (optional):** turn on **Ultrahand menu** on the **Install** screen (off by default, needs Ultrahand)
+- **2on1 Settings:** turn 2on1 off and on
+- **2on1 Icons:** stock or OpenPak icons
+- **2on1 Update:** check for an update and download the installer
+- **Hold A** swaps the files and restarts to hekate
+
+## 1.4.0
 
 - **Icon choice:** the **Install** screen has an **OpenPak icons** switch. Off = the stock eShop, Online and GameShare icons; the HOME Menu stays 2on1
 - **Update notice:** the app checks for a newer version in the background at start and marks **Check for update** with a dot
@@ -17,15 +25,6 @@
 
 - **OpenPak Rewards:** the GameShare button now shows OpenPak's gold star
 - Star and colour come from your own OpenPak installation (Switch Patcher 0.6.0 or newer, then install 2on1 again)
-
-## 1.0.2
-
-- The `--install` start argument opens the install question directly
-- The homebrew menu now lists natsumecy and TideRuNNeR as authors
-
-## 1.0.1
-
-- The `--remove` start argument opens the removal question directly (for the Switch Patcher)
 
 ## 1.0.0
 
