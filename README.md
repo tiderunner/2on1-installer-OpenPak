@@ -32,6 +32,14 @@ installiert, mit **OpenPak eShop** und **OpenPak Community** im HOME-Menü, dazu
 
 <img src="docs/nachher-vorschau.png" width="320" alt="Nachher: eShop in Türkis, Community auf dunkelblauem Kreis">
 
+## Der Installer
+
+Am PC gerendert, keine Fotos.
+
+<img src="docs/screens/de-main.png" width="420" alt="Hauptmenü">
+<img src="docs/screens/de-install.png" width="420" alt="Auswahl">
+<img src="docs/screens/de-backups.png" width="420" alt="Backups">
+
 ## Voraussetzungen
 
 - Switch mit Atmosphère, Firmware **22.5.0, 23.0.1, 23.5.0 oder 23.6.0**
@@ -60,7 +68,7 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 
 - Die App baut 2on1 UI aus den Systemdateien deiner Konsole. Die Systemdateien selbst bleiben
   unverändert, alles landet auf der SD-Karte in `atmosphere/contents`.
-- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an.
+- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an. Unter **Backups verwalten** lädst du sie (**A**), löschst eines (**X**) oder alle (**Y**).
 - Die OpenPak-Symbole liest sie aus `atmosphere/config/openpak/qlaunch_brand.bin`, also aus deiner
   eigenen OpenPak-Installation, samt der Farben. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
 

@@ -336,8 +336,8 @@ static void backups_screen(const View *v, bool focus) {
         else snprintf(note, sizeof note, "%s", tr(T_BK_OLDER_APP));
         ui_text(PANE_X + 24, y + 96, 20, SUB, note);
     }
-    Hint h[] = {{'X', tr(T_HINT_DELETE)}, {'A', tr(T_HINT_RESTORE)}, {'B', tr(T_HINT_BACK)}};
-    footer(h, 3, NULL);
+    Hint h[] = {{'Y', tr(T_HINT_DELETE_ALL)}, {'X', tr(T_HINT_DELETE)}, {'A', tr(T_HINT_RESTORE)}, {'B', tr(T_HINT_BACK)}};
+    footer(h, 4, NULL);
 }
 
 // ---- dialogs ----

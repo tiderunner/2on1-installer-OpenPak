@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.6.0
+# 2on1 Installer OpenPak 1.7.0
+
+- **Backups verwalten** (bisher „Backup laden“): mit **A** laden, mit **X** eines löschen, mit **Y** alle löschen
+- Projektseite mit Bildern vom Installer
+
+## 1.6.0
 
 - **Firmware-Warnung:** Die App warnt beim Start, wenn 2on1 für eine ältere Systemversion gebaut wurde (dafür einmal mit 1.6.0 neu installieren)
 - **Was ist neu?** Nach einem Update zeigt die App einmal die Neuerungen
