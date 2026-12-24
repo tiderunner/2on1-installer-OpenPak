@@ -366,7 +366,7 @@ static void run(Screen what) {
     int k = what == S_CONFIRM_INSTALL ? 0 : what == S_CONFIRM_REMOVE ? 1 : 2;
     char st[32];
     stamp(st);
-    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons};
+    Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons, APP_VERSION};
     const char *why = "";
     char name[32];
     snprintf(name, sizeof name, "%s", g_backups[g_v.backup_sel]);

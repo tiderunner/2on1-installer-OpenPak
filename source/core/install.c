@@ -10,6 +10,7 @@
 #include "texops.h"
 #include "prosnd.h"
 #include "openpak.h"
+#include "ultrahand_text.h"
 
 #define PATHMAX 512
 static bool fail(const char **why, const char *w) { *why = w; return false; }
@@ -263,15 +264,80 @@ static bool add_stock_jobs(const Env *e, Job *jobs, int *nj) {
     return true;
 }
 
-// With OpenPak switched on, its icons go into the HOME menu just built (see openpak.h). If that is
-// not possible the HOME menu stays as 2on1 built it.
+// ---- Ultrahand: a package in switch/.packages that switches what was installed ----
+#define UH_PACKAGE "switch/.packages/2on1"
+#define VARIANTS DATA_DIR "/variants"            // HOME with stock and OpenPak icons, while installing
+
+static bool has_ultrahand(const Env *e) {
+    char path[PATHMAX];
+    snprintf(path, sizeof path, "%s/config/ultrahand", e->root);
+    return exists(path);
+}
+
+static void remove_tree_at(const Env *e, const char *rel) {
+    char path[PATHMAX];
+    snprintf(path, sizeof path, "%s/%s", e->root, rel);
+    rm_tree(path);
+}
+
+// With OpenPak switched on, its icons go into the HOME menu just built (see openpak.h), unless the
+// stock icons are chosen. If that is not possible the HOME menu stays as 2on1 built it. For
+// Ultrahand both pictures are kept.
 static void brand_home(const Env *e, uint8_t **d, size_t *n) {
     char path[PATHMAX];
     uint8_t *brand; size_t bn;
     snprintf(path, sizeof path, "%s/" OPENPAK_BRAND, e->root);
     if (!read_all(path, &brand, &bn)) return;
-    openpak_brand_home(brand, bn, d, n);
+    size_t cn = *n;
+    uint8_t *c = malloc(cn ? cn : 1);
+    if (c) {
+        memcpy(c, *d, cn);
+        if (openpak_brand_home(brand, bn, &c, &cn)) {
+            if (has_ultrahand(e)) {
+                snprintf(path, sizeof path, "%s/" VARIANTS "/stock.szs", e->root);
+                write_all(path, *d, *n);
+                snprintf(path, sizeof path, "%s/" VARIANTS "/openpak.szs", e->root);
+                write_all(path, c, cn);
+            }
+            if (!e->stock_icons) { uint8_t *t = *d; *d = c; *n = cn; c = t; }
+        }
+        free(c);
+    }
     free(brand);
+}
+
+static bool package_text(const Env *e, const char *name, const char *text) {
+    char path[PATHMAX];
+    snprintf(path, sizeof path, "%s/" UH_PACKAGE "/%s", e->root, name);
+    return write_all(path, text, strlen(text));
+}
+
+// The package: a copy of the installed files (to switch 2on1 off and on), both HOME pictures and the
+// menu. The install itself does not depend on it: if anything fails, there is no package.
+static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
+    char src[PATHMAX], dst[PATHMAX], text[8192];
+    remove_tree_at(e, UH_PACKAGE);
+    if (!has_ultrahand(e)) return;
+    bool ok = true;
+    for (int i = 0; ok && i < nj; i++) {
+        contents(e, job_path(&jobs[i]), src);
+        snprintf(dst, sizeof dst, "%s/" UH_PACKAGE "/sd/atmosphere/contents/%s", e->root, job_path(&jobs[i]));
+        ok = copy_file(src, dst);
+    }
+    int icons = 0;
+    for (int k = 0; ok && k < 2; k++) {
+        snprintf(src, sizeof src, "%s/" VARIANTS "/%s", e->root, k ? "openpak.szs" : "stock.szs");
+        snprintf(dst, sizeof dst, "%s/" UH_PACKAGE "/icons/%s", e->root, k ? "openpak.szs" : "stock.szs");
+        if (exists(src)) { ok = copy_file(src, dst); icons++; }
+    }
+    int l = snprintf(text, sizeof text, UH_HEAD, e->app_version ? e->app_version : "1");
+    snprintf(text + l, sizeof text - l, "%s%s", icons == 2 ? UH_ICONS : "", UH_POWER);
+    ok = ok && package_text(e, "package.ini", text);
+    for (size_t i = 0; ok && i < sizeof UH_LANG / sizeof *UH_LANG; i++) {
+        snprintf(dst, sizeof dst, "lang/%s.json", UH_LANG[i].file);
+        ok = package_text(e, dst, UH_LANG[i].json);
+    }
+    if (!ok) remove_tree_at(e, UH_PACKAGE);
 }
 
 // Which OpenPak branding file HOME was built with (its CRC-32, 0 = none): <DATA_DIR>/openpak.txt.
@@ -325,7 +391,7 @@ static bool build_job(const Env *e, const Job *j, const ProInputs *snd, uint8_t 
         texops_set_hud(NULL);
         *d = out.p; *n = out.n;
         if (!ok) buf_free(&out);
-        else if (!e->stock_icons && !strcmp(j->t->path, OPENPAK_HOME)) brand_home(e, d, n);
+        else if (!strcmp(j->t->path, OPENPAK_HOME)) brand_home(e, d, n);
     } else if (j->snd == -2) { ok = prosnd_qlaunch(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
     else if (j->snd == -3) { ok = prosnd_mypage(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
     else if (j->snd == -4) { ok = prosnd_netconnect(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
@@ -367,6 +433,7 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
     if (!add_stock_jobs(e, jobs, &nj)) { free(jobs); return fail(why, "system file not found"); }
     snprintf(staging, sizeof staging, "%s/" DATA_DIR "/staging", e->root);
     rm_tree(staging);
+    remove_tree_at(e, VARIANTS);
     int total = nj + 3;
     for (int i = 0; i < nj; i++) {
         progress(e, i, total, job_path(&jobs[i]));
@@ -390,6 +457,8 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
         flag_of(e, job_path(&jobs[i]), dst);
         if (!exists(dst) && !write_all(dst, "", 0)) { free(jobs); return fail(why, "cannot write fsmitm.flag"); }
     }
+    write_ultrahand(e, jobs, nj);
+    remove_tree_at(e, VARIANTS);
     free(jobs);
     tidy_flags(e, p);
     prune_dirs(e, p);
@@ -430,6 +499,7 @@ bool uninstall_all(const Env *e, const Pack *p, const char **why) {
     marker(e, path);
     remove(path);
     forget_brand(e);
+    remove_tree_at(e, UH_PACKAGE);
     prune_own(e);
     progress(e, 3, 3, "done");
     return true;
@@ -456,6 +526,7 @@ bool restore_backup(const Env *e, const Pack *p, const char *name, const char **
     marker(e, path);
     remove(path);
     forget_brand(e);
+    remove_tree_at(e, UH_PACKAGE);        // its copy no longer matches
     progress(e, 2, 2, "done");
     return true;
 }

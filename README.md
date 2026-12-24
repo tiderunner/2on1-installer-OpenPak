@@ -51,6 +51,7 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 
 - **Nach Update suchen** im Hauptmenü lädt die neueste Version direkt auf der Switch. Beim Start fragt die App GitHub nach einer neuen Version und zeigt dann einen Punkt an.
 - Der Schalter **OpenPak-Icons** unter „Installieren“ wählt zwischen OpenPak- und Original-Icons.
+- Mit installiertem Ultrahand gibt es nach dem Installieren das Paket **2on1 UI**: Icons wechseln oder 2on1 aus- und einschalten, danach Neustart nach Hekate.
 - Die App gibt es auf Deutsch, Englisch, Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.
 - Zeigt sie **Neu installieren**, hat sich OpenPak seit der letzten Installation geändert.
 

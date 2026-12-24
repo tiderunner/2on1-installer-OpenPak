@@ -32,5 +32,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(sed -n 's/^APP_VERSION[[:space:]]*:=[[:space:]]*//p' Makefile)
+          sed '/^## /,$d' RELEASE_NOTES.md > notes.md   # only this version
           gh release create "v$V" 2on1-installer.nro --draft --target "$GITHUB_SHA" \
-            --title "2on1 Installer OpenPak $V" --notes-file RELEASE_NOTES.md
+            --title "2on1 Installer OpenPak $V" --notes-file notes.md

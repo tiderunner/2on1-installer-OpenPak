@@ -17,6 +17,7 @@ typedef struct {
     char (*stock)[160];      // every stock file of the whole_title() titles, "<tid>/romfs/..." (NULL: titles are not written whole)
     uint32_t nstock;
     bool stock_icons;        // keep the stock button icons: no OpenPak icons on HOME
+    const char *app_version; // shown by the Ultrahand package
 } Env;
 
 // Titles that install_parts writes whole: when such a title gets a file, its other stock files go to the
