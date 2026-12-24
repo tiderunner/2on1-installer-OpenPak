@@ -2,6 +2,7 @@
 
 - **Backups verwalten** (bisher „Backup laden“): mit **A** laden, mit **X** eines löschen, mit **Y** alle löschen
 - Projektseite mit Bildern vom Installer
+- Neue Vorher/Nachher-Bilder vom HOME-Menü auf der Projektseite
 
 ## 1.6.0
 
