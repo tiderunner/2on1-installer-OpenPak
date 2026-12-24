@@ -24,13 +24,19 @@ installiert, mit **OpenPak eShop** und **OpenPak Community** im HOME-Menü, dazu
 
 ## Vorher / Nachher
 
-**Vorher:** OpenPak-Symbole in den 2on1-Farben (Foto)
+Screenshots von der Konsole, Spiele und Profilbild unkenntlich gemacht.
 
-<img src="docs/vorher.png" width="600" alt="Vorher: roter Community-Button und rötlicher eShop">
+**1. Switch-Design:** das gewohnte HOME-Menü, mit OpenPak
 
-**Nachher:** OpenPak-Farben (am PC berechnete Vorschau, kein Foto)
+<img src="docs/home-stock.jpg" width="640" alt="1. Switch-Design">
 
-<img src="docs/nachher-vorschau.png" width="320" alt="Nachher: eShop in Türkis, Community auf dunkelblauem Kreis">
+**2. 2on1:** der Look der Switch 2, mit den Original-Icons
+
+<img src="docs/home-2on1.jpg" width="640" alt="2. 2on1">
+
+**3. 2on1 + OpenPak:** OpenPak eShop, Community und Rewards
+
+<img src="docs/home-2on1-openpak.jpg" width="640" alt="3. 2on1 + OpenPak">
 
 ## Der Installer
 

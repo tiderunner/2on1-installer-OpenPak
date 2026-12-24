@@ -2,6 +2,7 @@
 
 - **Manage backups** (was "Restore a backup"): **A** restores, **X** deletes one, **Y** deletes all
 - Project page with pictures of the installer
+- New before/after pictures of the HOME Menu on the project page
 
 ## 1.6.0
 

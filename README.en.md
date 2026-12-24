@@ -24,13 +24,19 @@ Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu, plus 
 
 ## Before / after
 
-**Before:** OpenPak icons in the 2on1 colours (photo)
+Screenshots from the console (German system language), games and profile picture blurred.
 
-<img src="docs/vorher.png" width="600" alt="Before: red Community button and reddish eShop">
+**1. Switch design:** the usual HOME Menu, with OpenPak
 
-**After:** OpenPak colours (preview rendered on a PC, not a photo)
+<img src="docs/home-stock.jpg" width="640" alt="1. Switch design">
 
-<img src="docs/nachher-vorschau.png" width="320" alt="After: teal eShop, Community on a dark blue circle">
+**2. 2on1:** the Switch 2 look, with the stock icons
+
+<img src="docs/home-2on1.jpg" width="640" alt="2. 2on1">
+
+**3. 2on1 + OpenPak:** OpenPak eShop, Community and Rewards
+
+<img src="docs/home-2on1-openpak.jpg" width="640" alt="3. 2on1 + OpenPak">
 
 ## The installer
 
