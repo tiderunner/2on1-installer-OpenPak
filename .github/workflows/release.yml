@@ -33,6 +33,8 @@ jobs:
         run: |
           V=$(sed -n 's/^APP_VERSION[[:space:]]*:=[[:space:]]*//p' Makefile)
           sed '/^## /,$d' RELEASE_NOTES.md > notes.md   # only this version
+          sed '1d;/^## /,$d' RELEASE_NOTES.md > notes-de.txt     # shown in the app before an update
+          sed '1d;/^## /,$d' RELEASE_NOTES.en.md > notes-en.txt
           echo "$V" > version.txt                     # read by the Ultrahand package
-          gh release create "v$V" 2on1-installer.nro version.txt --draft --target "$GITHUB_SHA" \
+          gh release create "v$V" 2on1-installer.nro version.txt notes-de.txt notes-en.txt --draft --target "$GITHUB_SHA" \
             --title "2on1 Installer OpenPak $V" --notes-file notes.md

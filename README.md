@@ -66,15 +66,17 @@ Zum Entfernen in der App **2on1 entfernen** wählen und neu starten.
 - **Nach Update suchen** im Hauptmenü lädt die neueste Version direkt auf der Switch. Beim Start fragt die App GitHub nach einer neuen Version und zeigt dann einen Punkt an.
 - Der Schalter **OpenPak-Icons** unter „Installieren“ wählt zwischen OpenPak- und Original-Icons.
 - Nach einem Firmware-Update warnt die App, wenn 2on1 neu installiert werden muss. Startet das HOME-Menü gar nicht mehr, hilft nur, den Ordner auf der SD-Karte zu löschen (siehe unten).
-- **Ultrahand ist optional** (Schalter **Ultrahand-Menü**, standardmäßig aus): Paket **2on1 UI** mit 2on1 aus/an, Icons und Update.
+- **Ultrahand ist optional** (Schalter **Ultrahand-Menü**, standardmäßig aus): Paket **2on1 UI** mit 2on1 aus/an, Icons, Backups löschen, Info und Update.
 - Die App gibt es auf Deutsch, Englisch, Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.
 - Zeigt sie **Neu installieren**, hat sich OpenPak seit der letzten Installation geändert.
+- Vor einem Update zeigt die App, was neu ist.
+- Bei Problemen: **Y** (Info), dann **X** speichert `sdmc:/switch/2on1/report.txt`. Häng die Datei an deine Meldung an.
 
 ## So funktioniert es
 
 - Die App baut 2on1 UI aus den Systemdateien deiner Konsole. Die Systemdateien selbst bleiben
   unverändert, alles landet auf der SD-Karte in `atmosphere/contents`.
-- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an. Unter **Backups verwalten** lädst du sie (**A**), löschst eines (**X**) oder alle (**Y**).
+- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an. Unter **Backups verwalten** lädst du sie (**A**), löschst eines (**X**) oder alle (**Y**). Mit **−** behält sie nur die neuesten 5.
 - Die OpenPak-Symbole liest sie aus `atmosphere/config/openpak/qlaunch_brand.bin`, also aus deiner
   eigenen OpenPak-Installation, samt der Farben. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
 

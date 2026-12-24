@@ -127,8 +127,8 @@ static void status_rows(const View *v, int y) {
     char fw[64], nb[16];
     snprintf(fw, sizeof fw, "%s%s", v->fw ? v->fw : "?", v->fw_ok ? "" : tr(T_ST_UNTESTED));
     snprintf(nb, sizeof nb, "%d", v->nbackups);
-    const char *vals[3] = {fw, v->reinstall ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
-    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall ? WARN : v->state ? ACCENT : SUB, SUB};
+    const char *vals[3] = {fw, v->off ? tr(T_ST_OFF) : v->reinstall ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
+    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall || v->off ? WARN : v->state ? ACCENT : SUB, SUB};
     ui_rect(PANE_X, y, PANE_R - PANE_X, 3 * 58, 14, PLATE);
     for (int i = 0; i < 3; i++) {
         int ry = y + i * 58;
@@ -293,6 +293,7 @@ static void main_screen(const View *v, bool focus) {
         snprintf(old, sizeof old, tr(T_HELP_FIRMWARE), v->built_for, v->fw);
         help = old;
     }
+    if (item == MAIN_INSTALL && v->off) help = tr(T_HELP_OFF);
     if (item == MAIN_UPDATE && v->update) {
         snprintf(found, sizeof found, tr(T_UP_AVAILABLE), v->update);
         help = found;
@@ -323,18 +324,22 @@ static void backups_screen(const View *v, bool focus) {
     }
     pretty_stamp(v->backups[v->backup_sel], s, sizeof s);
     ui_text(PANE_X, 152, 30, FG, s);
-    pane_text(PANE_X, 200, SUB, tr(T_BK_HELP), PANE_R - PANE_X);
+    pane_text(PANE_X, 196, SUB, tr(T_BK_HELP), PANE_R - PANE_X);
     const char *bfw = v->backup_fw ? v->backup_fw[v->backup_sel] : "";
     bool same = bfw[0] && v->fw && !strcmp(bfw, v->fw);
-    int y = 448;
-    ui_rect(PANE_X, y, PANE_R - PANE_X, 58, 14, PLATE);
+    int y = 462;
+    ui_rect(PANE_X, y, PANE_R - PANE_X, 2 * 58, 14, PLATE);
+    ui_hline(PANE_X + 24, y + 58, PANE_R - PANE_X - 48, 1, LINE, 0);
+    ui_button_glyph(PANE_X + 24, y + 58 + 37, 26, '-', FG, PLATE);
+    ui_text(PANE_X + 60, y + 58 + 37, 22, FG, tr(T_BK_KEEP));
+    toggle(PANE_R - 24 - 52, y + 58 + 17, v->keep5);
     ui_text(PANE_X + 24, y + 37, 22, FG, tr(T_BK_MADE_ON));
     ui_text_right(PANE_R - 24, y + 37, 22, same ? SUB : WARN, bfw[0] ? bfw : tr(T_BK_NOT_RECORDED));
     if (!same) {
         char note[160];
         if (bfw[0]) snprintf(note, sizeof note, tr(T_BK_NOW_RUNS), v->fw ? v->fw : "?");
         else snprintf(note, sizeof note, "%s", tr(T_BK_OLDER_APP));
-        ui_text(PANE_X + 24, y + 96, 20, SUB, note);
+        ui_text(PANE_X + 24, y + 144, 20, SUB, note);
     }
     Hint h[] = {{'Y', tr(T_HINT_DELETE_ALL)}, {'X', tr(T_HINT_DELETE)}, {'A', tr(T_HINT_RESTORE)}, {'B', tr(T_HINT_BACK)}};
     footer(h, 4, NULL);
@@ -446,7 +451,7 @@ static const char *dlg_text(const View *v) {
 }
 static int dlg_h(const View *v) { return 64 + lines(dlg_text(v)) * 36 + 40 + DLG_BTN_H; }
 static int dlg_y(const View *v) { return (UI_H - dlg_h(v)) / 2; }
-static bool two_buttons(Screen s) { return (s >= S_CONFIRM_INSTALL && s <= S_CONFIRM_DELETE) || s == S_DISCLAIMER; }
+static bool two_buttons(Screen s) { return (s >= S_CONFIRM_INSTALL && s <= S_CONFIRM_UPDATE) || s == S_DISCLAIMER; }
 
 static void dialog(const View *v) {
     int x = (UI_W - DLG_W) / 2, y = dlg_y(v), h = dlg_h(v);
@@ -455,7 +460,7 @@ static void dialog(const View *v) {
     int by = y + h - DLG_BTN_H;
     ui_hline(x, by, DLG_W, 1, LINE, 0);
     if (two_buttons(v->screen)) {
-        const char *ok[] = {tr(T_BTN_INSTALL), tr(T_BTN_REMOVE), tr(T_BTN_RESTORE), tr(T_BTN_DELETE)};
+        const char *ok[] = {tr(T_BTN_INSTALL), tr(T_BTN_REMOVE), tr(T_BTN_RESTORE), tr(T_BTN_DELETE), tr(T_BTN_UPDATE)};
         ui_vline(UI_W / 2, by, DLG_BTN_H, 1, LINE);
         const char *labels[2] = {tr(T_BTN_CANCEL), v->screen == S_DISCLAIMER ? tr(T_BTN_AGREE) : ok[v->screen - S_CONFIRM_INSTALL]};
         if (v->screen == S_DISCLAIMER) labels[0] = tr(T_BTN_QUIT);

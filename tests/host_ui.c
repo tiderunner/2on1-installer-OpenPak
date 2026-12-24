@@ -97,6 +97,8 @@ int main(int argc, char **argv) {
         {"R1-main-reinstall", base},
         {"10-parts-openpak", base},
         {"11-main-update", base},
+        {"12-confirm-update", base},
+        {"13-main-off", base},
     };
     for (int i = 12; i < 18; i++) {
         shots[i].v.screen = S_PARTS; shots[i].v.parts = PARTS_LAYOUT & ~PART_BIT(PART_ALBUM) & ~PART_BIT(PART_KEYBOARD);
@@ -152,6 +154,10 @@ int main(int argc, char **argv) {
     shots[29].v.screen = S_PARTS; shots[29].v.parts = PARTS_LAYOUT; shots[29].v.psel = 1;
     shots[29].v.openpak = shots[29].v.openpak_icons = shots[29].v.uh = true; shots[29].v.psel = 2;
     shots[30].v.sel = MAIN_UPDATE; shots[30].v.update = "v1.5.0";
+    char m_up[600];
+    snprintf(m_up, sizeof m_up, tr(T_UP_CONFIRM), "v1.9.0", "\xe2\x80\xa2 Ultrahand: shows the active choice\n\xe2\x80\xa2 Delete backups\n\xe2\x80\xa2 Keep only the newest 5");
+    shots[31].v.screen = S_CONFIRM_UPDATE; shots[31].v.dsel = 1; shots[31].v.message = m_up;
+    shots[32].v.state = STATE_SHOWN_BASIC; shots[32].v.off = true;
     char path[512];
     snprintf(path, sizeof path, "mkdir -p '%s%s'", argv[2], DIR[lang]);
     if (system(path)) return 1;
