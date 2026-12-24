@@ -58,6 +58,8 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
 bool openpak_changed(const Env *e);
 // Every layout part.
 bool install_basic(const Env *e, const Pack *p, const char **why);
+// System version the last install of this app was built on ("" if unknown: installs before 1.6.0).
+void installed_system(const Env *e, char *out, size_t n);
 // Parts recorded by the last install of this app (PARTS_LAYOUT for older installs), 0 if none.
 uint32_t installed_parts(const Env *e);
 // Back up, then remove every managed file (back to the stock look).

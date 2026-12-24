@@ -1,4 +1,10 @@
-# 2on1 Installer OpenPak 1.5.0
+# 2on1 Installer OpenPak 1.6.0
+
+- **Firmware warning:** the app warns at start when 2on1 was built for an older system version (install once again with 1.6.0 for this)
+- **What's new:** after an update the app shows the changes once
+- **Ultrahand** is marked as optional
+
+## 1.5.0
 
 - **Ultrahand menu (optional):** turn on **Ultrahand menu** on the **Install** screen (off by default, needs Ultrahand)
 - **2on1 Settings:** turn 2on1 off and on

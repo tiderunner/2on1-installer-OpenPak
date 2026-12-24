@@ -288,7 +288,11 @@ static void main_screen(const View *v, bool focus) {
     ui_vline(RULE_X, HEAD_Y + 18, FOOT_Y - HEAD_Y - 36, 1, LINE);
     ui_text(PANE_X, 152, 30, FG, tr(MAIN_ITEMS[item]));
     const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]);
-    char found[160];
+    char found[160], old[400];
+    if (item == MAIN_INSTALL && v->built_for) {
+        snprintf(old, sizeof old, tr(T_HELP_FIRMWARE), v->built_for, v->fw);
+        help = old;
+    }
     if (item == MAIN_UPDATE && v->update) {
         snprintf(found, sizeof found, tr(T_UP_AVAILABLE), v->update);
         help = found;

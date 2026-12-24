@@ -467,7 +467,8 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
     rm_tree(staging);
     marker(e, path);
     char info[96];
-    int l = snprintf(info, sizeof info, "basic\nparts %x\nbackup %s\n", (unsigned)parts, e->stamp);
+    int l = snprintf(info, sizeof info, "basic\nparts %x\nbackup %s\nsystem %.16s\n", (unsigned)parts, e->stamp,
+                     e->system ? e->system : "");
     write_all(path, info, l);
     record_brand(e, parts);
     progress(e, total, total, "done");
@@ -475,6 +476,19 @@ bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs 
 }
 
 bool install_basic(const Env *e, const Pack *p, const char **why) { return install_parts(e, p, PARTS_LAYOUT, NULL, why); }
+
+void installed_system(const Env *e, char *out, size_t n) {
+    char path[PATHMAX];
+    uint8_t *d; size_t dn;
+    out[0] = 0;
+    marker(e, path);
+    if (!read_all(path, &d, &dn)) return;
+    char t[128];
+    snprintf(t, sizeof t, "%.*s", (int)(dn < 127 ? dn : 127), (const char *)d);
+    free(d);
+    const char *s = strstr(t, "\nsystem ");
+    if (s) snprintf(out, n, "%.*s", (int)strcspn(s + 8, "\r\n"), s + 8);
+}
 
 uint32_t installed_parts(const Env *e) {
     char path[PATHMAX];

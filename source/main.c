@@ -122,6 +122,8 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
 static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";   // this app on the SD card
+static char g_built[20];                  // system version of the install, if known
+static char g_seen[16];                   // app version whose news have been shown
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
 static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
 static void apply_lang(void) {
@@ -148,6 +150,7 @@ static void load_lang(void) {
                 if (!strncmp(line, "lang ", 5) && !strncmp(line + 5, LANG_CODE[l], 2)) g_v.lang_choice = l + 1;
             if (!strncmp(line, "ultrahand on", 12)) g_v.uh_menu = true;
             if (!strncmp(line, "icons stock", 11)) g_v.openpak_icons = false;
+            if (!strncmp(line, "seen ", 5)) snprintf(g_seen, sizeof g_seen, "%.*s", (int)strcspn(line + 5, "\r\n"), line + 5);
             if (!strncmp(line, "agreed ", 7)) g_agreed = atoi(line + 7);
         }
         fclose(f);
@@ -201,6 +204,7 @@ static void save_settings(void) {
     if (!g_v.openpak_icons) fprintf(f, "icons stock\n");
     if (g_v.uh_menu) fprintf(f, "ultrahand on\n");
     if (g_agreed) fprintf(f, "agreed %d\n", g_agreed);
+    if (g_seen[0]) fprintf(f, "seen %s\n", g_seen);
     fclose(f);
 }
 
@@ -216,7 +220,9 @@ static void refresh_state(void) {
     g_v.openpak = !stat("sdmc:/" OPENPAK_BRAND, &st);
     g_v.uh = !stat("sdmc:/config/ultrahand", &st);
     g_v.state = install_state(&e, &g_pack);
-    g_v.reinstall = g_v.state == STATE_BASIC && openpak_changed(&e);
+    installed_system(&e, g_built, sizeof g_built);
+    g_v.built_for = g_v.state == STATE_BASIC && g_built[0] && strcmp(g_built, g_fw) ? g_built : NULL;
+    g_v.reinstall = g_v.state == STATE_BASIC && (g_v.built_for || openpak_changed(&e));
     g_v.nbackups = list_backups(&e, g_backups, 16);
     for (int i = 0; i < g_v.nbackups; i++) backup_system(&e, g_backups[i], g_backup_fw[i], sizeof g_backup_fw[i]);
     if (g_v.backup_sel >= g_v.nbackups) g_v.backup_sel = g_v.nbackups ? g_v.nbackups - 1 : 0;
@@ -501,6 +507,15 @@ static void check_join(void) {                   // before the network is used a
     g_checking = false;
 }
 
+// Once after an update: what is new.
+static bool g_news;
+static void show_news(void) {
+    g_news = false;
+    snprintf(g_seen, sizeof g_seen, "%s", APP_VERSION);
+    save_settings();
+    show(S_ABOUT, "%s", tr(T_NEWS));
+}
+
 // After the splash (and the disclaimer the first time): the main menu, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
@@ -509,6 +524,9 @@ static void start_main(void) {
     audio_play(SND_STARTUP);
     check_start();
     if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the main menu
+    g_news = strcmp(g_seen, APP_VERSION) != 0;
+    if (g_v.built_for) show(S_ABOUT, tr(T_WARN_FIRMWARE), g_v.built_for, g_v.fw);   // the news follow
+    else if (g_news && g_v.screen == S_MAIN) show_news();
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
@@ -594,6 +612,7 @@ static bool activate(void) {                     // false = leave the app
         break;
     case S_ABOUT:
         g_v.screen = S_MAIN;
+        if (g_news) show_news();
         break;
     case S_LANG:
         save_lang(g_v.lsel);
@@ -602,6 +621,7 @@ static bool activate(void) {                     // false = leave the app
     case S_DISCLAIMER:
         if (g_v.dsel == 0) return false;             // Quit
         g_agreed = DISCLAIMER_VERSION;
+        snprintf(g_seen, sizeof g_seen, "%s", APP_VERSION);   // a first start has no news
         save_settings();
         start_main();
         break;
@@ -622,7 +642,8 @@ static void back(void) {
         g_v.screen = screens_under(g_v.screen); break;
     case S_ERROR: if (!g_v.fatal) { refresh_state(); g_v.screen = S_MAIN; } break;
     case S_INFO: g_v.screen = S_PARTS; break;
-    case S_ABOUT: case S_LANG: g_v.screen = S_MAIN; break;
+    case S_ABOUT: g_v.screen = S_MAIN; if (g_news) show_news(); break;
+    case S_LANG: g_v.screen = S_MAIN; break;
     default: break;
     }
 }
