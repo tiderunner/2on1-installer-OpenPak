@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
     bad = ok;
     bad.state[NS2_LAYOUT] = NS2_ABSENT; snprintf(bad.detail[NS2_LAYOUT], 96, "Not found");
     bad.state[NS2_OVL_SND] = NS2_INCOMPLETE; bad.missing[NS2_OVL_SND] = 12;
-    static const char *const DIR[LANG_COUNT] = {"", "/zh", "/ja"};
+    static const char *const DIR[LANG_COUNT] = {"", "/zh", "/ja", "/de"};
     for (int lang = 0; lang < LANG_COUNT; lang++) {
     i18n_set((Lang)lang);
     ui_font_zh_first(lang == LANG_ZH);
@@ -94,6 +94,7 @@ int main(int argc, char **argv) {
         {"S3-disclaimer-light", base},
         {"F1-folder-moved", base},
         {"F2-folder-moved-part", base},
+        {"R1-main-reinstall", base},
     };
     for (int i = 12; i < 18; i++) {
         shots[i].v.screen = S_PARTS; shots[i].v.parts = PARTS_LAYOUT & ~PART_BIT(PART_ALBUM) & ~PART_BIT(PART_KEYBOARD);
@@ -145,6 +146,7 @@ int main(int argc, char **argv) {
     shots[25].v = shots[24].v; shots[25].v.light = true;
     shots[26].v.screen = S_ABOUT; shots[26].v.message = tr(T_MOVED);
     shots[27].v.screen = S_ABOUT; shots[27].v.message = tr(T_MOVED_PART);
+    shots[28].v.state = STATE_SHOWN_BASIC; shots[28].v.reinstall = true;
     char path[512];
     snprintf(path, sizeof path, "mkdir -p '%s%s'", argv[2], DIR[lang]);
     if (system(path)) return 1;

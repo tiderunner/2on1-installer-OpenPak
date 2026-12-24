@@ -47,6 +47,12 @@ Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu, plus 
 
 To remove it, choose to remove 2on1 in the app and reboot.
 
+## Updates and language
+
+- **Check for update** in the main menu downloads the newest version on the Switch.
+- The app speaks English, German, Chinese and Japanese. It follows the console language, or press **−** to choose.
+- If it shows **Reinstall needed**, OpenPak has changed since the last install.
+
 ## How it works
 
 - The app builds 2on1 UI from your console's system files. The system files stay unchanged,

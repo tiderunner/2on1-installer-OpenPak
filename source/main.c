@@ -19,6 +19,7 @@
 #include "screens.h"
 #include "i18n.h"
 #include "audio.h"
+#include "update.h"
 #include "core/install.h"
 #include "core/ns2.h"
 #include "core/ns2art.h"
@@ -120,7 +121,7 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
-static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja"};
+static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
 static void apply_lang(void) {
     Lang l = g_v.lang_choice ? (Lang)(g_v.lang_choice - 1) : (Lang)g_v.lang_system;
     i18n_set(l);
@@ -204,6 +205,7 @@ static void save_lang(int choice) {
 static void refresh_state(void) {
     Env e = {"sdmc:"};
     g_v.state = install_state(&e, &g_pack);
+    g_v.reinstall = g_v.state == STATE_BASIC && openpak_changed(&e);
     g_v.nbackups = list_backups(&e, g_backups, 16);
     for (int i = 0; i < g_v.nbackups; i++) backup_system(&e, g_backups[i], g_backup_fw[i], sizeof g_backup_fw[i]);
     if (g_v.backup_sel >= g_v.nbackups) g_v.backup_sel = g_v.nbackups ? g_v.nbackups - 1 : 0;
@@ -471,6 +473,37 @@ static void start_main(void) {
     if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the main menu
 }
 
+// ---- update: replace this NRO with the newest release and start it again ----
+static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";
+
+static void update_progress(int percent) { progress((void *)tr(T_UP_DOWNLOADING), percent, 100, ""); }
+
+static bool update_self(void) {                  // true: leave the app, the new version starts
+    char tag[32], err[128] = "", part[520];
+    progress((void *)tr(T_UP_CHECKING), 0, 0, "");
+    int r = update_check(APP_VERSION, tag, sizeof tag, err, sizeof err);
+    if (r == 0) { show(S_ABOUT, "%s\n\nv" APP_VERSION, tr(T_UP_LATEST)); return false; }
+    if (r > 0) {
+        snprintf(part, sizeof part, "%s.part", g_self);
+        if (update_download(tag, part, update_progress, err, sizeof err)) {
+            romfsExit();                         // the running NRO is open for its romfs
+            remove(g_self);
+            if (!rename(part, g_self)) {
+                if (envHasNextLoad()) {
+                    char args[540];
+                    snprintf(args, sizeof args, "\"%s\"", g_self);
+                    envSetNextLoad(g_self, args);
+                }
+                return true;
+            }
+            snprintf(err, sizeof err, "SD: %s.part", "2on1-installer.nro");
+            romfsInit();
+        }
+    }
+    show(S_ABOUT, tr(T_UP_FAILED), err);
+    return false;
+}
+
 // What A (or a tap) does on the current screen.
 static bool activate(void) {                     // false = leave the app
     char d[40];
@@ -481,6 +514,9 @@ static bool activate(void) {                     // false = leave the app
         case MAIN_RESTORE: refresh_state(); g_v.backup_sel = 0; g_v.screen = S_BACKUPS; break;
         case MAIN_REMOVE:
             show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
+            break;
+        case MAIN_UPDATE:
+            if (update_self()) return false;
             break;
         default: return false;
         }
@@ -574,6 +610,7 @@ static int list_step(PadState *pad, u64 down) {
 }
 
 int main(int argc, char *argv[]) {
+    if (argc > 0 && strstr(argv[0], ".nro")) snprintf(g_self, sizeof g_self, "%s", argv[0]);
     romfsInit();
     padConfigureInput(1, HidNpadStyleSet_NpadStandard);
     PadState pad;

@@ -41,7 +41,7 @@ TARGET		:=	2on1-installer
 ICON		:=	icon.jpg
 APP_TITLE	:=	2on1 UI Installer OpenPak
 APP_AUTHOR	:=	natsumecy, TideRuNNeR
-APP_VERSION	:=	1.1.0
+APP_VERSION	:=	1.3.0
 BUILD		:=	build
 SOURCES		:=	source source/core source/third_party/zstd/lib/common source/third_party/zstd/lib/decompress source/third_party/astc source/third_party/ftbuild
 DATA		:=	data
@@ -64,7 +64,7 @@ CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS	:= -lz -lm -lnx
+LIBS	:= -lcurl -lz -lm -lnx
 
 #---------------------------------------------------------------------------------
 # list of directories containing libraries, this must be the top level containing

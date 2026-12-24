@@ -1,21 +1,22 @@
-// On-screen text in English, Simplified Chinese and Japanese. The language follows the console's
+// On-screen text in English, Simplified Chinese, Japanese and German. The language follows the console's
 // system language unless one is chosen in the app (saved in sdmc:/switch/2on1/settings.txt).
 // Formats keep the same arguments in the same order in every language.
 #pragma once
 
-typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_COUNT } Lang;
+typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_DE, LANG_COUNT } Lang;
 
 typedef enum {
     T_APP, T_TITLE_PARTS, T_TITLE_BACKUPS,
     // main menu
-    T_MAIN_INSTALL, T_MAIN_RESTORE, T_MAIN_REMOVE,
-    T_HELP_INSTALL, T_HELP_RESTORE, T_HELP_REMOVE,
+    T_MAIN_INSTALL, T_MAIN_RESTORE, T_MAIN_REMOVE, T_MAIN_UPDATE,
+    T_HELP_INSTALL, T_HELP_RESTORE, T_HELP_REMOVE, T_HELP_UPDATE, T_HELP_REINSTALL,
+    T_UP_CHECKING, T_UP_DOWNLOADING, T_UP_LATEST, T_UP_FAILED,
     T_ABOUT,
     // footer hints
     T_HINT_ABOUT, T_HINT_OPEN, T_HINT_EXIT, T_HINT_BACK, T_HINT_INSTALL, T_HINT_CHOOSE, T_HINT_DETAILS,
     T_HINT_DELETE, T_HINT_RESTORE, T_HINT_LANGUAGE, T_HINT_SELECT,
     // status card
-    T_ST_SYSTEM, T_ST_2ON1, T_ST_BACKUPS, T_ST_NOT_INSTALLED, T_ST_INSTALLED, T_ST_OTHER, T_ST_UNTESTED,
+    T_ST_SYSTEM, T_ST_2ON1, T_ST_BACKUPS, T_ST_NOT_INSTALLED, T_ST_INSTALLED, T_ST_OTHER, T_ST_REINSTALL, T_ST_UNTESTED,
     // parts screen: names and help in PART_* order
     T_PN_BASE, T_PN_HOME, T_PN_LOCK, T_PN_SETTINGS, T_PN_USER, T_PN_QUICK, T_PN_NOTIFY, T_PN_POWER,
     T_PN_CONTROLLER, T_PN_ALBUM, T_PN_KEYBOARD, T_PN_USERSEL, T_PN_OTHER, T_PN_SND_HOME, T_PN_SND_USER,
@@ -58,7 +59,7 @@ const char *tr(TextId id);
 // A message from the core (errors, progress steps, file check notes), written in English there:
 // its translation, or the message itself (file paths, unknown text).
 const char *tr_msg(const char *english);
-// A language's own name ("English", "简体中文", "日本語").
+// A language's own name ("English", "简体中文", "日本語", "Deutsch").
 const char *i18n_name(Lang l);
 // Lang for a libnx SetLanguage value (anything else: English).
 Lang i18n_from_system(int set_language);
