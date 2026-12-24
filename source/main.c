@@ -121,6 +121,7 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SETTINGS DATA "/settings.txt"
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
+static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";   // this app on the SD card
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
 static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
 static void apply_lang(void) {
@@ -511,7 +512,6 @@ static void start_main(void) {
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
-static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";
 
 static void update_progress(int percent) { progress((void *)tr(T_UP_DOWNLOADING), percent, 100, ""); }
 
