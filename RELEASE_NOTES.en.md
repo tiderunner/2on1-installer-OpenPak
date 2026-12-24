@@ -1,4 +1,9 @@
-# 2on1 Installer OpenPak 1.3.0
+# 2on1 Installer OpenPak 1.4.0
+
+- **Icon choice:** the **Install** screen has an **OpenPak icons** switch. Off = the stock eShop, Online and GameShare icons; the HOME Menu stays 2on1
+- **Update notice:** the app checks for a newer version in the background at start and marks **Check for update** with a dot
+
+## 1.3.0
 
 - **German:** the installer is fully translated. It follows the console language, or press **−** to pick one
 - **Reinstall hint:** the app tells you when OpenPak has changed since the last install (for installs made with 1.3.0 or later)

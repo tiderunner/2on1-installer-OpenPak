@@ -49,7 +49,8 @@ To remove it, choose to remove 2on1 in the app and reboot.
 
 ## Updates and language
 
-- **Check for update** in the main menu downloads the newest version on the Switch.
+- **Check for update** in the main menu downloads the newest version on the Switch. At start the app asks GitHub for a newer version and shows a dot.
+- The **OpenPak icons** switch on the Install screen chooses between OpenPak and stock icons.
 - The app speaks English, German, Chinese and Japanese. It follows the console language, or press **−** to choose.
 - If it shows **Reinstall needed**, OpenPak has changed since the last install.
 

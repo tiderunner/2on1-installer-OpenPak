@@ -50,6 +50,7 @@ int update_check(const char *current, char *tag, size_t tagn, char *err, size_t 
     CURL *c = setup(RELEASES "/latest");       // redirects to .../releases/tag/<tag>
     snprintf(err, errn, "network");
     if (c) {
+        curl_easy_setopt(c, CURLOPT_TIMEOUT, 8L);       // also bounds the wait on exit
         curl_easy_setopt(c, CURLOPT_NOBODY, 1L);
         CURLcode r = curl_easy_perform(c);
         char *url = NULL;

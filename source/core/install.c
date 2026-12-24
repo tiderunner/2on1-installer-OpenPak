@@ -296,7 +296,7 @@ static void forget_brand(const Env *e) {
 static void record_brand(const Env *e, uint32_t parts) {
     char path[PATHMAX], text[16];
     forget_brand(e);
-    if (!(parts & PART_BIT(PART_HOME))) return;
+    if (e->stock_icons || !(parts & PART_BIT(PART_HOME))) return;
     snprintf(path, sizeof path, "%s/" BRAND_RECORD, e->root);
     int n = snprintf(text, sizeof text, "%08x\n", (unsigned)brand_crc(e));
     write_all(path, (const uint8_t *)text, (size_t)n);
@@ -325,7 +325,7 @@ static bool build_job(const Env *e, const Job *j, const ProInputs *snd, uint8_t 
         texops_set_hud(NULL);
         *d = out.p; *n = out.n;
         if (!ok) buf_free(&out);
-        else if (!strcmp(j->t->path, OPENPAK_HOME)) brand_home(e, d, n);
+        else if (!e->stock_icons && !strcmp(j->t->path, OPENPAK_HOME)) brand_home(e, d, n);
     } else if (j->snd == -2) { ok = prosnd_qlaunch(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
     else if (j->snd == -3) { ok = prosnd_mypage(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
     else if (j->snd == -4) { ok = prosnd_netconnect(stock, sn, snd->sys, snd->sys_n, d, why); *n = sn; }
