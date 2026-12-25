@@ -88,9 +88,9 @@ Zum Entfernen in der App **Design entfernen** wählen und neu starten.
 
 ## Credits und Lizenz
 
-- **OpenPak HOME und Installer:** [natsumecy](https://github.com/natsumecy), MIT-Lizenz (siehe [LICENSE](LICENSE))
+- **2on1 UI und 2on1 Installer (Grundlage dieses Forks):** [natsumecy](https://github.com/natsumecy), MIT-Lizenz (siehe [LICENSE](LICENSE))
 - **OpenPak:** [OpenPak-Projekt](https://github.com/openpak). Name und Logo gehören dem Projekt.
 - Dank des Originals an 761699368 (tekqart) und haydn213 fürs Testen.
 - Bibliotheken: FreeType (Portions of this software are copyright © 2026 The FreeType Project,
   [Lizenz](source/third_party/freetype/FTL.TXT)), texture2ddecoder (MIT),
-  stb_truetype (public domain), Pillow-Resampling (HPND)
+  stb_truetype (public domain), [Zstandard](source/third_party/zstd/LICENSE) (BSD), Pillow-Resampling (HPND)

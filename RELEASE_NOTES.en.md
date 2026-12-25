@@ -4,6 +4,7 @@
 - The app file is now `openpak-home.nro`
 - The Ultrahand menu is renamed to **OpenPak HOME** too, at app start
 - Backups and settings stay where they are
+- Project page: authors and licences credited correctly
 
 ## 1.8.0
 
