@@ -1,5 +1,5 @@
 // On-screen text in English, Simplified Chinese, Japanese and German. The language follows the console's
-// system language unless one is chosen in the app (saved in sdmc:/switch/2on1/settings.txt).
+// system language unless one is chosen in the app (saved in sdmc:/switch/OpenPak-Home/settings.txt).
 // Formats keep the same arguments in the same order in every language.
 #pragma once
 

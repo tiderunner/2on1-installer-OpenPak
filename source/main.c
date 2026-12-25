@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <time.h>
 #include <sys/stat.h>
 #include <dirent.h>
@@ -117,11 +118,12 @@ static void progress(void *ctx, int done, int total, const char *what) {
     draw();
 }
 
-// ---- language: the console's, unless one is chosen here (sdmc:/switch/2on1/settings.txt, only then) ----
+// ---- language: the console's, unless one is chosen here (sdmc:/switch/OpenPak-Home/settings.txt, only then) ----
 #define SETTINGS DATA "/settings.txt"
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
-static char g_self[512] = "sdmc:/switch/openpak-home.nro";   // this app on the SD card
+static char g_self[512] = "sdmc:/switch/OpenPak-Home/openpak-home.nro";   // this app on the SD card
+static char g_home[512];                  // where it will be once it has left the old folder
 static char g_built[20];                  // system version of the install, if known
 static char g_seen[16];                   // app version whose news have been shown
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
@@ -160,7 +162,7 @@ static void load_lang(void) {
     apply_lang();
 }
 
-// Until 0.2.1 the app kept its folder at sdmc:/2on1: move it to sdmc:/switch/2on1 (a rename on the
+// Until 0.2.1 the app kept its folder at sdmc:/2on1: move it to sdmc:/switch/OpenPak-Home (a rename on the
 // same card). If both exist, what is only in the old one moves in; nothing is overwritten, and
 // whatever could not move stays where it was.
 static bool is_dir(const char *p) { struct stat st; return !stat(p, &st) && S_ISDIR(st.st_mode); }
@@ -188,11 +190,65 @@ static void move_merge(const char *src, const char *dst) {
     rmdir(src);
 }
 static int g_moved;                      // 0, or the note to show on the main menu (T_MOVED / T_MOVED_PART)
+#define OLD_DATA "sdmc:/switch/2on1"      // until 1.9.0
+
+static bool is_nro_name(const char *n) { size_t l = strlen(n); return l > 4 && !strcasecmp(n + l - 4, ".nro"); }
+
+// What src holds moves into the app's folder; apps stay (this one is open: see settle_self).
+// True if something had to stay because its name was taken.
+static bool move_data(const char *src) {
+    DIR *d = opendir(src);
+    if (!d) return false;
+    char (*names)[256] = malloc(64 * 256);
+    int n = 0;
+    if (names)
+        for (struct dirent *e; n < 64 && (e = readdir(d));)
+            if (strcmp(e->d_name, ".") && strcmp(e->d_name, "..") && !is_nro_name(e->d_name)) snprintf(names[n++], 256, "%s", e->d_name);
+    closedir(d);
+    bool left = false;
+    for (int i = 0; i < n; i++) {
+        char a[PATH_MAX], b[PATH_MAX];
+        struct stat st;
+        mkdir("sdmc:/switch", 0777);
+        mkdir(DATA, 0777);
+        snprintf(a, sizeof a, "%s/%s", src, names[i]);
+        snprintf(b, sizeof b, "%s/%s", DATA, names[i]);
+        move_merge(a, b);
+        if (!stat(a, &st)) left = true;
+    }
+    free(names);
+    rmdir(src);                                          // stays while something is in it
+    return left;
+}
+
 static void migrate_old_folder(void) {
-    if (!is_dir("sdmc:/2on1")) return;
+    const char *const OLD[] = {"sdmc:/2on1", OLD_DATA};
+    for (int i = 0; i < 2; i++) {
+        if (!is_dir(OLD[i])) continue;
+        DIR *d = opendir(OLD[i]);
+        bool any = false;                                // anything besides apps to move?
+        for (struct dirent *e; d && !any && (e = readdir(d));)
+            any = strcmp(e->d_name, ".") && strcmp(e->d_name, "..") && !is_nro_name(e->d_name);
+        if (d) closedir(d);
+        if (!any) continue;
+        bool left = move_data(OLD[i]);
+        if (left) g_moved = T_MOVED_PART;
+        else if (!g_moved) g_moved = T_MOVED;
+    }
+    snprintf(g_home, sizeof g_home, "%s", g_self);
+    struct stat st;
+    if (!strncmp(g_self, OLD_DATA "/", sizeof OLD_DATA) && stat(DATA "/openpak-home.nro", &st))
+        snprintf(g_home, sizeof g_home, "%s", DATA "/openpak-home.nro");
+}
+
+// An app started from the old folder moves too. Only after romfsExit(): the running NRO is open.
+static void settle_self(void) {
+    if (!strcmp(g_self, g_home)) return;
     mkdir("sdmc:/switch", 0777);
-    move_merge("sdmc:/2on1", DATA);
-    g_moved = is_dir("sdmc:/2on1") ? T_MOVED_PART : T_MOVED;
+    mkdir(DATA, 0777);
+    if (rename(g_self, g_home)) return;
+    snprintf(g_self, sizeof g_self, "%s", g_home);
+    rmdir(OLD_DATA);
 }
 
 // Only what differs from the defaults is written; nothing to write, no file (and no empty folder).
@@ -258,7 +314,7 @@ static void show(Screen s, const char *fmt, ...) {
     }
 }
 
-// The two successor sound archives from sdmc:/switch/2on1/ns2, decompressed (once).
+// The two successor sound archives from sdmc:/switch/OpenPak-Home/ns2, decompressed (once).
 static bool load_successor_sounds(const char **why) {
     for (int k = 0; k < 2; k++) {
         const uint8_t **d = k ? &g_snd.ovl : &g_snd.sys;
@@ -281,7 +337,7 @@ static bool load_successor_sounds(const char **why) {
     return true;
 }
 
-// The pictures drawn from the successor's icons (once): from the HOME layout archive in sdmc:/switch/2on1/ns2.
+// The pictures drawn from the successor's icons (once): from the HOME layout archive in sdmc:/switch/OpenPak-Home/ns2.
 static bool load_successor_icons(const char **why) {
     static Ns2Art *art;
     if (art) { g_snd.art = art; return true; }
@@ -392,7 +448,7 @@ static void run(Screen what) {
     char st[32];
     stamp(st);
     Env e = {"sdmc:", sha1_fn, read_stock, NULL, progress, (void *)titles[k], st, false, g_fw, g_stock, g_nstock, !g_v.openpak_icons, APP_VERSION,
-             g_v.uh && g_v.uh_menu, strncmp(g_self, "sdmc:", 5) ? g_self : g_self + 5};
+             g_v.uh && g_v.uh_menu, strncmp(g_home, "sdmc:", 5) ? g_home : g_home + 5};
     const char *why = "";
     char name[32];
     snprintf(name, sizeof name, "%s", g_backups[g_v.backup_sel]);
@@ -503,7 +559,7 @@ static bool prepare(char *err, size_t n) {
     list_stock();
     Env e = {"sdmc:"};
     e.app_version = APP_VERSION;
-    e.installer = strncmp(g_self, "sdmc:", 5) ? g_self : g_self + 5;
+    e.installer = strncmp(g_home, "sdmc:", 5) ? g_home : g_home + 5;
     refresh_ultrahand(&e);
     refresh_state();
     // 2on1 UI Pro is offered only when the user has put the files there (nothing hints at it otherwise)
@@ -636,6 +692,7 @@ static bool update_self(void) {                  // true: leave the app, the new
         romfsExit();                             // the running NRO is open for its romfs
         remove(g_self);
         if (!rename(part, g_self)) {
+            settle_self();
             if (envHasNextLoad()) {
                 char args[540];
                 snprintf(args, sizeof args, "\"%s\"", g_self);
@@ -905,5 +962,6 @@ int main(int argc, char *argv[]) {
     free(g_stock);
     ui_nx_exit();
     romfsExit();
+    settle_self();
     return 0;
 }

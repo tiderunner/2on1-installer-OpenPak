@@ -53,7 +53,7 @@ Am PC gerendert, keine Fotos.
 
 1. Im OpenPak Switch Patcher **OpenPak** auswählen.
 2. `openpak-home.nro` aus den [Releases](https://github.com/tiderunner/openpak-home/releases)
-   nach `sdmc:/switch/` kopieren.
+   nach `sdmc:/switch/OpenPak-Home/` kopieren.
 3. Im Homebrew-Menü starten, **Design installieren** wählen und **HOME-Menü** angehakt lassen.
 4. Neu starten.
 
@@ -68,13 +68,13 @@ Zum Entfernen in der App **Design entfernen** wählen und neu starten.
 - Die App gibt es auf Deutsch, Englisch, Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.
 - Zeigt sie **Neu installieren**, hat sich OpenPak seit der letzten Installation geändert.
 - Vor einem Update zeigt die App, was neu ist.
-- Bei Problemen: **Y** (Info), dann **X** speichert `sdmc:/switch/2on1/report.txt`. Häng die Datei an deine Meldung an.
+- Bei Problemen: **Y** (Info), dann **X** speichert `sdmc:/switch/OpenPak-Home/report.txt`. Häng die Datei an deine Meldung an.
 
 ## So funktioniert es
 
 - Die App baut OpenPak HOME aus den Systemdateien deiner Konsole. Die Systemdateien selbst bleiben
   unverändert, alles landet auf der SD-Karte in `atmosphere/contents`.
-- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/2on1/` an. Unter **Backups verwalten** lädst du sie (**A**), löschst eines (**X**) oder alle (**Y**). Mit **−** behält sie nur die neuesten 5.
+- Vor jeder Installation legt sie ein Backup der ersetzten Dateien in `sdmc:/switch/OpenPak-Home/` an. Unter **Backups verwalten** lädst du sie (**A**), löschst eines (**X**) oder alle (**Y**). Mit **−** behält sie nur die neuesten 5.
 - Die OpenPak-Symbole liest sie aus `atmosphere/config/openpak/qlaunch_brand.bin`, also aus deiner
   eigenen OpenPak-Installation, samt der Farben. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
 

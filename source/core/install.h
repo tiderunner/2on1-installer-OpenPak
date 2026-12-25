@@ -45,12 +45,12 @@ struct Ns2Hud;
 typedef struct { const uint8_t *sys, *ovl; size_t sys_n, ovl_n; const struct Ns2Art *art; struct Ns2Hud *hud; } ProInputs;
 
 // Everything this app keeps on the SD card (backups, install marker, staging; main.c adds the settings
-// and the user's Switch 2 files): <root>/switch/2on1 (until 0.2.1: <root>/2on1, moved there at start-up).
-#define DATA_DIR "switch/2on1"
+// and the user's Switch 2 files): <root>/switch/OpenPak-Home (until 1.9.0: <root>/switch/2on1, until 0.2.1: <root>/2on1; moved at start-up).
+#define DATA_DIR "switch/OpenPak-Home"
 
 // Build the chosen parts (PART_BIT mask; PART_BASE goes with any layout part) into
-// <root>/switch/2on1/staging first (nothing changes if a build fails), back up every managed file to
-// <root>/switch/2on1/backups/<stamp>/, remove them all (parts not chosen go back to stock), move the new
+// <root>/switch/OpenPak-Home/staging first (nothing changes if a build fails), back up every managed file to
+// <root>/switch/OpenPak-Home/backups/<stamp>/, remove them all (parts not chosen go back to stock), move the new
 // files in. pro may be NULL when no Pro part is chosen. PART_ICONS / PART_HUD change the chosen screens only.
 bool install_parts(const Env *e, const Pack *p, uint32_t parts, const ProInputs *pro, const char **why);
 // True when the last install of this app built HOME and OpenPak's branding file has changed since
@@ -66,7 +66,7 @@ uint32_t installed_parts(const Env *e);
 bool uninstall_all(const Env *e, const Pack *p, const char **why);
 // Remove managed files, then copy back the files of backup <name>.
 bool restore_backup(const Env *e, const Pack *p, const char *name, const char **why);
-// Delete backup <name>; <root>/switch/2on1 itself goes when nothing is left in it.
+// Delete backup <name>; <root>/switch/OpenPak-Home itself goes when nothing is left in it.
 bool delete_backup(const Env *e, const char *name, const char **why);
 // Delete all but the newest keep backups.
 void prune_backups(const Env *e, int keep);

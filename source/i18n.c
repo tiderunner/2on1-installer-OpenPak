@@ -17,7 +17,7 @@ static const char *const EN[T_COUNT] = {
     [T_MAIN_REMOVE] = "Remove design",
     [T_HELP_INSTALL] = "Builds OpenPak HOME from this console's own system files and installs it. Choose the screens you want; the rest stay stock.\n\n"
                        "No system file is changed: Atmosph\xc3\xa8re loads the new files from the SD card at boot. The files installed now are backed up first.",
-    [T_HELP_RESTORE] = "Puts back the files saved before an install or a removal.\n\nBackups live in sdmc:/switch/2on1/backups. You can delete old ones there with " BTN_X ".",
+    [T_HELP_RESTORE] = "Puts back the files saved before an install or a removal.\n\nBackups live in sdmc:/switch/OpenPak-Home/backups. You can delete old ones there with " BTN_X ".",
     [T_MAIN_UPDATE] = "Check for update",
     [T_HELP_UPDATE] = "Looks for a newer version of this installer on GitHub, downloads it and restarts.\n\nNeeds an internet connection.",
     [T_UP_CHECKING] = "Checking for updates",
@@ -29,7 +29,7 @@ static const char *const EN[T_COUNT] = {
     [T_ST_OFF] = "Switched off",
     [T_HELP_OFF] = "OpenPak HOME is switched off in Ultrahand.\n\nTurn it on there, or install it again.",
     [T_BK_KEEP] = "Keep only the newest 5",
-    [T_REPORT_SAVED] = "Saved: sdmc:/switch/2on1/report.txt\n\nAttach this file when you report a problem.",
+    [T_REPORT_SAVED] = "Saved: sdmc:/switch/OpenPak-Home/report.txt\n\nAttach this file when you report a problem.",
     [T_REPORT_FAILED] = "The report could not be saved.",
     [T_UP_AVAILABLE] = "Version %s is available. Press " BTN_A " to install it.",
     [T_OP_NAME] = "OpenPak icons",
@@ -39,7 +39,7 @@ static const char *const EN[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak has changed since the last install.\n\nInstall OpenPak HOME again so HOME picks up the new icons and colours.",
     [T_HELP_FIRMWARE] = "The system was updated since the last install (%s, now %s).\n\nInstall OpenPak HOME again. If this version is not supported yet, remove OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Attention: OpenPak HOME was built for system %s, this console now runs %s.\n\nThe old files can stop HOME from starting. Install OpenPak HOME again, or remove it if this version is not supported yet.",
-    [T_NEWS] = "New in 1.9.0\n\nThis fork is now called OpenPak HOME, with its own icon. Backups and settings stay.",
+    [T_NEWS] = "New in 1.10.0\n\nThe app's folder is now sdmc:/switch/OpenPak-Home. Backups and settings move along.",
     [T_HELP_REMOVE] = "Removes every OpenPak HOME file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
@@ -77,11 +77,11 @@ static const char *const EN[T_COUNT] = {
     [T_PH_ICONS] = "The Switch 2's navigation icons with their press animations, the online service mark, game card and screen header icons, drawn from your own Switch 2 files.\n\nThey go on the screens chosen above.",
     [T_PH_HUD] = "The clock and battery digits of HOME, the lock screen, quick settings and the controller screens in the Switch 2's HUD font, drawn from your own Switch 2 files.\n\nThey go on the screens chosen above.",
     [T_ROW_INSTALL] = "Install", [T_NS2_FILES] = "Switch 2 files", [T_NS2_ATTENTION] = "Needs attention",
-    [T_NS2_IN_FOLDER] = "Files in sdmc:/switch/2on1/ns2:",
+    [T_NS2_IN_FOLDER] = "Files in sdmc:/switch/OpenPak-Home/ns2:",
     [T_NS2_HUD_FONT] = "HUD font", [T_NS2_LAYOUT] = "HOME layout", [T_NS2_SYS_SND] = "System sounds",
     [T_NS2_OVL_SND] = "Overlay sounds", [T_NS2_OK] = "OK", [T_NS2_TEX_MISSING] = "%d textures missing",
     [T_NS2_SND_MISSING] = "%d sounds missing",
-    [T_NS2_INTRO] = "The Switch 2 parts appear once all four files from your own Switch 2 are in sdmc:/switch/2on1/ns2 and pass the check.\n",
+    [T_NS2_INTRO] = "The Switch 2 parts appear once all four files from your own Switch 2 are in sdmc:/switch/OpenPak-Home/ns2 and pass the check.\n",
     [T_NS2_OUTRO] = "\n\nFix the files marked above, then open this app again.",
     [T_NS2_LINE] = "\n%s: %s",
     [T_PANE_INSTALL] = "Install", [T_PANE_EVERY] = "Every screen", [T_PANE_SOME] = "%d of 12 screens",
@@ -114,11 +114,11 @@ static const char *const EN[T_COUNT] = {
     [T_DELETE_FAILED] = "Could not delete the backup:\n%s",
     [T_PR_INSTALLING] = "Installing", [T_PR_REMOVING] = "Removing OpenPak HOME", [T_PR_RESTORING] = "Restoring",
     [T_PR_PREPARING] = "Preparing", [T_PR_ICONS] = "drawing the Switch 2 icons", [T_PR_KEYS] = "Reading the system keys...",
-    [T_PR_NS2] = "Checking sdmc:/switch/2on1/ns2...", [T_PR_WAIT] = "Please wait. Do not turn the console off.",
+    [T_PR_NS2] = "Checking sdmc:/switch/OpenPak-Home/ns2...", [T_PR_WAIT] = "Please wait. Do not turn the console off.",
     [T_DONE_INSTALL] = "OpenPak HOME is installed.", [T_DONE_REMOVE] = "OpenPak HOME has been removed.",
     [T_DONE_RESTORE] = "The backup has been restored.",
     [T_DONE_RESTART] = "Restart the console so HOME loads the new files.",
-    [T_DONE_BACKUP] = "\n\nBackup of the previous files:\nsdmc:/switch/2on1/backups/%s",
+    [T_DONE_BACKUP] = "\n\nBackup of the previous files:\nsdmc:/switch/OpenPak-Home/backups/%s",
     [T_ERR_SOUNDS] = "Cannot read the Switch 2 sound files.", [T_ERR_LAYOUT] = "Cannot read the Switch 2 layout file.",
     [T_ERR_FONT] = "Cannot read the Switch 2 font file.", [T_ERR_NO_PACK] = "The data pack is missing from this app.",
     [T_ERR_BAD_PACK] = "The data pack is damaged.", [T_ERR_STORAGE] = "Cannot open the system storage.",
@@ -130,8 +130,8 @@ static const char *const EN[T_COUNT] = {
                      "Everything goes on the SD card and no system file is touched. A backup is made before every install, so you can always go back. Still, you use it at your own risk.\n\n"
                      "No Nintendo files are included: the Switch 2 parts are made from files on your own consoles.",
     [T_BTN_AGREE] = "Agree and start", [T_BTN_QUIT] = "Quit",
-    [T_MOVED] = "OpenPak HOME's folder has moved.\n\nIt was at sdmc:/2on1 and is now at sdmc:/switch/2on1, together with your backups and settings, to keep the root of the SD card tidy. Nothing else changed.",
-    [T_MOVED_PART] = "OpenPak HOME's folder has moved to sdmc:/switch/2on1.\n\nSome items in the old folder, sdmc:/2on1, have the same name as items already in the new one, so they were left where they were. Nothing was overwritten. You can check them and delete the old folder.",
+    [T_MOVED] = "The app's folder has moved.\n\nBackups and settings are now in sdmc:/switch/OpenPak-Home. Nothing else changed.",
+    [T_MOVED_PART] = "The app's folder is now sdmc:/switch/OpenPak-Home.\n\nSome items had the same name as items already there, so they stayed in the old folder. Nothing was overwritten. Check them, then delete the old folder.",
 };
 
 static const char *const ZH[T_COUNT] = {
@@ -143,7 +143,7 @@ static const char *const ZH[T_COUNT] = {
     [T_MAIN_REMOVE] = "删除界面",
     [T_HELP_INSTALL] = "用这台主机自己的系统文件生成 OpenPak HOME 并安装。可以选择要替换的界面，其余界面保持原样。\n\n"
                        "不会修改任何系统文件：新文件放在 SD 卡上，由 Atmosph\xc3\xa8re 在启动时加载。当前安装的文件会先备份。",
-    [T_HELP_RESTORE] = "放回安装或删除前保存的文件。\n\n备份保存在 sdmc:/switch/2on1/backups，可以在那里按 " BTN_X " 删除旧的备份。",
+    [T_HELP_RESTORE] = "放回安装或删除前保存的文件。\n\n备份保存在 sdmc:/switch/OpenPak-Home/backups，可以在那里按 " BTN_X " 删除旧的备份。",
     [T_MAIN_UPDATE] = "检查更新",
     [T_HELP_UPDATE] = "在 GitHub 上查找本安装器的新版本，下载后重新启动。\n\n需要网络连接。",
     [T_UP_CHECKING] = "正在检查更新",
@@ -155,7 +155,7 @@ static const char *const ZH[T_COUNT] = {
     [T_ST_OFF] = "已关闭",
     [T_HELP_OFF] = "OpenPak HOME 已在 Ultrahand 中关闭。\n\n请在那里开启，或重新安装。",
     [T_BK_KEEP] = "只保留最新的 5 个",
-    [T_REPORT_SAVED] = "已保存：sdmc:/switch/2on1/report.txt\n\n报告问题时请附上此文件。",
+    [T_REPORT_SAVED] = "已保存：sdmc:/switch/OpenPak-Home/report.txt\n\n报告问题时请附上此文件。",
     [T_REPORT_FAILED] = "无法保存报告。",
     [T_UP_AVAILABLE] = "有新版本 %s。按 " BTN_A " 安装。",
     [T_OP_NAME] = "OpenPak 图标",
@@ -165,7 +165,7 @@ static const char *const ZH[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak 在上次安装后有变化。\n\n请重新安装 OpenPak HOME，让 HOME 菜单使用新的图标和颜色。",
     [T_HELP_FIRMWARE] = "上次安装后系统已更新（安装时 %s，现在 %s）。\n\n请重新安装 OpenPak HOME。如果尚不支持此版本，请删除 OpenPak HOME。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME 是为系统 %s 生成的，本机现在是 %s。\n\n旧文件可能导致 HOME 菜单无法启动。请重新安装 OpenPak HOME；如果尚不支持此版本，请删除。",
-    [T_NEWS] = "1.9.0 新内容\n\n本分支现在叫 OpenPak HOME，换了自己的图标。备份和设置保持不变。",
+    [T_NEWS] = "1.10.0 新内容\n\n应用文件夹现在是 sdmc:/switch/OpenPak-Home。备份和设置一起搬过去。",
     [T_HELP_REMOVE] = "删除全部 OpenPak HOME 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
@@ -203,11 +203,11 @@ static const char *const ZH[T_COUNT] = {
     [T_PH_ICONS] = "Switch 2 的导航图标及其按下动画、在线服务标志、游戏卡和画面标题图标，用你自己的 Switch 2 文件绘制。\n\n用在上面选中的界面上。",
     [T_PH_HUD] = "HOME、锁屏画面、快捷设置和手柄画面的时钟与电量数字，使用 Switch 2 的 HUD 字体，用你自己的 Switch 2 文件绘制。\n\n用在上面选中的界面上。",
     [T_ROW_INSTALL] = "安装", [T_NS2_FILES] = "Switch 2 文件", [T_NS2_ATTENTION] = "需要处理",
-    [T_NS2_IN_FOLDER] = "sdmc:/switch/2on1/ns2 中的文件：",
+    [T_NS2_IN_FOLDER] = "sdmc:/switch/OpenPak-Home/ns2 中的文件：",
     [T_NS2_HUD_FONT] = "HUD 字体", [T_NS2_LAYOUT] = "HOME 布局", [T_NS2_SYS_SND] = "系统音效",
     [T_NS2_OVL_SND] = "浮层音效", [T_NS2_OK] = "正常", [T_NS2_TEX_MISSING] = "缺少 %d 个贴图",
     [T_NS2_SND_MISSING] = "缺少 %d 个音效",
-    [T_NS2_INTRO] = "把你自己 Switch 2 的四个文件放进 sdmc:/switch/2on1/ns2 并通过检查后，才会出现 Switch 2 相关选项。\n",
+    [T_NS2_INTRO] = "把你自己 Switch 2 的四个文件放进 sdmc:/switch/OpenPak-Home/ns2 并通过检查后，才会出现 Switch 2 相关选项。\n",
     [T_NS2_OUTRO] = "\n\n修好上面标出的文件后，重新打开本软件。",
     [T_NS2_LINE] = "\n%s：%s",
     [T_PANE_INSTALL] = "安装", [T_PANE_EVERY] = "全部界面", [T_PANE_SOME] = "12 个界面中的 %d 个",
@@ -240,11 +240,11 @@ static const char *const ZH[T_COUNT] = {
     [T_DELETE_FAILED] = "无法删除备份：\n%s",
     [T_PR_INSTALLING] = "正在安装", [T_PR_REMOVING] = "正在删除 OpenPak HOME", [T_PR_RESTORING] = "正在恢复",
     [T_PR_PREPARING] = "正在准备", [T_PR_ICONS] = "正在绘制 Switch 2 图标", [T_PR_KEYS] = "正在读取系统密钥……",
-    [T_PR_NS2] = "正在检查 sdmc:/switch/2on1/ns2……", [T_PR_WAIT] = "请稍候，不要关闭主机。",
+    [T_PR_NS2] = "正在检查 sdmc:/switch/OpenPak-Home/ns2……", [T_PR_WAIT] = "请稍候，不要关闭主机。",
     [T_DONE_INSTALL] = "OpenPak HOME 已安装。", [T_DONE_REMOVE] = "OpenPak HOME 已删除。",
     [T_DONE_RESTORE] = "备份已恢复。",
     [T_DONE_RESTART] = "请重新启动主机，让 HOME 菜单加载新文件。",
-    [T_DONE_BACKUP] = "\n\n原有文件的备份：\nsdmc:/switch/2on1/backups/%s",
+    [T_DONE_BACKUP] = "\n\n原有文件的备份：\nsdmc:/switch/OpenPak-Home/backups/%s",
     [T_ERR_SOUNDS] = "无法读取 Switch 2 音效文件。", [T_ERR_LAYOUT] = "无法读取 Switch 2 布局文件。",
     [T_ERR_FONT] = "无法读取 Switch 2 字体文件。", [T_ERR_NO_PACK] = "本软件缺少数据包。",
     [T_ERR_BAD_PACK] = "数据包已损坏。", [T_ERR_STORAGE] = "无法打开系统存储空间。",
@@ -256,8 +256,8 @@ static const char *const ZH[T_COUNT] = {
                      "所有文件都放在 SD 卡上，不碰任何系统文件；每次安装前都会先备份，随时可以恢复。不过，使用风险还是需要你自己承担。\n\n"
                      "软件里没有任何任天堂的文件，Switch 2 的部分只用你自己主机里的文件生成。",
     [T_BTN_AGREE] = "同意并开始", [T_BTN_QUIT] = "退出",
-    [T_MOVED] = "OpenPak HOME 的文件夹搬家了。\n\n原来在 sdmc:/2on1，现在连同备份和设置一起移到了 sdmc:/switch/2on1，让 SD 卡根目录更清爽。其他一切照旧。",
-    [T_MOVED_PART] = "OpenPak HOME 的文件夹已移到 sdmc:/switch/2on1。\n\n旧文件夹 sdmc:/2on1 里有些项目和新文件夹里的同名，所以留在了原处，没有覆盖任何东西。你可以检查一下，再删掉旧文件夹。",
+    [T_MOVED] = "应用的文件夹搬家了。\n\n备份和设置现在在 sdmc:/switch/OpenPak-Home。其他一切照旧。",
+    [T_MOVED_PART] = "应用的文件夹现在是 sdmc:/switch/OpenPak-Home。\n\n有些项目和新文件夹里的同名，所以留在了旧文件夹，没有覆盖任何东西。请检查后删除旧文件夹。",
 };
 
 static const char *const JA[T_COUNT] = {
@@ -269,7 +269,7 @@ static const char *const JA[T_COUNT] = {
     [T_MAIN_REMOVE] = "デザインを削除",
     [T_HELP_INSTALL] = "この本体のシステムファイルから OpenPak HOME を作ってインストールします。選ばなかった画面は元のままです。\n\n"
                        "システムファイルは変更しません。ファイルは SDカードに置かれ、起動時に Atmosph\xc3\xa8re が読み込みます。今のファイルは先にバックアップされます。",
-    [T_HELP_RESTORE] = "インストールや削除の前に保存したファイルを元に戻します。\n\nバックアップは sdmc:/switch/2on1/backups にあります。古いものはそこで " BTN_X " で削除できます。",
+    [T_HELP_RESTORE] = "インストールや削除の前に保存したファイルを元に戻します。\n\nバックアップは sdmc:/switch/OpenPak-Home/backups にあります。古いものはそこで " BTN_X " で削除できます。",
     [T_MAIN_UPDATE] = "アップデートを確認",
     [T_HELP_UPDATE] = "このインストーラーの新しいバージョンを GitHub で探し、ダウンロードして再起動します。\n\nインターネット接続が必要です。",
     [T_UP_CHECKING] = "アップデートを確認中",
@@ -281,7 +281,7 @@ static const char *const JA[T_COUNT] = {
     [T_ST_OFF] = "オフ",
     [T_HELP_OFF] = "OpenPak HOME は Ultrahand でオフになっています。\n\nそこでオンにするか、もう一度インストールしてください。",
     [T_BK_KEEP] = "新しい5件だけ残す",
-    [T_REPORT_SAVED] = "保存しました：sdmc:/switch/2on1/report.txt\n\n不具合を報告するときは、このファイルを添付してください。",
+    [T_REPORT_SAVED] = "保存しました：sdmc:/switch/OpenPak-Home/report.txt\n\n不具合を報告するときは、このファイルを添付してください。",
     [T_REPORT_FAILED] = "レポートを保存できませんでした。",
     [T_UP_AVAILABLE] = "新しいバージョン %s があります。" BTN_A " でインストールします。",
     [T_OP_NAME] = "OpenPak アイコン",
@@ -291,7 +291,7 @@ static const char *const JA[T_COUNT] = {
     [T_HELP_REINSTALL] = "前回のインストール後に OpenPak が変更されました。\n\n新しいアイコンと色を反映するには、OpenPak HOME をもう一度インストールしてください。",
     [T_HELP_FIRMWARE] = "前回のインストール後にシステムが更新されました（%s → %s）。\n\nOpenPak HOME をもう一度インストールしてください。このバージョンに未対応の場合は、OpenPak HOME を削除してください。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME はシステム %s 用に作られていますが、この本体は現在 %s です。\n\n古いファイルのままだと HOMEメニューが起動しないことがあります。再インストールするか、未対応の場合は削除してください。",
-    [T_NEWS] = "1.9.0 の新機能\n\nこのフォークは OpenPak HOME という名前になり、独自のアイコンになりました。バックアップと設定はそのままです。",
+    [T_NEWS] = "1.10.0 の新機能\n\nアプリのフォルダーが sdmc:/switch/OpenPak-Home になりました。バックアップと設定も移ります。",
     [T_HELP_REMOVE] = "OpenPak HOME のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"
@@ -329,11 +329,11 @@ static const char *const JA[T_COUNT] = {
     [T_PH_ICONS] = "Switch 2 のナビゲーションアイコンと押したときのアニメーション、オンラインサービスのマーク、ゲームカードと画面見出しのアイコン。あなたの Switch 2 のファイルから描きます。\n\n上で選んだ画面に使われます。",
     [T_PH_HUD] = "HOME、ロック画面、クイック設定、コントローラー画面の時計とバッテリーの数字を、Switch 2 の HUD フォントで。あなたの Switch 2 のファイルから描きます。\n\n上で選んだ画面に使われます。",
     [T_ROW_INSTALL] = "インストール", [T_NS2_FILES] = "Switch 2 のファイル", [T_NS2_ATTENTION] = "要確認",
-    [T_NS2_IN_FOLDER] = "sdmc:/switch/2on1/ns2 のファイル：",
+    [T_NS2_IN_FOLDER] = "sdmc:/switch/OpenPak-Home/ns2 のファイル：",
     [T_NS2_HUD_FONT] = "HUD フォント", [T_NS2_LAYOUT] = "HOME レイアウト", [T_NS2_SYS_SND] = "システムのサウンド",
     [T_NS2_OVL_SND] = "オーバーレイのサウンド", [T_NS2_OK] = "OK", [T_NS2_TEX_MISSING] = "テクスチャ %d 個が不足",
     [T_NS2_SND_MISSING] = "サウンド %d 個が不足",
-    [T_NS2_INTRO] = "あなたの Switch 2 の 4 つのファイルを sdmc:/switch/2on1/ns2 に置き、チェックを通ると Switch 2 の項目が表示されます。\n",
+    [T_NS2_INTRO] = "あなたの Switch 2 の 4 つのファイルを sdmc:/switch/OpenPak-Home/ns2 に置き、チェックを通ると Switch 2 の項目が表示されます。\n",
     [T_NS2_OUTRO] = "\n\n上の問題のあるファイルを直してから、このソフトを開き直してください。",
     [T_NS2_LINE] = "\n%s：%s",
     [T_PANE_INSTALL] = "インストール", [T_PANE_EVERY] = "すべての画面", [T_PANE_SOME] = "12 画面中 %d 画面",
@@ -366,11 +366,11 @@ static const char *const JA[T_COUNT] = {
     [T_DELETE_FAILED] = "バックアップを削除できませんでした：\n%s",
     [T_PR_INSTALLING] = "インストール中", [T_PR_REMOVING] = "OpenPak HOME を削除中", [T_PR_RESTORING] = "復元中",
     [T_PR_PREPARING] = "準備中", [T_PR_ICONS] = "Switch 2 のアイコンを描画中", [T_PR_KEYS] = "システムの鍵を読み込み中…",
-    [T_PR_NS2] = "sdmc:/switch/2on1/ns2 をチェック中…", [T_PR_WAIT] = "しばらくお待ちください。本体の電源を切らないでください。",
+    [T_PR_NS2] = "sdmc:/switch/OpenPak-Home/ns2 をチェック中…", [T_PR_WAIT] = "しばらくお待ちください。本体の電源を切らないでください。",
     [T_DONE_INSTALL] = "OpenPak HOME をインストールしました。", [T_DONE_REMOVE] = "OpenPak HOME を削除しました。",
     [T_DONE_RESTORE] = "バックアップを復元しました。",
     [T_DONE_RESTART] = "HOMEメニューに新しいファイルを読み込ませるため、本体を再起動してください。",
-    [T_DONE_BACKUP] = "\n\n前のファイルのバックアップ：\nsdmc:/switch/2on1/backups/%s",
+    [T_DONE_BACKUP] = "\n\n前のファイルのバックアップ：\nsdmc:/switch/OpenPak-Home/backups/%s",
     [T_ERR_SOUNDS] = "Switch 2 のサウンドファイルを読み込めません。", [T_ERR_LAYOUT] = "Switch 2 のレイアウトファイルを読み込めません。",
     [T_ERR_FONT] = "Switch 2 のフォントファイルを読み込めません。", [T_ERR_NO_PACK] = "このソフトにデータパックがありません。",
     [T_ERR_BAD_PACK] = "データパックが壊れています。", [T_ERR_STORAGE] = "システムの保存領域を開けません。",
@@ -382,8 +382,8 @@ static const char *const JA[T_COUNT] = {
                      "ファイルはすべて SDカードに置かれ、システムファイルには手を触れません。インストールの前には毎回バックアップを作るので、いつでも元に戻せます。それでも、ご利用は自己責任でお願いします。\n\n"
                      "任天堂のファイルは含まれていません。Switch 2 の部分は、あなた自身の本体のファイルから作ります。",
     [T_BTN_AGREE] = "同意してはじめる", [T_BTN_QUIT] = "終了",
-    [T_MOVED] = "OpenPak HOME のフォルダーを移動しました。\n\nsdmc:/2on1 にあったものを、バックアップや設定ごと sdmc:/switch/2on1 に移しました。SDカードのルートをすっきりさせるためです。ほかに変更はありません。",
-    [T_MOVED_PART] = "OpenPak HOME のフォルダーを sdmc:/switch/2on1 に移動しました。\n\n古いフォルダー sdmc:/2on1 の一部の項目は、新しいフォルダーに同じ名前のものがあったため、そのまま残しています。上書きはしていません。確認してから古いフォルダーを削除してください。",
+    [T_MOVED] = "アプリのフォルダーを移動しました。\n\nバックアップと設定は sdmc:/switch/OpenPak-Home にあります。ほかに変更はありません。",
+    [T_MOVED_PART] = "アプリのフォルダーは sdmc:/switch/OpenPak-Home になりました。\n\n同じ名前のものがあった項目は、古いフォルダーに残しています。上書きはしていません。確認してから古いフォルダーを削除してください。",
 };
 
 static const char *const DE[T_COUNT] = {
@@ -395,7 +395,7 @@ static const char *const DE[T_COUNT] = {
     [T_MAIN_REMOVE] = "Design entfernen",
     [T_HELP_INSTALL] = "Baut OpenPak HOME aus den Systemdateien dieser Konsole und installiert es. Du wählst die Bildschirme, der Rest bleibt original.\n\n"
                        "Keine Systemdatei wird geändert: Atmosph\xc3\xa8re lädt die neuen Dateien beim Start von der SD-Karte. Vorher wird ein Backup angelegt.",
-    [T_HELP_RESTORE] = "Stellt die Dateien wieder her, die vor einer Installation oder Entfernung gesichert wurden.\n\nDie Backups liegen in sdmc:/switch/2on1/backups. Alte kannst du dort mit " BTN_X " löschen.",
+    [T_HELP_RESTORE] = "Stellt die Dateien wieder her, die vor einer Installation oder Entfernung gesichert wurden.\n\nDie Backups liegen in sdmc:/switch/OpenPak-Home/backups. Alte kannst du dort mit " BTN_X " löschen.",
     [T_MAIN_UPDATE] = "Nach Update suchen",
     [T_HELP_UPDATE] = "Sucht auf GitHub nach einer neueren Version des Installers, lädt sie herunter und startet neu.\n\nBraucht eine Internetverbindung.",
     [T_UP_CHECKING] = "Suche nach Updates",
@@ -407,7 +407,7 @@ static const char *const DE[T_COUNT] = {
     [T_ST_OFF] = "Ausgeschaltet",
     [T_HELP_OFF] = "OpenPak HOME ist in Ultrahand ausgeschaltet.\n\nSchalte es dort ein oder installiere es neu.",
     [T_BK_KEEP] = "Nur die neuesten 5 behalten",
-    [T_REPORT_SAVED] = "Gespeichert: sdmc:/switch/2on1/report.txt\n\nHäng diese Datei an, wenn du ein Problem meldest.",
+    [T_REPORT_SAVED] = "Gespeichert: sdmc:/switch/OpenPak-Home/report.txt\n\nHäng diese Datei an, wenn du ein Problem meldest.",
     [T_REPORT_FAILED] = "Der Bericht konnte nicht gespeichert werden.",
     [T_UP_AVAILABLE] = "Version %s ist verfügbar. Mit " BTN_A " installierst du sie.",
     [T_OP_NAME] = "OpenPak-Icons",
@@ -417,7 +417,7 @@ static const char *const DE[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak hat sich seit der letzten Installation geändert.\n\nInstalliere OpenPak HOME neu, damit HOME die neuen Icons und Farben übernimmt.",
     [T_HELP_FIRMWARE] = "Das System wurde seit der letzten Installation aktualisiert (%s, jetzt %s).\n\nInstalliere OpenPak HOME neu. Wird diese Version noch nicht unterstützt, entferne OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Achtung: OpenPak HOME wurde für System %s gebaut, diese Konsole läuft jetzt mit %s.\n\nDie alten Dateien können den Start des HOME-Menüs verhindern. Installiere OpenPak HOME neu, oder entferne es, falls diese Version noch nicht unterstützt wird.",
-    [T_NEWS] = "Neu in 1.9.0\n\nDer Fork heißt jetzt OpenPak HOME und hat ein eigenes Icon. Backups und Einstellungen bleiben.",
+    [T_NEWS] = "Neu in 1.10.0\n\nDer Ordner der App heißt jetzt sdmc:/switch/OpenPak-Home. Backups und Einstellungen ziehen mit um.",
     [T_HELP_REMOVE] = "Entfernt alle Design-Dateien, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt.",
     [T_ABOUT] = "Der Look der Switch 2 auf deiner Switch: ein Fanprojekt, nur zum Spaß. Keine Verbindung zu Nintendo, Nutzung auf eigene Gefahr.\n\n"
                 "Alles liegt auf der SD-Karte, Atmosph\xc3\xa8re lädt es beim Start. Keine Systemdatei wird angefasst: nach dem Entfernen ist alles wie vorher.\n\n"
@@ -455,11 +455,11 @@ static const char *const DE[T_COUNT] = {
     [T_PH_ICONS] = "Die Navigations-Icons der Switch 2 samt Animationen sowie Icons für Online-Dienst, Softwarekarte und Seitentitel, gezeichnet aus deinen eigenen Switch-2-Dateien.\n\nSie erscheinen auf den oben gewählten Bildschirmen.",
     [T_PH_HUD] = "Die Ziffern für Uhr und Akku in HOME, Sperrbildschirm, Schnelleinstellungen und Controller-Seiten in der Schrift der Switch 2, gezeichnet aus deinen eigenen Switch-2-Dateien.\n\nSie erscheinen auf den oben gewählten Bildschirmen.",
     [T_ROW_INSTALL] = "Installieren", [T_NS2_FILES] = "Switch-2-Dateien", [T_NS2_ATTENTION] = "Bitte prüfen",
-    [T_NS2_IN_FOLDER] = "Dateien in sdmc:/switch/2on1/ns2:",
+    [T_NS2_IN_FOLDER] = "Dateien in sdmc:/switch/OpenPak-Home/ns2:",
     [T_NS2_HUD_FONT] = "HUD-Schrift", [T_NS2_LAYOUT] = "HOME-Layout", [T_NS2_SYS_SND] = "Systemsounds",
     [T_NS2_OVL_SND] = "Overlay-Sounds", [T_NS2_OK] = "OK", [T_NS2_TEX_MISSING] = "%d Texturen fehlen",
     [T_NS2_SND_MISSING] = "%d Sounds fehlen",
-    [T_NS2_INTRO] = "Die Switch-2-Teile erscheinen, sobald alle vier Dateien deiner eigenen Switch 2 in sdmc:/switch/2on1/ns2 liegen und die Prüfung bestehen.\n",
+    [T_NS2_INTRO] = "Die Switch-2-Teile erscheinen, sobald alle vier Dateien deiner eigenen Switch 2 in sdmc:/switch/OpenPak-Home/ns2 liegen und die Prüfung bestehen.\n",
     [T_NS2_OUTRO] = "\n\nKorrigiere die markierten Dateien und starte die App neu.",
     [T_NS2_LINE] = "\n%s: %s",
     [T_PANE_INSTALL] = "Installieren", [T_PANE_EVERY] = "Alle Bildschirme", [T_PANE_SOME] = "%d von 12 Bildschirmen",
@@ -492,11 +492,11 @@ static const char *const DE[T_COUNT] = {
     [T_DELETE_FAILED] = "Backup konnte nicht gelöscht werden:\n%s",
     [T_PR_INSTALLING] = "Installiere", [T_PR_REMOVING] = "Entferne OpenPak HOME", [T_PR_RESTORING] = "Stelle wieder her",
     [T_PR_PREPARING] = "Vorbereitung", [T_PR_ICONS] = "Switch-2-Icons werden gezeichnet", [T_PR_KEYS] = "Systemschlüssel werden gelesen...",
-    [T_PR_NS2] = "Prüfe sdmc:/switch/2on1/ns2...", [T_PR_WAIT] = "Bitte warten. Konsole nicht ausschalten.",
+    [T_PR_NS2] = "Prüfe sdmc:/switch/OpenPak-Home/ns2...", [T_PR_WAIT] = "Bitte warten. Konsole nicht ausschalten.",
     [T_DONE_INSTALL] = "OpenPak HOME ist installiert.", [T_DONE_REMOVE] = "OpenPak HOME wurde entfernt.",
     [T_DONE_RESTORE] = "Das Backup wurde wiederhergestellt.",
     [T_DONE_RESTART] = "Starte die Konsole neu, damit HOME die neuen Dateien lädt.",
-    [T_DONE_BACKUP] = "\n\nBackup der vorherigen Dateien:\nsdmc:/switch/2on1/backups/%s",
+    [T_DONE_BACKUP] = "\n\nBackup der vorherigen Dateien:\nsdmc:/switch/OpenPak-Home/backups/%s",
     [T_ERR_SOUNDS] = "Die Switch-2-Sounddateien sind nicht lesbar.", [T_ERR_LAYOUT] = "Die Switch-2-Layoutdatei ist nicht lesbar.",
     [T_ERR_FONT] = "Die Switch-2-Schriftdatei ist nicht lesbar.", [T_ERR_NO_PACK] = "In dieser App fehlt das Datenpaket.",
     [T_ERR_BAD_PACK] = "Das Datenpaket ist beschädigt.", [T_ERR_STORAGE] = "Der Systemspeicher lässt sich nicht öffnen.",
@@ -508,8 +508,8 @@ static const char *const DE[T_COUNT] = {
                      "Alles landet auf der SD-Karte, keine Systemdatei wird angefasst. Vor jeder Installation wird ein Backup angelegt. Die Nutzung erfolgt trotzdem auf eigene Gefahr.\n\n"
                      "Nintendo-Dateien sind nicht enthalten: Die Switch-2-Teile entstehen aus Dateien deiner eigenen Konsolen.",
     [T_BTN_AGREE] = "Verstanden, los", [T_BTN_QUIT] = "Beenden",
-    [T_MOVED] = "Der 2on1-Ordner wurde verschoben.\n\nEr lag unter sdmc:/2on1 und liegt jetzt samt Backups und Einstellungen unter sdmc:/switch/2on1. Sonst hat sich nichts geändert.",
-    [T_MOVED_PART] = "Der 2on1-Ordner wurde nach sdmc:/switch/2on1 verschoben.\n\nEinige Einträge im alten Ordner sdmc:/2on1 gab es im neuen schon, sie blieben liegen. Nichts wurde überschrieben. Prüfe sie und lösche dann den alten Ordner.",
+    [T_MOVED] = "Der Ordner der App wurde verschoben.\n\nBackups und Einstellungen liegen jetzt in sdmc:/switch/OpenPak-Home. Sonst hat sich nichts geändert.",
+    [T_MOVED_PART] = "Der Ordner der App ist jetzt sdmc:/switch/OpenPak-Home.\n\nEinige Einträge gab es dort schon, sie blieben im alten Ordner. Nichts wurde überschrieben. Prüfe sie und lösche dann den alten Ordner.",
 };
 
 static const char *const *const TABLE[LANG_COUNT] = {EN, ZH, JA, DE};

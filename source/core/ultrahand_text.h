@@ -35,8 +35,8 @@ static const char UH_ICONS[] =
 static const char UH_BACKUPS[] =
     "[Backups]\n[*Manage backups]\n"
     "[Note]\n;mode=table\n'Hold A' = 'delete'\n\n"
-    "[*Delete a backup]\n;hold=true\nfile_source /switch/2on1/backups/*/\ndelete {file_source}\nrefresh\n"
-    "[Delete all backups]\n;hold=true\ndelete /switch/2on1/backups/\n\n";
+    "[*Delete a backup]\n;hold=true\nfile_source /switch/OpenPak-Home/backups/*/\ndelete {file_source}\nrefresh\n"
+    "[Delete all backups]\n;hold=true\ndelete /switch/OpenPak-Home/backups/\n\n";
 
 static const char UH_INFO[] =
     "[Info]\n[*Status info]\n"
