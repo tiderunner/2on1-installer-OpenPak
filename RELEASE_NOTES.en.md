@@ -1,4 +1,15 @@
-# 2on1 Installer OpenPak 1.7.0
+# 2on1 Installer OpenPak 1.8.0
+
+- **Ultrahand:** shows the active choice (2on1 on/off, icons)
+- **Ultrahand:** delete single backups or all of them (hold **A**)
+- **Ultrahand:** new info page with 2on1 version and firmware
+- **Ultrahand:** the menu is refreshed at app start after an update
+- Status **Switched off** when 2on1 is off in Ultrahand
+- **Manage backups**, **−**: keep only the newest 5
+- The app shows what is new before an update
+- Save an error report: **About**, then **X**
+
+## 1.7.0
 
 - **Manage backups** (was "Restore a backup"): **A** restores, **X** deletes one, **Y** deletes all
 - Project page with pictures of the installer

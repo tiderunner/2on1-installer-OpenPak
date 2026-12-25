@@ -68,6 +68,12 @@ bool uninstall_all(const Env *e, const Pack *p, const char **why);
 bool restore_backup(const Env *e, const Pack *p, const char *name, const char **why);
 // Delete backup <name>; <root>/switch/2on1 itself goes when nothing is left in it.
 bool delete_backup(const Env *e, const char *name, const char **why);
+// Delete all but the newest keep backups.
+void prune_backups(const Env *e, int keep);
+// True when 2on1 was switched off in Ultrahand (none of the package's files is on the SD card).
+bool installed_off(const Env *e);
+// Rewrite an existing Ultrahand package's menu for this app version (after an update).
+void refresh_ultrahand(const Env *e);
 // Backup folder names, newest first. Returns the count (at most max).
 // System version a backup was made on ("" if it was made before backups recorded it).
 void backup_system(const Env *e, const char *name, char *out, size_t n);

@@ -306,10 +306,84 @@ static bool package_text(const Env *e, const char *name, const char *text) {
     return write_all(path, text, strlen(text));
 }
 
+static bool same_file(const char *a, const char *b) {
+    uint8_t *x, *y; size_t xn, yn;
+    if (!read_all(a, &x, &xn)) return false;
+    bool same = false;
+    if (read_all(b, &y, &yn)) { same = xn == yn && !memcmp(x, y, xn); free(y); }
+    free(x);
+    return same;
+}
+
+// The kept copy of the installed files under <package>/sd: how many there are and how many of them
+// are on the SD card right now.
+static void count_copy(const Env *e, const char *rel, int *kept, int *present) {
+    char dir[PATHMAX], sub[PATHMAX], live[PATHMAX];
+    snprintf(dir, sizeof dir, "%s/" UH_PACKAGE "/sd/atmosphere/contents%s", e->root, rel);
+    DIR *d = opendir(dir);
+    if (!d) return;
+    struct dirent *de;
+    while ((de = readdir(d))) {
+        if (!strcmp(de->d_name, ".") || !strcmp(de->d_name, "..")) continue;
+        char next[PATHMAX / 2];
+        struct stat st;
+        if (snprintf(next, sizeof next, "%s/%s", rel, de->d_name) >= (int)sizeof next) continue;
+        snprintf(sub, sizeof sub, "%s/%s", dir, de->d_name);
+        if (stat(sub, &st)) continue;
+        if (S_ISDIR(st.st_mode)) { count_copy(e, next, kept, present); continue; }
+        snprintf(live, sizeof live, "%s/atmosphere/contents%s", e->root, next);
+        (*kept)++;
+        if (exists(live)) (*present)++;
+    }
+    closedir(d);
+}
+
+bool installed_off(const Env *e) {
+    int kept = 0, present = 0;
+    count_copy(e, "", &kept, &present);
+    return kept && !present;
+}
+
+// The menu, its translations and what it shows as active (state.ini), read from the package's files.
+static bool write_package_text(const Env *e) {
+    char path[PATHMAX], other[PATHMAX], text[8192], state[96];
+    int icons = 0;
+    for (int k = 0; k < 2; k++) {
+        snprintf(path, sizeof path, "%s/" UH_PACKAGE "/icons/%s", e->root, k ? "openpak.szs" : "stock.szs");
+        icons += exists(path);
+    }
+    snprintf(path, sizeof path, "%s/" UH_PACKAGE "/sd/" UH_HOME, e->root);
+    snprintf(other, sizeof other, "%s/" UH_PACKAGE "/icons/openpak.szs", e->root);
+    snprintf(state, sizeof state, "[s]\npower=%s\nicons=%s\n", installed_off(e) ? "Off" : "On",
+             same_file(path, other) ? "OpenPak" : "Original");
+    const char *v = e->app_version ? e->app_version : "1";
+    const char *nro = e->installer ? e->installer : "/switch/2on1/2on1-installer.nro";
+    int l = snprintf(text, sizeof text, UH_HEAD, v);
+    l += snprintf(text + l, sizeof text - l, "%s%s%s%s", UH_SETTINGS, icons == 2 ? UH_ICONS : "", UH_BACKUPS, UH_INFO);
+    snprintf(text + l, sizeof text - l, UH_UPDATE, v, nro);
+    bool ok = package_text(e, "state.ini", state);
+    for (size_t i = 0; ok && i < sizeof UH_LANG / sizeof *UH_LANG; i++) {
+        char json[6144];
+        int n = snprintf(json, sizeof json, "{\n");
+        for (size_t k = 0; k < UH_NKEYS; k++)
+            n += snprintf(json + n, sizeof json - n, "  \"%s\": \"%s\"%s\n", UH_KEYS[k], UH_LANG[i].text[k], k + 1 < UH_NKEYS ? "," : "");
+        snprintf(json + n, sizeof json - n, "}\n");
+        snprintf(path, sizeof path, "lang/%s.json", UH_LANG[i].file);
+        ok = package_text(e, path, json);
+    }
+    return ok && package_text(e, "package.ini", text);
+}
+
+void refresh_ultrahand(const Env *e) {
+    char path[PATHMAX];
+    snprintf(path, sizeof path, "%s/" UH_PACKAGE "/package.ini", e->root);
+    if (exists(path)) write_package_text(e);
+}
+
 // The package: a copy of the installed files (to switch 2on1 off and on), both HOME pictures and the
 // menu. The install itself does not depend on it: if anything fails, there is no package.
 static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
-    char src[PATHMAX], dst[PATHMAX], text[8192];
+    char src[PATHMAX], dst[PATHMAX];
     remove_tree_at(e, UH_PACKAGE);
     if (!e->ultrahand) return;
     bool ok = true;
@@ -318,27 +392,12 @@ static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
         snprintf(dst, sizeof dst, "%s/" UH_PACKAGE "/sd/atmosphere/contents/%s", e->root, job_path(&jobs[i]));
         ok = copy_file(src, dst);
     }
-    int icons = 0;
     for (int k = 0; ok && k < 2; k++) {
         snprintf(src, sizeof src, "%s/" VARIANTS "/%s", e->root, k ? "openpak.szs" : "stock.szs");
         snprintf(dst, sizeof dst, "%s/" UH_PACKAGE "/icons/%s", e->root, k ? "openpak.szs" : "stock.szs");
-        if (exists(src)) { ok = copy_file(src, dst); icons++; }
+        if (exists(src)) ok = copy_file(src, dst);
     }
-    const char *v = e->app_version ? e->app_version : "1";
-    const char *nro = e->installer ? e->installer : "/switch/2on1/2on1-installer.nro";
-    int l = snprintf(text, sizeof text, UH_HEAD, v);
-    l += snprintf(text + l, sizeof text - l, "%s%s", UH_SETTINGS, icons == 2 ? UH_ICONS : "");
-    snprintf(text + l, sizeof text - l, UH_UPDATE, v, nro);
-    ok = ok && package_text(e, "package.ini", text);
-    for (size_t i = 0; ok && i < sizeof UH_LANG / sizeof *UH_LANG; i++) {
-        char json[4096];
-        int n = snprintf(json, sizeof json, "{\n");
-        for (size_t k = 0; k < UH_NKEYS; k++)
-            n += snprintf(json + n, sizeof json - n, "  \"%s\": \"%s\"%s\n", UH_KEYS[k], UH_LANG[i].text[k], k + 1 < UH_NKEYS ? "," : "");
-        snprintf(json + n, sizeof json - n, "}\n");
-        snprintf(dst, sizeof dst, "lang/%s.json", UH_LANG[i].file);
-        ok = package_text(e, dst, json);
-    }
+    ok = ok && write_package_text(e);
     if (!ok) remove_tree_at(e, UH_PACKAGE);
 }
 
@@ -558,8 +617,9 @@ bool delete_backup(const Env *e, const char *name, const char **why) {
     return true;
 }
 
-static int cmp_desc(const void *a, const void *b) { return strcmp((const char *)b, (const char *)a); }
+static int cmp_desc(const char *a, const char *b) { return strcmp(b, a); }
 
+// The newest max backups, newest first (readdir has no order, so every one is looked at).
 int list_backups(const Env *e, char names[][32], int max) {
     char path[PATHMAX];
     snprintf(path, sizeof path, "%s/" DATA_DIR "/backups", e->root);
@@ -567,9 +627,24 @@ int list_backups(const Env *e, char names[][32], int max) {
     if (!d) return 0;
     int n = 0;
     struct dirent *de;
-    while (n < max && (de = readdir(d)))
-        if (de->d_name[0] != '.' && strlen(de->d_name) < 32) snprintf(names[n++], 32, "%s", de->d_name);
+    while ((de = readdir(d))) {
+        if (de->d_name[0] == '.' || strlen(de->d_name) >= 32) continue;
+        int at = n;
+        while (at > 0 && cmp_desc(de->d_name, names[at - 1]) < 0) at--;
+        if (at >= max) continue;
+        if (n < max) n++;
+        memmove(names[at + 1], names[at], (size_t)(n - 1 - at) * 32);
+        snprintf(names[at], 32, "%s", de->d_name);
+    }
     closedir(d);
-    qsort(names, n, 32, cmp_desc);
     return n;
+}
+
+void prune_backups(const Env *e, int keep) {
+    char names[32][32];
+    const char *why;
+    for (int n; (n = list_backups(e, names, 32)) > keep;) {
+        for (int i = keep; i < n; i++)
+            if (!delete_backup(e, names[i], &why)) return;
+    }
 }

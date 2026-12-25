@@ -142,6 +142,7 @@ static void load_lang(void) {
     g_v.lang_choice = 0;
     g_v.openpak_icons = true;
     g_v.uh_menu = false;
+    g_v.keep5 = false;
     FILE *f = fopen(SETTINGS, "r");
     if (f) {
         char line[64];
@@ -149,6 +150,7 @@ static void load_lang(void) {
             for (int l = 0; l < LANG_COUNT; l++)
                 if (!strncmp(line, "lang ", 5) && !strncmp(line + 5, LANG_CODE[l], 2)) g_v.lang_choice = l + 1;
             if (!strncmp(line, "ultrahand on", 12)) g_v.uh_menu = true;
+            if (!strncmp(line, "keep 5", 6)) g_v.keep5 = true;
             if (!strncmp(line, "icons stock", 11)) g_v.openpak_icons = false;
             if (!strncmp(line, "seen ", 5)) snprintf(g_seen, sizeof g_seen, "%.*s", (int)strcspn(line + 5, "\r\n"), line + 5);
             if (!strncmp(line, "agreed ", 7)) g_agreed = atoi(line + 7);
@@ -195,7 +197,7 @@ static void migrate_old_folder(void) {
 
 // Only what differs from the defaults is written; nothing to write, no file (and no empty folder).
 static void save_settings(void) {
-    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons && !g_v.uh_menu) { remove(SETTINGS); rmdir(DATA); return; }
+    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons && !g_v.uh_menu && !g_v.keep5) { remove(SETTINGS); rmdir(DATA); return; }
     mkdir("sdmc:/switch", 0777);
     mkdir(DATA, 0777);
     FILE *f = fopen(SETTINGS, "w");
@@ -203,6 +205,7 @@ static void save_settings(void) {
     if (g_v.lang_choice) fprintf(f, "lang %s\n", LANG_CODE[g_v.lang_choice - 1]);
     if (!g_v.openpak_icons) fprintf(f, "icons stock\n");
     if (g_v.uh_menu) fprintf(f, "ultrahand on\n");
+    if (g_v.keep5) fprintf(f, "keep 5\n");
     if (g_agreed) fprintf(f, "agreed %d\n", g_agreed);
     if (g_seen[0]) fprintf(f, "seen %s\n", g_seen);
     fclose(f);
@@ -221,8 +224,9 @@ static void refresh_state(void) {
     g_v.uh = !stat("sdmc:/config/ultrahand", &st);
     g_v.state = install_state(&e, &g_pack);
     installed_system(&e, g_built, sizeof g_built);
-    g_v.built_for = g_v.state == STATE_BASIC && g_built[0] && strcmp(g_built, g_fw) ? g_built : NULL;
-    g_v.reinstall = g_v.state == STATE_BASIC && (g_v.built_for || openpak_changed(&e));
+    g_v.off = g_v.state == STATE_BASIC && installed_off(&e);
+    g_v.built_for = !g_v.off && g_v.state == STATE_BASIC && g_built[0] && strcmp(g_built, g_fw) ? g_built : NULL;
+    g_v.reinstall = !g_v.off && g_v.state == STATE_BASIC && (g_v.built_for || openpak_changed(&e));
     g_v.nbackups = list_backups(&e, g_backups, 16);
     for (int i = 0; i < g_v.nbackups; i++) backup_system(&e, g_backups[i], g_backup_fw[i], sizeof g_backup_fw[i]);
     if (g_v.backup_sel >= g_v.nbackups) g_v.backup_sel = g_v.nbackups ? g_v.nbackups - 1 : 0;
@@ -234,14 +238,24 @@ static void stamp(char *out) {
     strftime(out, 32, "%Y%m%d-%H%M%S", tm);
 }
 
+#define LAST_ERROR DATA "/last-error.txt"
+#define REPORT DATA "/report.txt"
+static bool g_about;                             // the dialog is About: X saves the error report
 static void show(Screen s, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 static void show(Screen s, const char *fmt, ...) {
     va_list ap;
+    g_about = false;
     va_start(ap, fmt);
     vsnprintf(g_message, sizeof g_message, fmt, ap);
     va_end(ap);
     g_v.screen = s;
     g_v.dsel = 0;                                // dialogs open on Cancel
+    if (s == S_ERROR) {                          // kept for the error report
+        mkdir("sdmc:/switch", 0777);
+        mkdir(DATA, 0777);
+        FILE *f = fopen(LAST_ERROR, "w");
+        if (f) { fprintf(f, "v" APP_VERSION ", system %s\n%s\n", g_fw, g_message); fclose(f); }
+    }
 }
 
 // The two successor sound archives from sdmc:/switch/2on1/ns2, decompressed (once).
@@ -392,6 +406,7 @@ static void run(Screen what) {
     }
     bool ok = k == 0 ? install_parts(&e, &g_pack, g_v.parts, &g_snd, &why) : k == 1 ? uninstall_all(&e, &g_pack, &why)
                      : restore_backup(&e, &g_pack, name, &why);
+    if (ok && k != 2 && g_v.keep5) prune_backups(&e, 5);
     char bk[160] = "";
     if (k != 2) snprintf(bk, sizeof bk, tr(T_DONE_BACKUP), st);
     if (ok) show(S_RESTART, "%s\n%s%s", tr(k == 0 ? T_DONE_INSTALL : k == 1 ? T_DONE_REMOVE : T_DONE_RESTORE), tr(T_DONE_RESTART), bk);
@@ -415,6 +430,36 @@ static void delete_selected(void) {
     if (!ok) { show(S_ERROR, tr(T_DELETE_FAILED), tr_msg(why)); return; }
     refresh_state();
     g_v.screen = S_BACKUPS;
+}
+
+// What helps to find a fault, as a text file to pass on. Nothing about the console's user.
+static void save_report(void) {
+    refresh_state();
+    mkdir("sdmc:/switch", 0777);
+    mkdir(DATA, 0777);
+    FILE *f = fopen(REPORT, "w");
+    if (!f) { show(S_ABOUT, "%s", tr(T_REPORT_FAILED)); return; }
+    Env e = {"sdmc:"};
+    struct stat st;
+    fprintf(f, "2on1 Installer OpenPak %s\nsystem: %s%s\nlanguage: %s\n", APP_VERSION, g_fw, g_v.fw_ok ? "" : " (untested)",
+            LANG_CODE[g_v.lang_choice ? g_v.lang_choice - 1 : g_v.lang_system]);
+    fprintf(f, "2on1: %s\nbuilt for: %s\nparts: %x\nreinstall needed: %s\n",
+            g_v.off ? "off (Ultrahand)" : g_v.state == STATE_BASIC ? "installed" : g_v.state == STATE_OTHER ? "other files" : "not installed",
+            g_built[0] ? g_built : "-", (unsigned)(g_v.state == STATE_BASIC ? installed_parts(&e) : 0), g_v.reinstall ? "yes" : "no");
+    fprintf(f, "openpak branding: %s\nopenpak icons: %s\n", g_v.openpak ? "found" : "not found", g_v.openpak_icons ? "on" : "off");
+    fprintf(f, "ultrahand: %s\nultrahand menu: %s, package %s\nkeep 5 backups: %s\nbackups: %d\n", g_v.uh ? "yes" : "no",
+            g_v.uh_menu ? "on" : "off", stat("sdmc:/switch/.packages/2on1/package.ini", &st) ? "absent" : "present",
+            g_v.keep5 ? "on" : "off", g_v.nbackups);
+    FILE *l = fopen(LAST_ERROR, "r");
+    if (l) {
+        char line[256];
+        fputs("\nlast error:\n", f);
+        while (fgets(line, sizeof line, l)) fputs(line, f);
+        fclose(l);
+    }
+    bool ok = !ferror(f);
+    if (fclose(f)) ok = false;
+    show(S_ABOUT, "%s", tr(ok ? T_REPORT_SAVED : T_REPORT_FAILED));
 }
 
 static void pretty(const char *s, char *out, size_t n) {
@@ -456,6 +501,10 @@ static bool prepare(char *err, size_t n) {
         }
     }
     list_stock();
+    Env e = {"sdmc:"};
+    e.app_version = APP_VERSION;
+    e.installer = strncmp(g_self, "sdmc:", 5) ? g_self : g_self + 5;
+    refresh_ultrahand(&e);
     refresh_state();
     // 2on1 UI Pro is offered only when the user has put the files there (nothing hints at it otherwise)
     g_v.pro = ns2_folder_exists(NS2_DIR) && g_pack.npro > 0;    // and only if this pack can make it
@@ -539,28 +588,63 @@ static void start_main(void) {
 
 static void update_progress(int percent) { progress((void *)tr(T_UP_DOWNLOADING), percent, 100, ""); }
 
-static bool update_self(void) {                  // true: leave the app, the new version starts
-    char tag[32], err[128] = "", part[520];
+static char g_new_tag[32];                       // the release the update question is about
+
+// The release notes as dialog text: whole items only, as many as fit.
+static void short_notes(const char *in, char *out, size_t n) {
+    size_t o = 0;
+    int rows = 0;
+    out[0] = 0;
+    while (*in) {
+        size_t len = strcspn(in, "\r\n");
+        char item[400];
+        size_t k = 0;
+        const char *p = in, *end = in + len;
+        if (len > 2 && !strncmp(p, "- ", 2)) { k = (size_t)snprintf(item, sizeof item, "\xe2\x80\xa2 "); p += 2; }
+        for (; p < end && k + 1 < sizeof item; p++) if (*p != '*' && *p != '`') item[k++] = *p;
+        item[k] = 0;
+        if (k) {
+            rows += 1 + (int)(k / 60);
+            if (rows > 8 || o + k + 8 >= n) { snprintf(out + o, n - o, "\n\xe2\x80\xa6"); return; }
+            o += (size_t)snprintf(out + o, n - o, "%s%s", o ? "\n" : "", item);
+        }
+        in += len;
+        while (*in == '\r' || *in == '\n') in++;
+    }
+}
+
+// Look for a newer release and ask, with what is new in it.
+static void ask_update(void) {
+    char err[128] = "";
     progress((void *)tr(T_UP_CHECKING), 0, 0, "");
     check_join();
-    int r = update_check(APP_VERSION, tag, sizeof tag, err, sizeof err);
-    if (r == 0) { show(S_ABOUT, "%s\n\nv" APP_VERSION, tr(T_UP_LATEST)); return false; }
-    if (r > 0) {
-        snprintf(part, sizeof part, "%s.part", g_self);
-        if (update_download(tag, part, update_progress, err, sizeof err)) {
-            romfsExit();                         // the running NRO is open for its romfs
-            remove(g_self);
-            if (!rename(part, g_self)) {
-                if (envHasNextLoad()) {
-                    char args[540];
-                    snprintf(args, sizeof args, "\"%s\"", g_self);
-                    envSetNextLoad(g_self, args);
-                }
-                return true;
+    int r = update_check(APP_VERSION, g_new_tag, sizeof g_new_tag, err, sizeof err);
+    if (r == 0) { show(S_ABOUT, "%s\n\nv" APP_VERSION, tr(T_UP_LATEST)); return; }
+    if (r < 0) { show(S_ABOUT, tr(T_UP_FAILED), err); return; }
+    static char notes[3000], text[800];
+    text[0] = 0;
+    Lang l = g_v.lang_choice ? (Lang)(g_v.lang_choice - 1) : (Lang)g_v.lang_system;
+    if (update_notes(g_new_tag, l == LANG_DE ? "de" : "en", notes, sizeof notes)) short_notes(notes, text, sizeof text);
+    show(S_CONFIRM_UPDATE, tr(T_UP_CONFIRM), g_new_tag, text);
+    g_v.dsel = 1;
+}
+
+static bool update_self(void) {                  // true: leave the app, the new version starts
+    char err[128] = "", part[520];
+    snprintf(part, sizeof part, "%s.part", g_self);
+    if (update_download(g_new_tag, part, update_progress, err, sizeof err)) {
+        romfsExit();                             // the running NRO is open for its romfs
+        remove(g_self);
+        if (!rename(part, g_self)) {
+            if (envHasNextLoad()) {
+                char args[540];
+                snprintf(args, sizeof args, "\"%s\"", g_self);
+                envSetNextLoad(g_self, args);
             }
-            snprintf(err, sizeof err, "SD: %s.part", "2on1-installer.nro");
-            romfsInit();
+            return true;
         }
+        snprintf(err, sizeof err, "SD: %s.part", "2on1-installer.nro");
+        romfsInit();
     }
     show(S_ABOUT, tr(T_UP_FAILED), err);
     return false;
@@ -577,9 +661,7 @@ static bool activate(void) {                     // false = leave the app
         case MAIN_REMOVE:
             show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
             break;
-        case MAIN_UPDATE:
-            if (update_self()) return false;
-            break;
+        case MAIN_UPDATE: ask_update(); break;
         default: return false;
         }
         break;
@@ -609,6 +691,10 @@ static bool activate(void) {                     // false = leave the app
     case S_CONFIRM_DELETE:
         if (g_v.dsel == 1) delete_selected();
         else g_v.screen = S_BACKUPS;
+        break;
+    case S_CONFIRM_UPDATE:
+        if (g_v.dsel != 1) g_v.screen = S_MAIN;
+        else if (update_self()) return false;
         break;
     case S_RESTART:
         if (R_SUCCEEDED(spsmInitialize())) spsmShutdown(true);
@@ -644,7 +730,7 @@ static bool activate(void) {                     // false = leave the app
 static void back(void) {
     switch (g_v.screen) {
     case S_BACKUPS: case S_PARTS: g_v.screen = S_MAIN; break;
-    case S_CONFIRM_INSTALL: case S_CONFIRM_REMOVE: case S_CONFIRM_RESTORE: case S_CONFIRM_DELETE:
+    case S_CONFIRM_INSTALL: case S_CONFIRM_REMOVE: case S_CONFIRM_RESTORE: case S_CONFIRM_DELETE: case S_CONFIRM_UPDATE:
         g_v.screen = screens_under(g_v.screen); break;
     case S_ERROR: if (!g_v.fatal) { refresh_state(); g_v.screen = S_MAIN; } break;
     case S_INFO: g_v.screen = S_PARTS; break;
@@ -733,7 +819,7 @@ int main(int argc, char *argv[]) {
         bool list = g_v.screen == S_MAIN || g_v.screen == S_BACKUPS || g_v.screen == S_PARTS || g_v.screen == S_LANG;
         int *sel = g_v.screen == S_MAIN ? &g_v.sel : g_v.screen == S_PARTS ? &g_v.psel : g_v.screen == S_LANG ? &g_v.lsel : &g_v.backup_sel;
         int n = g_v.screen == S_MAIN ? MAIN_COUNT : g_v.screen == S_PARTS ? screens_parts_count(&g_v) : g_v.screen == S_LANG ? LANG_ROWS : g_v.nbackups;
-        bool dialog = (g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_DELETE) || g_v.screen == S_DISCLAIMER;
+        bool dialog = (g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_UPDATE) || g_v.screen == S_DISCLAIMER;
         if (list) {
             int step = list_step(&pad, k);
             if (step) {
@@ -759,6 +845,16 @@ int main(int argc, char *argv[]) {
             audio_play(SND_DIALOG);
             k &= ~(u64)HidNpadButton_A;
         }
+        if ((k & HidNpadButton_Minus) && g_v.screen == S_BACKUPS) {
+            g_v.keep5 = !g_v.keep5;                  // applies from the next install or removal
+            save_settings();
+            audio_play(SND_FOCUS);
+        }
+        if ((k & HidNpadButton_X) && g_v.screen == S_ABOUT && g_about) {
+            audio_play(SND_DECIDE);
+            save_report();
+            k &= ~(u64)HidNpadButton_A;
+        }
         if ((k & HidNpadButton_Minus) && g_v.screen == S_MAIN && !g_v.fatal) {
             audio_play(SND_DECIDE);
             g_v.lsel = g_v.lang_choice;
@@ -768,6 +864,7 @@ int main(int argc, char *argv[]) {
         if ((k & HidNpadButton_Y) && g_v.screen == S_MAIN && !g_v.fatal) {
             audio_play(SND_DECIDE);
             show(S_ABOUT, "%s", tr(T_ABOUT));
+            g_about = true;
             audio_play(SND_DIALOG);
         }
         if ((k & HidNpadButton_X) && g_v.screen == S_PARTS) {
@@ -788,7 +885,7 @@ int main(int argc, char *argv[]) {
             bool sw = it < PART_COUNT || it == ITEM_OPENPAK || it == ITEM_ULTRAHAND;
             if (!quiet) audio_play(sw ? SND_FOCUS : SND_DECIDE);
             if (!activate()) break;
-            bool opened = g_v.screen != before && ((g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_DELETE) ||
+            bool opened = g_v.screen != before && ((g_v.screen >= S_CONFIRM_INSTALL && g_v.screen <= S_CONFIRM_UPDATE) ||
                                                    g_v.screen == S_RESTART || g_v.screen == S_ERROR || g_v.screen == S_INFO || g_v.screen == S_ABOUT);
             if (opened) audio_play(SND_DIALOG);
         }

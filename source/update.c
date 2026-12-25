@@ -67,6 +67,36 @@ int update_check(const char *current, char *tag, size_t tagn, char *err, size_t 
     return result;
 }
 
+typedef struct { char *p; size_t n, cap; } Text;
+
+static size_t to_text(char *d, size_t s, size_t n, void *u) {
+    Text *t = u;
+    size_t len = s * n, room = t->cap - 1 - t->n;
+    memcpy(t->p + t->n, d, len < room ? len : room);
+    t->n += len < room ? len : room;
+    t->p[t->n] = 0;
+    return len;                                  // the rest is dropped
+}
+
+bool update_notes(const char *tag, const char *lang, char *out, size_t n) {
+    char url[256], err[64];
+    Text t = {out, 0, n};
+    out[0] = 0;
+    snprintf(url, sizeof url, RELEASES "/download/%s/notes-%s.txt", tag, lang);
+    if (!online(err, sizeof err)) return false;
+    CURL *c = setup(url);
+    bool ok = false;
+    if (c) {
+        curl_easy_setopt(c, CURLOPT_TIMEOUT, 8L);
+        curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, to_text);
+        curl_easy_setopt(c, CURLOPT_WRITEDATA, &t);
+        ok = curl_easy_perform(c) == CURLE_OK;
+        curl_easy_cleanup(c);
+    }
+    offline();
+    return ok && out[0];
+}
+
 static bool is_nro(const char *path) {
     char magic[4] = {0};
     FILE *f = fopen(path, "rb");

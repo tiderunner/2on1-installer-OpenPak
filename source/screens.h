@@ -11,7 +11,7 @@
 
 typedef enum {
     S_MAIN, S_BACKUPS, S_PARTS,                              // list screens
-    S_CONFIRM_INSTALL, S_CONFIRM_REMOVE, S_CONFIRM_RESTORE, S_CONFIRM_DELETE,   // two-button dialogs
+    S_CONFIRM_INSTALL, S_CONFIRM_REMOVE, S_CONFIRM_RESTORE, S_CONFIRM_DELETE, S_CONFIRM_UPDATE,   // two-button dialogs
     S_PROGRESS, S_RESTART, S_ERROR, S_INFO, S_ABOUT, S_LANG, S_DISCLAIMER          // one-button dialogs (S_INFO: a note on the parts screen)
 } Screen;
 
@@ -31,6 +31,8 @@ typedef struct {
     const char *fw;                  // "23.5.0"
     bool fw_ok;
     int state;                       // STATE_SHOWN_*
+    bool off;                        // 2on1 is switched off in Ultrahand
+    bool keep5;                      // only the newest 5 backups are kept
     bool reinstall;                  // OpenPak changed since HOME was installed
     const char *message;             // dialog / error text ('\n' separated)
     bool fatal;                      // error dialog closes the app

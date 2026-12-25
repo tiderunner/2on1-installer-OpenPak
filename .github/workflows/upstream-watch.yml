@@ -1,0 +1,26 @@
+name: Original prüfen
+on:
+  schedule:
+    - cron: "17 7 * * 1"   # montags
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neues Release von natsumecy/2on1-installer?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          KNOWN=$(cat .github/upstream-version)
+          NEW=$(gh api repos/natsumecy/2on1-installer/releases/latest --jq .tag_name)
+          echo "bekannt: $KNOWN, aktuell: $NEW"
+          [ "$NEW" = "$KNOWN" ] && exit 0
+          TITLE="Original 2on1 Installer: neue Version $NEW"
+          FOUND=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --limit 100 --json title --jq ".[].title")
+          echo "$FOUND" | grep -qxF "$TITLE" && exit 0
+          printf 'Neu im Original: https://github.com/natsumecy/2on1-installer/releases/tag/%s\n\nÜbernommen ist %s. Nach dem Übernehmen `.github/upstream-version` anpassen.\n' "$NEW" "$KNOWN" > body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file body.md
