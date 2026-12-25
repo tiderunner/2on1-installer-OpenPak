@@ -265,7 +265,8 @@ static bool add_stock_jobs(const Env *e, Job *jobs, int *nj) {
 }
 
 // ---- Ultrahand: a package in switch/.packages that switches what was installed ----
-#define UH_PACKAGE "switch/.packages/2on1"
+#define UH_PACKAGE "switch/.packages/OpenPak HOME"
+#define UH_PACKAGE_OLD "switch/.packages/2on1"    // until 1.8.0
 #define VARIANTS DATA_DIR "/variants"            // HOME with stock and OpenPak icons, while installing
 
 static void remove_tree_at(const Env *e, const char *rel) {
@@ -357,7 +358,7 @@ static bool write_package_text(const Env *e) {
     snprintf(state, sizeof state, "[s]\npower=%s\nicons=%s\n", installed_off(e) ? "Off" : "On",
              same_file(path, other) ? "OpenPak" : "Original");
     const char *v = e->app_version ? e->app_version : "1";
-    const char *nro = e->installer ? e->installer : "/switch/2on1/2on1-installer.nro";
+    const char *nro = e->installer ? e->installer : "/switch/openpak-home.nro";
     int l = snprintf(text, sizeof text, UH_HEAD, v);
     l += snprintf(text + l, sizeof text - l, "%s%s%s%s", UH_SETTINGS, icons == 2 ? UH_ICONS : "", UH_BACKUPS, UH_INFO);
     snprintf(text + l, sizeof text - l, UH_UPDATE, v, nro);
@@ -376,6 +377,10 @@ static bool write_package_text(const Env *e) {
 
 void refresh_ultrahand(const Env *e) {
     char path[PATHMAX];
+    char old[PATHMAX];
+    snprintf(old, sizeof old, "%s/" UH_PACKAGE_OLD, e->root);
+    snprintf(path, sizeof path, "%s/" UH_PACKAGE, e->root);
+    if (exists(old) && !exists(path)) rename(old, path);
     snprintf(path, sizeof path, "%s/" UH_PACKAGE "/package.ini", e->root);
     if (exists(path)) write_package_text(e);
 }
@@ -385,6 +390,7 @@ void refresh_ultrahand(const Env *e) {
 static void write_ultrahand(const Env *e, const Job *jobs, int nj) {
     char src[PATHMAX], dst[PATHMAX];
     remove_tree_at(e, UH_PACKAGE);
+    remove_tree_at(e, UH_PACKAGE_OLD);
     if (!e->ultrahand) return;
     bool ok = true;
     for (int i = 0; ok && i < nj; i++) {
@@ -575,6 +581,7 @@ bool uninstall_all(const Env *e, const Pack *p, const char **why) {
     remove(path);
     forget_brand(e);
     remove_tree_at(e, UH_PACKAGE);
+    remove_tree_at(e, UH_PACKAGE_OLD);
     prune_own(e);
     progress(e, 3, 3, "done");
     return true;
@@ -601,7 +608,8 @@ bool restore_backup(const Env *e, const Pack *p, const char *name, const char **
     marker(e, path);
     remove(path);
     forget_brand(e);
-    remove_tree_at(e, UH_PACKAGE);        // its copy no longer matches
+    remove_tree_at(e, UH_PACKAGE);
+    remove_tree_at(e, UH_PACKAGE_OLD);        // its copy no longer matches
     progress(e, 2, 2, "done");
     return true;
 }

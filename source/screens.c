@@ -81,12 +81,13 @@ static void cursor(const View *v, int x, int y, int w, int h, int r) {
 }
 
 // ---- frame: header, footer, guide ----
-static void logo_s(int x, int y, int k, float phase_deg) {   // two stacked tiles at k times 34 px
-    ui_rainbow(x + 11 * k, y, 23 * k, 23 * k, 7 * k, 3 * k, phase_deg);
-    ui_rect(x - 3 * k, y + 8 * k, 29 * k, 29 * k, 9 * k, BG);   // gap between the tiles
-    ui_rect(x, y + 11 * k, 23 * k, 23 * k, 7 * k, FG);
+// This fork's mark at k times 34 px: a tile with a row of three squares over a bar (a HOME menu).
+static void logo_s(int x, int y, int k) {
+    ui_rect(x, y, 34 * k, 34 * k, 9 * k, 0xFFC4D34Eu);
+    for (int i = 0; i < 3; i++) ui_rect(x + (5 + 9 * i) * k, y + 10 * k, 7 * k, 7 * k, 2 * k, BG);
+    ui_rect(x + 5 * k, y + 22 * k, 25 * k, 4 * k, 2 * k, BG);
 }
-static void logo(int x, int y) { logo_s(x, y, 1, 0); }       // the successor's tile (ring) on the console's
+static void logo(int x, int y) { logo_s(x, y, 1); }
 
 static void header(const char *title) {
     logo(60, 32);
@@ -373,15 +374,15 @@ static bool no_line_end(uint32_t cp) {
     return cp == 0xFF08 || cp == 0x300C || cp == 0x300E || cp == 0x300A || cp == 0x3008 || cp == 0x3010 || cp == '(';
 }
 
-// Names that stay on one line: no break at the space inside "2on1 UI" or "Switch 2".
+// Names that stay on one line: no break at the space inside "OpenPak HOME" or "Switch 2".
 static bool glued(const char *start, const char *at) {
     const char *t = at;
     while (t > start && t[-1] == ' ') t--;
-    static const char *const W[] = {"2on1", "Switch"};
+    static const char *const W[] = {"OpenPak", "Switch"};
     for (int i = 0; i < 2; i++) {
         size_t n = strlen(W[i]);
         if ((size_t)(t - start) >= n && !memcmp(t - n, W[i], n) && (t - n == start || t[-n - 1] == ' ' || (unsigned char)t[-n - 1] >= 0x80))
-            return (!strncmp(at, "UI", 2) && i == 0) || (at[0] == '2' && i == 1);
+            return (!strncmp(at, "HOME", 4) && i == 0) || (at[0] == '2' && i == 1);
     }
     return false;
 }
@@ -504,8 +505,8 @@ static void lang_dialog(const View *v) {
 // Start-up: the mark, the name and the version in the middle, the current step below.
 static void splash_screen(const View *v) {
     int k = 4, w = 34 * k;
-    logo_s((UI_W - w) / 2, 196, k, phase(v));
-    ui_text_center(UI_W / 2, 430, 40, FG, "2on1 UI");
+    logo_s((UI_W - w) / 2, 196, k);
+    ui_text_center(UI_W / 2, 430, 40, FG, "OpenPak HOME");
     ui_text_center(UI_W / 2, 470, 22, SUB, "v" APP_VERSION);
     if (v->pwhat) ui_text_center(UI_W / 2, 600, 20, SUB, v->pwhat);
 }

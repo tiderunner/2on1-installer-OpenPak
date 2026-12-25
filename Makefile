@@ -37,11 +37,11 @@ include $(DEVKITPRO)/libnx/switch_rules
 #   of a homebrew executable (.nro). This is intended to be used for sysmodules.
 #   NACP building is skipped as well.
 #---------------------------------------------------------------------------------
-TARGET		:=	2on1-installer
+TARGET		:=	openpak-home
 ICON		:=	icon.jpg
-APP_TITLE	:=	2on1 UI Installer OpenPak
+APP_TITLE	:=	OpenPak HOME
 APP_AUTHOR	:=	natsumecy, TideRuNNeR
-APP_VERSION	:=	1.8.0
+APP_VERSION	:=	1.9.0
 BUILD		:=	build
 SOURCES		:=	source source/core source/third_party/zstd/lib/common source/third_party/zstd/lib/decompress source/third_party/astc source/third_party/ftbuild
 DATA		:=	data
