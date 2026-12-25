@@ -46,7 +46,7 @@ Am PC gerendert, keine Fotos.
 
 ## Voraussetzungen
 
-- Switch mit Atmosphère, Firmware **22.5.0, 23.0.1, 23.5.0 oder 23.6.0**
+- Switch mit Atmosphère, Firmware **23.0.1, 23.5.0 oder 23.6.0**
 - [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), auf **OpenPak** umgeschaltet
 
 ## Installation

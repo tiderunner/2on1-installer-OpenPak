@@ -39,7 +39,7 @@ static const char *const EN[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak has changed since the last install.\n\nInstall OpenPak HOME again so HOME picks up the new icons and colours.",
     [T_HELP_FIRMWARE] = "The system was updated since the last install (%s, now %s).\n\nInstall OpenPak HOME again. If this version is not supported yet, remove OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Attention: OpenPak HOME was built for system %s, this console now runs %s.\n\nThe old files can stop HOME from starting. Install OpenPak HOME again, or remove it if this version is not supported yet.",
-    [T_NEWS] = "New in 1.10.0\n\nThe app's folder is now sdmc:/switch/OpenPak-Home. Backups and settings move along.",
+    [T_NEWS] = "New in 1.11.0\n\nSystem 22.5.0 is no longer supported.",
     [T_HELP_REMOVE] = "Removes every OpenPak HOME file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
@@ -165,7 +165,7 @@ static const char *const ZH[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak 在上次安装后有变化。\n\n请重新安装 OpenPak HOME，让 HOME 菜单使用新的图标和颜色。",
     [T_HELP_FIRMWARE] = "上次安装后系统已更新（安装时 %s，现在 %s）。\n\n请重新安装 OpenPak HOME。如果尚不支持此版本，请删除 OpenPak HOME。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME 是为系统 %s 生成的，本机现在是 %s。\n\n旧文件可能导致 HOME 菜单无法启动。请重新安装 OpenPak HOME；如果尚不支持此版本，请删除。",
-    [T_NEWS] = "1.10.0 新内容\n\n应用文件夹现在是 sdmc:/switch/OpenPak-Home。备份和设置一起搬过去。",
+    [T_NEWS] = "1.11.0 新内容\n\n不再支持系统版本 22.5.0。",
     [T_HELP_REMOVE] = "删除全部 OpenPak HOME 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
@@ -291,7 +291,7 @@ static const char *const JA[T_COUNT] = {
     [T_HELP_REINSTALL] = "前回のインストール後に OpenPak が変更されました。\n\n新しいアイコンと色を反映するには、OpenPak HOME をもう一度インストールしてください。",
     [T_HELP_FIRMWARE] = "前回のインストール後にシステムが更新されました（%s → %s）。\n\nOpenPak HOME をもう一度インストールしてください。このバージョンに未対応の場合は、OpenPak HOME を削除してください。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME はシステム %s 用に作られていますが、この本体は現在 %s です。\n\n古いファイルのままだと HOMEメニューが起動しないことがあります。再インストールするか、未対応の場合は削除してください。",
-    [T_NEWS] = "1.10.0 の新機能\n\nアプリのフォルダーが sdmc:/switch/OpenPak-Home になりました。バックアップと設定も移ります。",
+    [T_NEWS] = "1.11.0 の新機能\n\nシステムバージョン 22.5.0 はサポート対象外になりました。",
     [T_HELP_REMOVE] = "OpenPak HOME のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"
@@ -417,7 +417,7 @@ static const char *const DE[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak hat sich seit der letzten Installation geändert.\n\nInstalliere OpenPak HOME neu, damit HOME die neuen Icons und Farben übernimmt.",
     [T_HELP_FIRMWARE] = "Das System wurde seit der letzten Installation aktualisiert (%s, jetzt %s).\n\nInstalliere OpenPak HOME neu. Wird diese Version noch nicht unterstützt, entferne OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Achtung: OpenPak HOME wurde für System %s gebaut, diese Konsole läuft jetzt mit %s.\n\nDie alten Dateien können den Start des HOME-Menüs verhindern. Installiere OpenPak HOME neu, oder entferne es, falls diese Version noch nicht unterstützt wird.",
-    [T_NEWS] = "Neu in 1.10.0\n\nDer Ordner der App heißt jetzt sdmc:/switch/OpenPak-Home. Backups und Einstellungen ziehen mit um.",
+    [T_NEWS] = "Neu in 1.11.0\n\nSystemversion 22.5.0 wird nicht mehr unterstützt.",
     [T_HELP_REMOVE] = "Entfernt alle Design-Dateien, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt.",
     [T_ABOUT] = "Der Look der Switch 2 auf deiner Switch: ein Fanprojekt, nur zum Spaß. Keine Verbindung zu Nintendo, Nutzung auf eigene Gefahr.\n\n"
                 "Alles liegt auf der SD-Karte, Atmosph\xc3\xa8re lädt es beim Start. Keine Systemdatei wird angefasst: nach dem Entfernen ist alles wie vorher.\n\n"

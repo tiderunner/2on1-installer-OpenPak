@@ -46,7 +46,7 @@ Rendered on a PC, not photos.
 
 ## Requirements
 
-- Switch with Atmosphère, firmware **22.5.0, 23.0.1, 23.5.0 or 23.6.0**
+- Switch with Atmosphère, firmware **23.0.1, 23.5.0 or 23.6.0**
 - [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**
 
 ## Installation

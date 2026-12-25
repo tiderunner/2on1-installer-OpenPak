@@ -1,4 +1,8 @@
-# OpenPak HOME 1.10.0
+# OpenPak HOME 1.11.0
+
+- Firmware **22.5.0** wird nicht mehr unterstützt (weiterhin: 23.0.1, 23.5.0, 23.6.0)
+
+## 1.10.0
 
 - **Neuer Ordner:** App, Backups und Einstellungen liegen jetzt in `sdmc:/switch/OpenPak-Home`. Der alte Ordner zieht beim ersten Start um
 
