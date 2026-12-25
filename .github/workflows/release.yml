@@ -35,7 +35,6 @@ jobs:
           sed '/^## /,$d' RELEASE_NOTES.md > notes.md   # only this version
           sed '1d;/^## /,$d' RELEASE_NOTES.md > notes-de.txt     # shown in the app before an update
           sed '1d;/^## /,$d' RELEASE_NOTES.en.md > notes-en.txt
-          cp openpak-home.nro 2on1-installer.nro          # versions up to 1.8.0 download this name
           echo "$V" > version.txt                     # read by the Ultrahand package
-          gh release create "v$V" openpak-home.nro 2on1-installer.nro version.txt notes-de.txt notes-en.txt --draft --target "$GITHUB_SHA" \
+          gh release create "v$V" openpak-home.nro version.txt notes-de.txt notes-en.txt --draft --target "$GITHUB_SHA" \
             --title "OpenPak HOME $V" --notes-file notes.md

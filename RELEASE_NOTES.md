@@ -5,6 +5,7 @@
 - Das Ultrahand-Menü heißt ebenfalls **OpenPak HOME** und wird beim Start umgestellt
 - Backups und Einstellungen bleiben, wo sie sind
 - Projektseite: Urheber und Lizenzen richtig genannt
+- **Von 1.8.0 oder älter:** Das Update in der App klappt nicht. Kopiere `openpak-home.nro` einmal selbst auf die SD-Karte
 
 ## 1.8.0
 
