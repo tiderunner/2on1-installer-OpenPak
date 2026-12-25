@@ -210,7 +210,7 @@ static void prune_dirs(const Env *e, const Pack *p) {
     }
 }
 
-// Remove <root>/switch/2on1/backups and <root>/switch/2on1 when nothing is left in them.
+// Remove <root>/switch/OpenPak-Home/backups and <root>/switch/OpenPak-Home when nothing is left in them.
 static void prune_own(const Env *e) {
     char path[PATHMAX];
     snprintf(path, sizeof path, "%s/" DATA_DIR "/backups", e->root);
@@ -358,7 +358,7 @@ static bool write_package_text(const Env *e) {
     snprintf(state, sizeof state, "[s]\npower=%s\nicons=%s\n", installed_off(e) ? "Off" : "On",
              same_file(path, other) ? "OpenPak" : "Original");
     const char *v = e->app_version ? e->app_version : "1";
-    const char *nro = e->installer ? e->installer : "/switch/openpak-home.nro";
+    const char *nro = e->installer ? e->installer : "/switch/OpenPak-Home/openpak-home.nro";
     int l = snprintf(text, sizeof text, UH_HEAD, v);
     l += snprintf(text + l, sizeof text - l, "%s%s%s%s", UH_SETTINGS, icons == 2 ? UH_ICONS : "", UH_BACKUPS, UH_INFO);
     snprintf(text + l, sizeof text - l, UH_UPDATE, v, nro);

@@ -1,4 +1,8 @@
-# OpenPak HOME 1.9.0
+# OpenPak HOME 1.10.0
+
+- **New folder:** app, backups and settings are now in `sdmc:/switch/OpenPak-Home`. The old folder moves at first start
+
+## 1.9.0
 
 - **New name:** the fork is now called **OpenPak HOME** and has its own icon (based on 2on1 Installer, MIT)
 - The app file is now `openpak-home.nro`

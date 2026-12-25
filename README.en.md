@@ -53,7 +53,7 @@ Rendered on a PC, not photos.
 
 1. Select **OpenPak** in the OpenPak Switch Patcher.
 2. Copy `openpak-home.nro` from the [releases](https://github.com/tiderunner/openpak-home/releases)
-   to `sdmc:/switch/`.
+   to `sdmc:/switch/OpenPak-Home/`.
 3. Start it from the homebrew menu, choose **Install design** and keep **HOME menu** checked.
 4. Reboot.
 
@@ -68,7 +68,7 @@ To remove it, choose **Remove design** in the app and reboot.
 - The app speaks English, German, Chinese and Japanese. It follows the console language, or press **−** to choose.
 - If it shows **Reinstall needed**, OpenPak has changed since the last install.
 - Before an update the app shows what is new.
-- Problems: **Y** (About), then **X** saves `sdmc:/switch/2on1/report.txt`. Attach that file to your report.
+- Problems: **Y** (About), then **X** saves `sdmc:/switch/OpenPak-Home/report.txt`. Attach that file to your report.
 
 ## How it works
 
