@@ -121,7 +121,7 @@ static void progress(void *ctx, int done, int total, const char *what) {
 #define SETTINGS DATA "/settings.txt"
 #define SPLASH_MS 1500                   // shortest time the start-up splash is shown
 #define DISCLAIMER_VERSION 1             // raise when the disclaimer changes: it is shown again
-static char g_self[512] = "sdmc:/switch/2on1/2on1-installer.nro";   // this app on the SD card
+static char g_self[512] = "sdmc:/switch/openpak-home.nro";   // this app on the SD card
 static char g_built[20];                  // system version of the install, if known
 static char g_seen[16];                   // app version whose news have been shown
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
@@ -441,14 +441,14 @@ static void save_report(void) {
     if (!f) { show(S_ABOUT, "%s", tr(T_REPORT_FAILED)); return; }
     Env e = {"sdmc:"};
     struct stat st;
-    fprintf(f, "2on1 Installer OpenPak %s\nsystem: %s%s\nlanguage: %s\n", APP_VERSION, g_fw, g_v.fw_ok ? "" : " (untested)",
+    fprintf(f, "OpenPak HOME %s\nsystem: %s%s\nlanguage: %s\n", APP_VERSION, g_fw, g_v.fw_ok ? "" : " (untested)",
             LANG_CODE[g_v.lang_choice ? g_v.lang_choice - 1 : g_v.lang_system]);
-    fprintf(f, "2on1: %s\nbuilt for: %s\nparts: %x\nreinstall needed: %s\n",
+    fprintf(f, "design: %s\nbuilt for: %s\nparts: %x\nreinstall needed: %s\n",
             g_v.off ? "off (Ultrahand)" : g_v.state == STATE_BASIC ? "installed" : g_v.state == STATE_OTHER ? "other files" : "not installed",
             g_built[0] ? g_built : "-", (unsigned)(g_v.state == STATE_BASIC ? installed_parts(&e) : 0), g_v.reinstall ? "yes" : "no");
     fprintf(f, "openpak branding: %s\nopenpak icons: %s\n", g_v.openpak ? "found" : "not found", g_v.openpak_icons ? "on" : "off");
     fprintf(f, "ultrahand: %s\nultrahand menu: %s, package %s\nkeep 5 backups: %s\nbackups: %d\n", g_v.uh ? "yes" : "no",
-            g_v.uh_menu ? "on" : "off", stat("sdmc:/switch/.packages/2on1/package.ini", &st) ? "absent" : "present",
+            g_v.uh_menu ? "on" : "off", stat("sdmc:/switch/.packages/OpenPak HOME/package.ini", &st) ? "absent" : "present",
             g_v.keep5 ? "on" : "off", g_v.nbackups);
     FILE *l = fopen(LAST_ERROR, "r");
     if (l) {
@@ -643,7 +643,7 @@ static bool update_self(void) {                  // true: leave the app, the new
             }
             return true;
         }
-        snprintf(err, sizeof err, "SD: %s.part", "2on1-installer.nro");
+        snprintf(err, sizeof err, "SD: %s.part", "openpak-home.nro");
         romfsInit();
     }
     show(S_ABOUT, tr(T_UP_FAILED), err);

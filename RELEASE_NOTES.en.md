@@ -1,4 +1,11 @@
-# 2on1 Installer OpenPak 1.8.0
+# OpenPak HOME 1.9.0
+
+- **New name:** the fork is now called **OpenPak HOME** and has its own icon (based on 2on1 Installer, MIT)
+- The app file is now `openpak-home.nro`
+- The Ultrahand menu is renamed to **OpenPak HOME** too, at app start
+- Backups and settings stay where they are
+
+## 1.8.0
 
 - **Ultrahand:** shows the active choice (2on1 on/off, icons)
 - **Ultrahand:** delete single backups or all of them (hold **A**)

@@ -4,7 +4,7 @@
 #include <string.h>
 #include <switch.h>
 
-#define RELEASES "https://github.com/tiderunner/2on1-installer-OpenPak/releases"
+#define RELEASES "https://github.com/tiderunner/openpak-home/releases"
 
 static UpdateProgress report;
 
@@ -20,7 +20,7 @@ static CURL *setup(const char *url) {
     CURL *c = curl_easy_init();
     if (!c) return NULL;
     curl_easy_setopt(c, CURLOPT_URL, url);
-    curl_easy_setopt(c, CURLOPT_USERAGENT, "2on1-installer-openpak");
+    curl_easy_setopt(c, CURLOPT_USERAGENT, "openpak-home");
     curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(c, CURLOPT_FAILONERROR, 1L);
     curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 10L);
@@ -108,7 +108,7 @@ static bool is_nro(const char *path) {
 
 bool update_download(const char *tag, const char *path, UpdateProgress progress, char *err, size_t errn) {
     char url[256];
-    snprintf(url, sizeof url, RELEASES "/download/%s/2on1-installer.nro", tag);
+    snprintf(url, sizeof url, RELEASES "/download/%s/openpak-home.nro", tag);
     if (!online(err, errn)) return false;
     FILE *f = fopen(path, "wb");
     CURL *c = f ? setup(url) : NULL;
