@@ -56,7 +56,7 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Antippen / Tap      oder / or      Lautstärke + Power'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 3', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 4', font=font(22), fill=SUB)
     return im
 
 
@@ -92,8 +92,8 @@ def encode(name, im):
 screens = {
     'main_screen': main_screen(),
     'dlg_test': dialog('Testversion', 'Es wurde nichts verändert.', 'Test version: nothing was changed.'),
-    'dlg_nohekate': dialog('hekate nicht gefunden', 'bootloader/update.bin fehlt. Bitte ausschalten.',
-                           'update.bin is missing. Please power off.'),
+    'dlg_nohekate': dialog('hekate nicht gefunden', 'reboot_payload.bin und update.bin fehlen. Bitte ausschalten.',
+                           'Both files are missing. Please power off.'),
 }
 parts, total = [], 0
 for name, im in screens.items():

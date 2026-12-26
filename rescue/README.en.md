@@ -16,7 +16,7 @@ On start the app puts everything in place itself (if there is a `bootloader` fol
 Then in hekate: **Launch → More Configs → OpenPak HOME Rettung**.
 
 Controls: tap a card, or select with volume and confirm with power.
-The console powers off after three minutes without input. "Back to hekate" starts `bootloader/update.bin`.
+The console powers off after three minutes without input. "Back to hekate" starts `atmosphere/reboot_payload.bin`, or else `bootloader/update.bin`.
 
 ## Licence
 

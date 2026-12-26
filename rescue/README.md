@@ -16,7 +16,7 @@ Die App legt beim Start alles selbst an (wenn es den Ordner `bootloader` gibt):
 In hekate dann **Launch → More Configs → OpenPak HOME Rettung**.
 
 Bedienung: Kachel antippen, oder mit Lautstärke wählen und mit Power bestätigen.
-Nach drei Minuten ohne Eingabe schaltet sich die Konsole aus. „Zurück zu hekate“ startet `bootloader/update.bin`.
+Nach drei Minuten ohne Eingabe schaltet sich die Konsole aus. „Zurück zu hekate“ startet `atmosphere/reboot_payload.bin`, sonst `bootloader/update.bin`.
 
 ## Lizenz
 
