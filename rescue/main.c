@@ -181,10 +181,8 @@ static void back_to_hekate(void)
 	if (sd_mount())
 		return;
 
-	// What Atmosphère reboots into, usually hekate; hekate's own copy otherwise.
-	void *buf = sd_file_read("atmosphere/reboot_payload.bin", &size);
-	if (!buf)
-		buf = sd_file_read("bootloader/update.bin", &size);
+	// The payload in the root of the card, usually hekate. Only this one.
+	void *buf = sd_file_read("payload.bin", &size);
 	if (!buf)
 		return;
 	if (size > 0x30000)
