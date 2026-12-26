@@ -78,6 +78,11 @@ Zum Entfernen in der App **Design entfernen** wählen und neu starten.
 - Die OpenPak-Symbole liest sie aus `atmosphere/config/openpak/qlaunch_brand.bin`, also aus deiner
   eigenen OpenPak-Installation, samt der Farben. Im Repo liegen weder Code noch Grafikdateien von OpenPak.
 
+## Rettungsmenü (Test)
+
+Ist hekate auf der SD-Karte, legt die App den Boot-Eintrag **OpenPak HOME Rettung** an (unter **More Configs**).
+Die aktuelle Version zeigt nur das Menü und ändert nichts. Mehr unter [rescue/](rescue/README.md).
+
 ## Gut zu wissen
 
 - Vorher ein NAND-Backup machen, am besten im emuMMC nutzen.

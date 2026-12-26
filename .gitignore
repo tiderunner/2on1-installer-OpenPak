@@ -7,5 +7,7 @@ build/
 *.lst
 build-host/
 romfs/*.pack.z
+romfs/*.bin
 packs/
 __pycache__/
+rescue/*.bin
