@@ -1,7 +1,7 @@
 /*
  * OpenPak HOME rescue payload, test version.
  * It only shows its menu: nothing on the SD card is changed.
- * Works by touch or with the volume and power buttons.
+ * Works with the volume and power buttons; touch is switched off for now.
  *
  * Start-up and payload launching follow hekate's bootloader/main.c:
  * Copyright (c) 2018 naehrwert, Copyright (c) 2018-2026 CTCaer
@@ -236,7 +236,7 @@ void ipl_main()
 	display_backlight_pwm_init();
 	display_backlight_brightness(100, 1000);
 
-	touch_ok = !touch_power_on();
+	// Touch stays off for now (touch_ok is false): going back to hekate has to work first.
 
 	while (true)
 	{

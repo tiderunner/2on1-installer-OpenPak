@@ -54,9 +54,9 @@ def main_screen():
         center(d, cx, y + 190, de, font(26, True), FG)
         center(d, cx, y + 228, en, font(20), SUB)
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
-    foot = 'Antippen / Tap      oder / or      Lautstärke + Power'
+    foot = 'Lautstärke / Volume: wählen · select      Power: OK'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 5', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 6', font=font(22), fill=SUB)
     return im
 
 
@@ -67,7 +67,7 @@ def dialog(title, de, en):
     center(d, 380, 40, title, font(32, True), FG)
     center(d, 380, 112, de, font(24), FG)
     center(d, 380, 150, en, font(20), SUB)
-    center(d, 380, 222, 'Antippen oder Power / Tap or power', font(24, True), ACCENT)
+    center(d, 380, 222, 'Power: OK', font(24, True), ACCENT)
     return im
 
 

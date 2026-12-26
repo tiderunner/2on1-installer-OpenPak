@@ -1,7 +1,7 @@
 # OpenPak HOME 1.11.0
 
 - **Rescue menu for hekate (test):** on start the app creates the boot entry **OpenPak HOME Rettung** (in hekate under **More Configs**)
-- Works by touch or with the volume and power buttons
+- Works with the volume and power buttons
 - **It changes nothing yet:** disabling the design will follow
 
 ## 1.10.0

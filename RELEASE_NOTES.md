@@ -1,7 +1,7 @@
 # OpenPak HOME 1.11.0
 
 - **Rettungsmenü für hekate (Test):** Die App legt beim Start selbst den Boot-Eintrag **OpenPak HOME Rettung** an (in hekate unter **More Configs**)
-- Bedienung per Touch oder mit Lautstärke und Power
+- Bedienung mit Lautstärke und Power
 - **Es ändert noch nichts:** Das Abschalten des Designs folgt
 
 ## 1.10.0

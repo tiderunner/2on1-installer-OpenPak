@@ -15,7 +15,7 @@ On start the app puts everything in place itself (if there is a `bootloader` fol
 
 Then in hekate: **Launch → More Configs → OpenPak HOME Rettung**.
 
-Controls: tap a card, or select with volume and confirm with power.
+Controls: select with volume, confirm with power (touch is off for now).
 The console powers off after three minutes without input. "Back to hekate" starts `payload.bin` from the root of the SD card.
 
 ## Licence
