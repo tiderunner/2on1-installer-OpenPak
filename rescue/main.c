@@ -158,10 +158,26 @@ static void power_off(void)
 	power_set_state(POWER_OFF_RESET);
 }
 
+// Test aid: one square at the top right per finished step. If starting hekate hangs, the
+// number of squares says where. A black screen means all steps were done.
+static void step(u32 n)
+{
+	for (u32 x = 0; x < 16; x++)
+		for (u32 y = 0; y < 16; y++)
+			px(SCREEN_W - 180 + n * 24 + x, 40 + y, 0xFF4ED3C4);
+	msleep(200);
+}
+
 // Start hekate again. Only returns if that was not possible.
 static void back_to_hekate(void)
 {
 	u32 size = 0;
+
+	// Let go of the button first: hekate reads the buttons while it starts.
+	while (btn_read())
+		msleep(10);
+	step(0);
+
 	if (sd_mount())
 		return;
 
@@ -173,10 +189,13 @@ static void back_to_hekate(void)
 		free(buf);
 		return;
 	}
-	sd_end();
+	step(1);
 	if (touch_ok)
 		touch_power_off();
 	touch_ok = false;
+	step(2);
+	sd_end();
+	step(3);
 
 	memcpy((void *)RCM_PAYLOAD_ADDR, buf, size);
 

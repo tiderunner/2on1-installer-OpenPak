@@ -56,7 +56,7 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Antippen / Tap      oder / or      Lautstärke + Power'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 2', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 3', font=font(22), fill=SUB)
     return im
 
 
