@@ -190,7 +190,6 @@ void ipl_main()
 
 		if (btn & (BTN_VOL_UP | BTN_VOL_DOWN))
 		{
-			// Held landscape, volume up is on the left.
 			ring(sel, false);
 			sel = (sel + ((btn & BTN_VOL_UP) ? ITEM_COUNT - 1 : 1)) % ITEM_COUNT;
 			ring(sel, true);
@@ -208,8 +207,12 @@ void ipl_main()
 			else
 				show_dialog_test();
 
-			while (!(next_press() & BTN_POWER))
-				;
+			do
+			{
+				btn = next_press();
+				if (!btn)
+					power_off();
+			} while (!(btn & BTN_POWER));
 			draw_menu(sel);
 		}
 	}
