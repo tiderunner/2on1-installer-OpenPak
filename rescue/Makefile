@@ -12,7 +12,7 @@ BUILD := build
 BDK := $(HEKATE)/bdk
 BL := $(HEKATE)/bootloader
 
-VPATH := . $(BL) $(BL)/gfx $(BL)/libs/fatfs $(wildcard $(BDK)/*/) $(wildcard $(BDK)/*/*/)
+VPATH := . $(BDK) $(BL) $(BL)/gfx $(BL)/libs/fatfs $(wildcard $(BDK)/*/) $(wildcard $(BDK)/*/*/)
 
 OBJS := start exception_handlers main heap gfx \
 	bpmp ccplex clock di i2c irq timer mc sdram minerva smmu \
