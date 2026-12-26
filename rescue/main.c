@@ -1,7 +1,6 @@
 /*
  * OpenPak HOME rescue payload, test version.
  * It only shows its menu: nothing on the SD card is changed.
- * Works with the volume and power buttons; touch is switched off for now.
  *
  * Start-up and payload launching follow hekate's bootloader/main.c:
  * Copyright (c) 2018 naehrwert, Copyright (c) 2018-2026 CTCaer
@@ -12,7 +11,6 @@
  */
 #include <string.h>
 #include <bdk.h>
-#include <input/touch.h>
 #include "art.h"
 
 extern void pivot_stack(u32 stack_top);
@@ -101,18 +99,12 @@ static void draw_menu(u32 sel)
 	ring(sel, true);
 }
 
-static bool touch_ok;
-
-// Wait for all buttons to be let go, then for the next button or tap. 0 after IDLE_MS.
-// A tap counts when the finger is lifted; its place is returned in tx, ty.
-#define INPUT_TAP 0x80
-static u8 next_input(u32 *tx, u32 *ty)
+// Wait for all buttons to be let go, then for the next press. 0 after IDLE_MS.
+static u8 next_press(void)
 {
 	while (btn_read())
 		msleep(10);
 
-	touch_event_t touch = {0};
-	bool down = false;
 	u32 start = get_tmr_ms();
 	while (get_tmr_ms() - start < IDLE_MS)
 	{
@@ -122,67 +114,26 @@ static u8 next_input(u32 *tx, u32 *ty)
 			msleep(30);
 			return btn;
 		}
-
-		if (touch_ok && !touch_poll(&touch))
-		{
-			if (touch.touch)
-			{
-				down = true;
-				*tx = touch.x;
-				*ty = touch.y;
-				start = get_tmr_ms();
-			}
-			else if (down && !touch.finger)
-				return INPUT_TAP;
-		}
 		msleep(10);
 	}
 
 	return 0;
 }
 
-static int card_at(u32 x, u32 y)
-{
-	for (u32 i = 0; i < ITEM_COUNT; i++)
-		if (x >= card_x[i] && x < card_x[i] + CARD && y >= card_y && y < card_y + CARD)
-			return i;
-
-	return -1;
-}
-
 static void power_off(void)
 {
-	if (touch_ok)
-		touch_power_off();
 	sd_end();
 	power_set_state(POWER_OFF_RESET);
-}
-
-// Test aid: one square at the top right per finished step. If starting hekate hangs, the
-// number of squares says where. A black screen means all steps were done.
-static void step(u32 n)
-{
-	for (u32 x = 0; x < 16; x++)
-		for (u32 y = 0; y < 16; y++)
-			px(SCREEN_W - 180 + n * 24 + x, 40 + y, 0xFF4ED3C4);
-	msleep(200);
 }
 
 // Start hekate again. Only returns if that was not possible.
 static void back_to_hekate(void)
 {
 	u32 size = 0;
-
-	// Let go of the button first: hekate reads the buttons while it starts.
-	while (btn_read())
-		msleep(10);
-	step(0);
-
 	if (sd_mount())
 		return;
 
-	// The payload in the root of the card, usually hekate. Only this one.
-	void *buf = sd_file_read("payload.bin", &size);
+	void *buf = sd_file_read("bootloader/update.bin", &size);
 	if (!buf)
 		return;
 	if (size > 0x30000)
@@ -190,13 +141,7 @@ static void back_to_hekate(void)
 		free(buf);
 		return;
 	}
-	step(1);
-	if (touch_ok)
-		touch_power_off();
-	touch_ok = false;
-	step(2);
 	sd_end();
-	step(3);
 
 	memcpy((void *)RCM_PAYLOAD_ADDR, buf, size);
 
@@ -236,52 +181,39 @@ void ipl_main()
 	display_backlight_pwm_init();
 	display_backlight_brightness(100, 1000);
 
-	// Touch stays off for now (touch_ok is false): going back to hekate has to work first.
-
 	while (true)
 	{
-		u32 tx = 0, ty = 0;
-		u8 btn = next_input(&tx, &ty);
+		u8 btn = next_press();
 
 		if (!btn)
 			power_off();
 
-		if (btn == INPUT_TAP)
-		{
-			int hit = card_at(tx, ty);
-			if (hit < 0)
-				continue;
-			ring(sel, false);
-			sel = hit;
-			ring(sel, true);
-		}
-		else if (btn & (BTN_VOL_UP | BTN_VOL_DOWN))
+		if (btn & (BTN_VOL_UP | BTN_VOL_DOWN))
 		{
 			ring(sel, false);
 			sel = (sel + ((btn & BTN_VOL_UP) ? 1 : ITEM_COUNT - 1)) % ITEM_COUNT;
 			ring(sel, true);
-			continue;
 		}
-		else if (!(btn & BTN_POWER))
-			continue;
-
-		if (sel == ITEM_OFF)
-			power_off();
-
-		if (sel == ITEM_HEKATE)
+		else if (btn & BTN_POWER)
 		{
-			back_to_hekate();
-			show_dialog_nohekate();
-		}
-		else
-			show_dialog_test();
-
-		do
-		{
-			btn = next_input(&tx, &ty);
-			if (!btn)
+			if (sel == ITEM_OFF)
 				power_off();
-		} while (btn != INPUT_TAP && !(btn & BTN_POWER));
-		draw_menu(sel);
+
+			if (sel == ITEM_HEKATE)
+			{
+				back_to_hekate();
+				show_dialog_nohekate();
+			}
+			else
+				show_dialog_test();
+
+			do
+			{
+				btn = next_press();
+				if (!btn)
+					power_off();
+			} while (!(btn & BTN_POWER));
+			draw_menu(sel);
+		}
 	}
 }
