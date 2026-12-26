@@ -7,12 +7,16 @@ Ein eigener Payload für den Fall, dass das HOME-Menü nach einem Firmware-Updat
 
 ## Testen
 
-1. Auf GitHub unter **Actions → Rettungs-Payload bauen** beim neuesten Lauf das Artefakt `openpak-home-rescue` laden und entpacken.
-2. `openpak-home-rescue.bin` nach `sdmc:/bootloader/payloads/` kopieren.
-3. In hekate **Payloads → openpak-home-rescue.bin** starten.
+Die App legt beim Start alles selbst an (wenn es den Ordner `bootloader` gibt):
 
-Bedienung: Lautstärke wählt, Power bestätigt. Nach drei Minuten ohne Taste schaltet sich die Konsole aus.
-„Zurück zu hekate“ startet `bootloader/update.bin`.
+- `bootloader/payloads/openpak-home-rescue.bin`
+- `bootloader/ini/openpak-home.ini` (Boot-Eintrag)
+- `bootloader/res/openpak_home_nobox.bmp` (Symbol)
+
+In hekate dann **Launch → More Configs → OpenPak HOME Rettung**.
+
+Bedienung: Kachel antippen, oder mit Lautstärke wählen und mit Power bestätigen.
+Nach drei Minuten ohne Eingabe schaltet sich die Konsole aus. „Zurück zu hekate“ startet `bootloader/update.bin`.
 
 ## Lizenz
 

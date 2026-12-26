@@ -1,6 +1,7 @@
 /*
  * OpenPak HOME rescue payload, test version.
  * It only shows its menu: nothing on the SD card is changed.
+ * Works by touch or with the volume and power buttons.
  *
  * Start-up and payload launching follow hekate's bootloader/main.c:
  * Copyright (c) 2018 naehrwert, Copyright (c) 2018-2026 CTCaer
@@ -11,6 +12,7 @@
  */
 #include <string.h>
 #include <bdk.h>
+#include <input/touch.h>
 #include "art.h"
 
 extern void pivot_stack(u32 stack_top);
@@ -99,12 +101,18 @@ static void draw_menu(u32 sel)
 	ring(sel, true);
 }
 
-// Wait for all buttons to be let go, then for the next press. 0 after IDLE_MS.
-static u8 next_press(void)
+static bool touch_ok;
+
+// Wait for all buttons to be let go, then for the next button or tap. 0 after IDLE_MS.
+// A tap counts when the finger is lifted; its place is returned in tx, ty.
+#define INPUT_TAP 0x80
+static u8 next_input(u32 *tx, u32 *ty)
 {
 	while (btn_read())
 		msleep(10);
 
+	touch_event_t touch = {0};
+	bool down = false;
 	u32 start = get_tmr_ms();
 	while (get_tmr_ms() - start < IDLE_MS)
 	{
@@ -114,14 +122,38 @@ static u8 next_press(void)
 			msleep(30);
 			return btn;
 		}
+
+		if (touch_ok && !touch_poll(&touch))
+		{
+			if (touch.touch)
+			{
+				down = true;
+				*tx = touch.x;
+				*ty = touch.y;
+				start = get_tmr_ms();
+			}
+			else if (down && !touch.finger)
+				return INPUT_TAP;
+		}
 		msleep(10);
 	}
 
 	return 0;
 }
 
+static int card_at(u32 x, u32 y)
+{
+	for (u32 i = 0; i < ITEM_COUNT; i++)
+		if (x >= card_x[i] && x < card_x[i] + CARD && y >= card_y && y < card_y + CARD)
+			return i;
+
+	return -1;
+}
+
 static void power_off(void)
 {
+	if (touch_ok)
+		touch_power_off();
 	sd_end();
 	power_set_state(POWER_OFF_RESET);
 }
@@ -142,6 +174,9 @@ static void back_to_hekate(void)
 		return;
 	}
 	sd_end();
+	if (touch_ok)
+		touch_power_off();
+	touch_ok = false;
 
 	memcpy((void *)RCM_PAYLOAD_ADDR, buf, size);
 
@@ -181,39 +216,52 @@ void ipl_main()
 	display_backlight_pwm_init();
 	display_backlight_brightness(100, 1000);
 
+	touch_ok = !touch_power_on();
+
 	while (true)
 	{
-		u8 btn = next_press();
+		u32 tx = 0, ty = 0;
+		u8 btn = next_input(&tx, &ty);
 
 		if (!btn)
 			power_off();
 
-		if (btn & (BTN_VOL_UP | BTN_VOL_DOWN))
+		if (btn == INPUT_TAP)
 		{
+			int hit = card_at(tx, ty);
+			if (hit < 0)
+				continue;
 			ring(sel, false);
-			sel = (sel + ((btn & BTN_VOL_UP) ? ITEM_COUNT - 1 : 1)) % ITEM_COUNT;
+			sel = hit;
 			ring(sel, true);
 		}
-		else if (btn & BTN_POWER)
+		else if (btn & (BTN_VOL_UP | BTN_VOL_DOWN))
 		{
-			if (sel == ITEM_OFF)
-				power_off();
-
-			if (sel == ITEM_HEKATE)
-			{
-				back_to_hekate();
-				show_dialog_nohekate();
-			}
-			else
-				show_dialog_test();
-
-			do
-			{
-				btn = next_press();
-				if (!btn)
-					power_off();
-			} while (!(btn & BTN_POWER));
-			draw_menu(sel);
+			ring(sel, false);
+			sel = (sel + ((btn & BTN_VOL_UP) ? 1 : ITEM_COUNT - 1)) % ITEM_COUNT;
+			ring(sel, true);
+			continue;
 		}
+		else if (!(btn & BTN_POWER))
+			continue;
+
+		if (sel == ITEM_OFF)
+			power_off();
+
+		if (sel == ITEM_HEKATE)
+		{
+			back_to_hekate();
+			show_dialog_nohekate();
+		}
+		else
+			show_dialog_test();
+
+		do
+		{
+			btn = next_input(&tx, &ty);
+			if (!btn)
+				power_off();
+		} while (btn != INPUT_TAP && !(btn & BTN_POWER));
+		draw_menu(sel);
 	}
 }

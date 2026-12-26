@@ -1,8 +1,6 @@
 name: Rettungs-Payload bauen
 on:
-  push:
-    paths: ['rescue/**', '.github/workflows/rescue.yml']
-  workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:

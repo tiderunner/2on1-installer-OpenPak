@@ -18,7 +18,7 @@ OBJS := start exception_handlers main heap gfx \
 	bpmp ccplex clock di i2c irq timer mc sdram minerva smmu \
 	gpio pinmux pmc se tsec uart fuse kfuse \
 	sdmmc sdmmc_driver emmc sd bq24193 max17050 max7762x max77620-rtc hw_init \
-	btn util sprintf diskio ff ffunicode ffsystem
+	btn touch util sprintf diskio ff ffunicode ffsystem
 OBJS := $(addprefix $(BUILD)/, $(addsuffix .o, $(OBJS)))
 
 DEFINES := -DIPL_LOAD_ADDR=$(IPL_LOAD_ADDR) -DBDK_MALLOC_NO_DEFRAG \

@@ -1,9 +1,11 @@
 """Draw the screens of the rescue payload: python3 tools/rescue_art.py
-Writes rescue/art.h (palette + run length encoded pixels) and docs/rescue.png (preview)."""
+Writes rescue/art.h (palette + run length encoded pixels), docs/rescue.png (preview) and
+romfs/openpak_home_nobox.bmp (the icon of the hekate boot entry)."""
 import colorsys
 from PIL import Image, ImageDraw, ImageFont
 
 BG, PLATE, DIALOG, LINE = (28, 28, 28), (46, 46, 46), (52, 52, 54), (78, 78, 82)
+DARK = (24, 24, 28)
 FG, SUB, ACCENT, TEAL = (242, 242, 242), (164, 164, 170), (32, 204, 255), (78, 211, 196)
 W, H = 1280, 720
 CARDS = [(130, 230), (500, 230), (870, 230)]          # x, y of the three 280 x 280 cards
@@ -52,9 +54,9 @@ def main_screen():
         center(d, cx, y + 190, de, font(26, True), FG)
         center(d, cx, y + 228, en, font(20), SUB)
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
-    foot = 'Lautstärke / Volume: wählen · select      Power: OK'
+    foot = 'Antippen / Tap      oder / or      Lautstärke + Power'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 1', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 2', font=font(22), fill=SUB)
     return im
 
 
@@ -65,7 +67,7 @@ def dialog(title, de, en):
     center(d, 380, 40, title, font(32, True), FG)
     center(d, 380, 112, de, font(24), FG)
     center(d, 380, 150, en, font(20), SUB)
-    center(d, 380, 222, 'Power: OK', font(24, True), ACCENT)
+    center(d, 380, 222, 'Antippen oder Power / Tap or power', font(24, True), ACCENT)
     return im
 
 
@@ -113,4 +115,9 @@ for t in range(6):
         for xx in (x0, x1):
             d.point((xx, k), tuple(int(c * 255) for c in colorsys.hsv_to_rgb(((xx - x0 + k - y0) % 560) / 560, .7, 1)))
 preview.save('docs/rescue.png')
+
+# hekate wants a 192 x 192, 32 bit BMP; "_nobox" leaves out its own frame.
+icon = Image.new('RGBA', (768, 768))
+logo(ImageDraw.Draw(icon), 80, 80, 608 / 34, TEAL + (255,), DARK + (255,))
+icon.resize((192, 192), Image.LANCZOS).save('romfs/openpak_home_nobox.bmp')
 print('image bytes:', total)

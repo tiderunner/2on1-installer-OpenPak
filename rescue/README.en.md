@@ -7,12 +7,16 @@ A payload of its own for the case that the HOME menu no longer starts after a fi
 
 ## Testing
 
-1. On GitHub under **Actions → Rettungs-Payload bauen**, download the `openpak-home-rescue` artifact of the latest run and unzip it.
-2. Copy `openpak-home-rescue.bin` to `sdmc:/bootloader/payloads/`.
-3. In hekate, start **Payloads → openpak-home-rescue.bin**.
+On start the app puts everything in place itself (if there is a `bootloader` folder):
 
-Controls: volume selects, power confirms. The console powers off after three minutes without a button.
-"Back to hekate" starts `bootloader/update.bin`.
+- `bootloader/payloads/openpak-home-rescue.bin`
+- `bootloader/ini/openpak-home.ini` (boot entry)
+- `bootloader/res/openpak_home_nobox.bmp` (icon)
+
+Then in hekate: **Launch → More Configs → OpenPak HOME Rettung**.
+
+Controls: tap a card, or select with volume and confirm with power.
+The console powers off after three minutes without input. "Back to hekate" starts `bootloader/update.bin`.
 
 ## Licence
 

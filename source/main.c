@@ -22,6 +22,7 @@
 #include "audio.h"
 #include "update.h"
 #include "core/install.h"
+#include "core/rescue.h"
 #include "core/openpak.h"
 #include "core/ns2.h"
 #include "core/ns2art.h"
@@ -834,6 +835,7 @@ int main(int argc, char *argv[]) {
     g_v.backup_fw = (const char (*)[16])g_backup_fw;
     g_v.message = g_message;
     migrate_old_folder();
+    rescue_install("sdmc:", "romfs:");
     load_lang();
     g_v.splash = true;
     u64 t0 = armGetSystemTick();
