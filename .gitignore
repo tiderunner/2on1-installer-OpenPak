@@ -9,3 +9,4 @@ build-host/
 romfs/*.pack.z
 packs/
 __pycache__/
+rescue/*.bin
